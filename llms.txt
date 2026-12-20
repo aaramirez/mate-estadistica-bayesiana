@@ -9,3 +9,31 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-estadistica-bayesiana/temario.md)
+
+## Parte 1 · Pensar con probabilidades
+
+- [01. De la verosimilitud a la posterior](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.md)
+- [02. Familias conjugadas](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.md)
+- [03. Elegir la previa](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.md)
+
+## Parte 2 · Inferir con la posterior
+
+- [04. Estimación y decisión](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.md)
+- [05. Intervalos creíbles](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.md)
+- [06. Selección de modelos](https://aaramirez.github.io/mate-estadistica-bayesiana/06-seleccion-de-modelos.md)
+
+## Parte 3 · Calcular la posterior
+
+- [07. Computación bayesiana](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.md)
+
+## Parte 4 · Modelos bayesianos
+
+- [08. El modelo lineal bayesiano](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.md)
+- [09. Otras previas y residuos no esféricos](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.md)
+- [10. Regresión no lineal y GLM](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.md)
+- [11. Modelos jerárquicos](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.md)
+
+## Parte 5 · Dinámica y grafos
+
+- [12. El filtro de Kalman](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.md)
+- [13. Redes bayesianas](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.md)
