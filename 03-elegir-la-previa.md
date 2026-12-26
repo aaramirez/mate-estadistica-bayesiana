@@ -63,7 +63,7 @@ $$
 \pi_\varphi(\varphi)=\pi_\theta\bigl(g(\varphi)\bigr)\,\bigl|g'(\varphi)\bigr| .\tag{3.1}
 $$
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-cambio).** Si $h$ es creciente, $P(\varphi\le c)=P(\theta\le g(c))=\int_{-\infty}^{g(c)}\pi_\theta(t)\,dt$, y derivando en $c$ con la regla de la cadena queda $\pi_\theta(g(c))\,g'(c)$. Si es decreciente, $P(\varphi\le c)=P(\theta\ge g(c))$ y la derivada es $-\pi_\theta(g(c))\,g'(c)$, positiva porque $g'<0$. En los dos casos es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio). $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-cambio).** Si $h$ es creciente, $P(\varphi\le c)=P(\theta\le g(c))=\int_{-\infty}^{g(c)}\pi_\theta(t)\,dt$, y derivando en $c$ con la regla de la cadena queda $\pi_\theta(g(c))\,g'(c)$. Si es decreciente, $P(\varphi\le c)=P(\theta\ge g(c))$ y la derivada es $-\pi_\theta(g(c))\,g'(c)$, positiva porque $g'<0$. En los dos casos es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio).
 
 ∎
 
@@ -109,7 +109,7 @@ $$
 I_\varphi(\varphi)=E\Bigl[\bigl(\partial_\theta\log p(Y\mid\theta)\bigr)^2\Bigr]_{\theta=g(\varphi)}\,g'(\varphi)^2=I_\theta\bigl(g(\varphi)\bigr)\,g'(\varphi)^2 .
 $$
 
-Tomando la raíz, $\sqrt{I_\varphi(\varphi)}=\sqrt{I_\theta(g(\varphi))}\,|g'(\varphi)|$, que es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio) aplicada a $\pi_\theta=\sqrt{I_\theta}$. En varias dimensiones, con $J$ la matriz jacobiana de $g$, el *score* se transforma con $J^\top$, la información queda $J^\top I_\theta J$ y $\sqrt{\det(J^\top I_\theta J)}=\sqrt{\det I_\theta}\,|\det J|$. $\blacksquare$
+Tomando la raíz, $\sqrt{I_\varphi(\varphi)}=\sqrt{I_\theta(g(\varphi))}\,|g'(\varphi)|$, que es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio) aplicada a $\pi_\theta=\sqrt{I_\theta}$. En varias dimensiones, con $J$ la matriz jacobiana de $g$, el *score* se transforma con $J^\top$, la información queda $J^\top I_\theta J$ y $\sqrt{\det(J^\top I_\theta J)}=\sqrt{\det I_\theta}\,|\det J|$.
 
 ∎
 
@@ -258,13 +258,13 @@ Una previa impropia no es una distribución de probabilidad: no se puede muestre
 
 **Proposición 3.11** (la previa de Haldane en la binomial). Con $y$ éxitos en $n$ ensayos y la previa impropia de Haldane $\pi(p)\propto p^{-1}(1-p)^{-1}$, la $\text{Beta}(0,0)$, la posterior es propia si y solo si $0<y<n$, y entonces es $\text{Beta}(y,\,n-y)$, de media $y/n$.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-haldane).** La posterior formal es proporcional a $p^{y-1}(1-p)^{n-y-1}$. Si $y\ge1$ y $n-y\ge1$, los dos exponentes son mayores que $-1$ y la integral en $(0,1)$ es la función beta $B(y,n-y)<\infty$. Si $y=0$, cerca de $0$ el integrando es $p^{-1}(1-p)^{n-1}\ge p^{-1}2^{-(n-1)}$ en $(0,\frac12)$, y $\int_\varepsilon^{1/2}p^{-1}\,dp=\log\frac{1}{2\varepsilon}\to\infty$ cuando $\varepsilon\to0$; si $y=n$, lo mismo cerca de 1. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-haldane).** La posterior formal es proporcional a $p^{y-1}(1-p)^{n-y-1}$. Si $y\ge1$ y $n-y\ge1$, los dos exponentes son mayores que $-1$ y la integral en $(0,1)$ es la función beta $B(y,n-y)<\infty$. Si $y=0$, cerca de $0$ el integrando es $p^{-1}(1-p)^{n-1}\ge p^{-1}2^{-(n-1)}$ en $(0,\frac12)$, y $\int_\varepsilon^{1/2}p^{-1}\,dp=\log\frac{1}{2\varepsilon}\to\infty$ cuando $\varepsilon\to0$; si $y=n$, lo mismo cerca de 1.
 
 ∎
 
 **Proposición 3.12** (la Poisson con π(λ) ∝ 1/λ). Con $n\ge1$ conteos Poisson de suma $s$ y $\pi(\lambda)\propto\lambda^{-1}$, la posterior es propia si y solo si $s>0$, y entonces es $\text{Gamma}(s,\,n)$, de media $\bar y$.
 
-**Demostración · [Proposición 3.12](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-poisson-impropia).** La posterior formal es $\lambda^{s-1}e^{-n\lambda}$. En el infinito, la exponencial hace la cola integrable siempre. Cerca de 0, $e^{-n\lambda}\ge e^{-n}$ en $(0,1)$, así que la integral converge si y solo si $\int_0^1\lambda^{s-1}d\lambda<\infty$, es decir, si $s-1>-1$. Con $s\ge1$, $\int_0^\infty\lambda^{s-1}e^{-n\lambda}d\lambda=\Gamma(s)/n^s$. $\blacksquare$
+**Demostración · [Proposición 3.12](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-poisson-impropia).** La posterior formal es $\lambda^{s-1}e^{-n\lambda}$. En el infinito, la exponencial hace la cola integrable siempre. Cerca de 0, $e^{-n\lambda}\ge e^{-n}$ en $(0,1)$, así que la integral converge si y solo si $\int_0^1\lambda^{s-1}d\lambda<\infty$, es decir, si $s-1>-1$. Con $s\ge1$, $\int_0^\infty\lambda^{s-1}e^{-n\lambda}d\lambda=\Gamma(s)/n^s$.
 
 ∎
 
@@ -320,7 +320,7 @@ $$
 
 Para dos previas beta, las medias posteriores difieren en a lo sumo $\frac{a_1+b_1}{a_1+b_1+n}+\frac{a_2+b_2}{a_2+b_2+n}$, que tiende a 0 como $1/n$.
 
-**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-peso).** $E(p\mid y)=\frac{a+y}{a+b+n}=\frac{a+b}{a+b+n}\,m+\frac{n}{a+b+n}\,\frac yn$, un promedio ponderado de la media previa y la proporción. Restando $y/n$ queda $\frac{a+b}{a+b+n}(m-\frac yn)$, y $|m-\frac yn|\le1$ porque los dos están en $[0,1]$. La segunda parte es la desigualdad triangular pasando por $y/n$. $\blacksquare$
+**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-peso).** $E(p\mid y)=\frac{a+y}{a+b+n}=\frac{a+b}{a+b+n}\,m+\frac{n}{a+b+n}\,\frac yn$, un promedio ponderado de la media previa y la proporción. Restando $y/n$ queda $\frac{a+b}{a+b+n}(m-\frac yn)$, y $|m-\frac yn|\le1$ porque los dos están en $[0,1]$. La segunda parte es la desigualdad triangular pasando por $y/n$.
 
 ∎
 

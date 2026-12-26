@@ -41,7 +41,7 @@ $$
 p\mid y\sim\text{Beta}(a+y,\;b+n-y),\qquad m(y)=\binom ny\frac{B(a+y,\,b+n-y)}{B(a,b)}.\tag{2.1}
 $$
 
-**Demostración · [Teorema 2.3](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-betabin).** Por Bayes, $\pi(p\mid y)\propto p^{a-1}(1-p)^{b-1}\cdot p^y(1-p)^{n-y}=p^{a+y-1}(1-p)^{b+n-y-1}$ en $(0,1)$, que es el núcleo de la $\text{Beta}(a+y,b+n-y)$; como las dos funciones son densidades proporcionales, son iguales. La evidencia es $m(y)=\int_0^1\binom ny p^y(1-p)^{n-y}\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}dp=\binom ny\frac{B(a+y,b+n-y)}{B(a,b)}$, por la definición de la función beta. $\blacksquare$
+**Demostración · [Teorema 2.3](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-betabin).** Por Bayes, $\pi(p\mid y)\propto p^{a-1}(1-p)^{b-1}\cdot p^y(1-p)^{n-y}=p^{a+y-1}(1-p)^{b+n-y-1}$ en $(0,1)$, que es el núcleo de la $\text{Beta}(a+y,b+n-y)$; como las dos funciones son densidades proporcionales, son iguales. La evidencia es $m(y)=\int_0^1\binom ny p^y(1-p)^{n-y}\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}dp=\binom ny\frac{B(a+y,b+n-y)}{B(a,b)}$, por la definición de la función beta.
 
 ∎
 
@@ -51,7 +51,7 @@ $$
 E(p\mid y)=\frac{a+y}{a+b+n}=w\,\frac a{a+b}+(1-w)\,\frac yn,\qquad w=\frac{a+b}{a+b+n}.\tag{2.2}
 $$
 
-**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-promedio).** $w\frac a{a+b}=\frac a{a+b+n}$ y $(1-w)\frac yn=\frac n{a+b+n}\cdot\frac yn=\frac y{a+b+n}$; la suma es $\frac{a+y}{a+b+n}$, la media de la $\text{Beta}(a+y,b+n-y)$. $\blacksquare$
+**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-promedio).** $w\frac a{a+b}=\frac a{a+b+n}$ y $(1-w)\frac yn=\frac n{a+b+n}\cdot\frac yn=\frac y{a+b+n}$; la suma es $\frac{a+y}{a+b+n}$, la media de la $\text{Beta}(a+y,b+n-y)$.
 
 ∎
 
@@ -77,7 +77,7 @@ La lectura es la del título: la previa $\text{Beta}(a,b)$ actúa como si ya se 
 
 **Teorema 2.7** (gamma-Poisson). Si $y_1,\dots,y_n\mid\lambda$ son independientes $\text{Poi}(\lambda)$ y $\lambda\sim\text{Gamma}(\alpha,\beta)$, entonces $\lambda\mid y\sim\text{Gamma}(\alpha+S,\ \beta+n)$, con $S=\sum y_i$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gampois).** La verosimilitud es $\prod_i e^{-\lambda}\lambda^{y_i}/y_i!\propto\lambda^Se^{-n\lambda}$. Multiplicada por la previa, $\lambda^{\alpha-1}e^{-\beta\lambda}$, da $\lambda^{\alpha+S-1}e^{-(\beta+n)\lambda}$, el núcleo de la $\text{Gamma}(\alpha+S,\beta+n)$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gampois).** La verosimilitud es $\prod_i e^{-\lambda}\lambda^{y_i}/y_i!\propto\lambda^Se^{-n\lambda}$. Multiplicada por la previa, $\lambda^{\alpha-1}e^{-\beta\lambda}$, da $\lambda^{\alpha+S-1}e^{-(\beta+n)\lambda}$, el núcleo de la $\text{Gamma}(\alpha+S,\beta+n)$.
 
 ∎
 
@@ -91,7 +91,7 @@ $$
 
 una **binomial negativa** (*negative binomial*) con media $\alpha'/\beta'$ y varianza $\frac{\alpha'}{\beta'}\bigl(1+\frac1{\beta'}\bigr)$.
 
-**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-binneg).** Por la [proposición de la predictiva del cap. 1](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html), $P(\tilde y=k\mid y)=\int_0^\infty\frac{e^{-\lambda}\lambda^k}{k!}\cdot\frac{\beta'^{\alpha'}}{\Gamma(\alpha')}\lambda^{\alpha'-1}e^{-\beta'\lambda}d\lambda=\frac{\beta'^{\alpha'}}{k!\,\Gamma(\alpha')}\int_0^\infty\lambda^{\alpha'+k-1}e^{-(\beta'+1)\lambda}d\lambda$. La integral es $\Gamma(\alpha'+k)/(\beta'+1)^{\alpha'+k}$, y reordenando sale [(2.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-binneg). Por la esperanza y la varianza totales, $E(\tilde y)=E(\lambda)=\alpha'/\beta'$ y $\text{Var}(\tilde y)=E(\lambda)+\text{Var}(\lambda)=\alpha'/\beta'+\alpha'/\beta'^2$. $\blacksquare$
+**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-binneg).** Por la [proposición de la predictiva del cap. 1](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html), $P(\tilde y=k\mid y)=\int_0^\infty\frac{e^{-\lambda}\lambda^k}{k!}\cdot\frac{\beta'^{\alpha'}}{\Gamma(\alpha')}\lambda^{\alpha'-1}e^{-\beta'\lambda}d\lambda=\frac{\beta'^{\alpha'}}{k!\,\Gamma(\alpha')}\int_0^\infty\lambda^{\alpha'+k-1}e^{-(\beta'+1)\lambda}d\lambda$. La integral es $\Gamma(\alpha'+k)/(\beta'+1)^{\alpha'+k}$, y reordenando sale [(2.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-binneg). Por la esperanza y la varianza totales, $E(\tilde y)=E(\lambda)=\alpha'/\beta'$ y $\text{Var}(\tilde y)=E(\lambda)+\text{Var}(\lambda)=\alpha'/\beta'+\alpha'/\beta'^2$.
 
 ∎
 
@@ -101,7 +101,7 @@ El mismo par sirve para tiempos. Si la vida de una batería es exponencial con t
 
 **Teorema 2.10** (gamma-exponencial). Si $t_1,\dots,t_n\mid\lambda$ son independientes $\text{Exp}(\lambda)$ (densidad $\lambda e^{-\lambda t}$) y $\lambda\sim\text{Gamma}(\alpha,\beta)$, entonces $\lambda\mid t\sim\text{Gamma}(\alpha+n,\ \beta+\sum t_i)$.
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gamexp).** $\prod_i\lambda e^{-\lambda t_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}=\lambda^{\alpha+n-1}e^{-(\beta+\sum t_i)\lambda}$. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gamexp).** $\prod_i\lambda e^{-\lambda t_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}=\lambda^{\alpha+n-1}e^{-(\beta+\sum t_i)\lambda}$.
 
 ∎
 
@@ -201,7 +201,7 @@ $$
 -2\log\pi(\mu\mid y)=\frac{(\mu-\mu_0)^2}{\tau_0^2}+\frac{n(\mu-\bar y)^2}{\sigma^2}+c=\Bigl(\frac1{\tau_0^2}+\frac n{\sigma^2}\Bigr)\mu^2-2\mu\Bigl(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\Bigr)+c'.
 $$
 
-Con $P=1/\tau_0^2+n/\sigma^2$ y $Q=\mu_0/\tau_0^2+n\bar y/\sigma^2$, eso es $P\mu^2-2Q\mu+c'=P(\mu-Q/P)^2+c''$. Entonces $\pi(\mu\mid y)\propto\exp\{-\frac P2(\mu-Q/P)^2\}$, el núcleo de $N(Q/P,1/P)$, que es [(2.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-normal). $\blacksquare$
+Con $P=1/\tau_0^2+n/\sigma^2$ y $Q=\mu_0/\tau_0^2+n\bar y/\sigma^2$, eso es $P\mu^2-2Q\mu+c'=P(\mu-Q/P)^2+c''$. Entonces $\pi(\mu\mid y)\propto\exp\{-\frac P2(\mu-Q/P)^2\}$, el núcleo de $N(Q/P,1/P)$, que es [(2.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-normal).
 
 ∎
 
@@ -251,7 +251,7 @@ $$
 \kappa_0(\mu-\mu_0)^2+n(\mu-\bar y)^2=\kappa_n(\mu-\mu_n)^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2,
 $$
 
-que se comprueba desarrollando: los coeficientes de $\mu^2$ son $\kappa_0+n=\kappa_n$ a los dos lados; los de $\mu$, $-2(\kappa_0\mu_0+n\bar y)=-2\kappa_n\mu_n$; y los términos constantes, $\kappa_0\mu_0^2+n\bar y^2$ contra $\kappa_n\mu_n^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2=\frac{(\kappa_0\mu_0+n\bar y)^2+\kappa_0n(\bar y-\mu_0)^2}{\kappa_n}=\frac{(\kappa_0+n)(\kappa_0\mu_0^2+n\bar y^2)}{\kappa_n}$. Así el numerador es $2\beta_n+\kappa_n(\mu-\mu_n)^2$ y la posterior tiene la forma [(2.5)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-nig) con los nuevos hiperparámetros. $\blacksquare$
+que se comprueba desarrollando: los coeficientes de $\mu^2$ son $\kappa_0+n=\kappa_n$ a los dos lados; los de $\mu$, $-2(\kappa_0\mu_0+n\bar y)=-2\kappa_n\mu_n$; y los términos constantes, $\kappa_0\mu_0^2+n\bar y^2$ contra $\kappa_n\mu_n^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2=\frac{(\kappa_0\mu_0+n\bar y)^2+\kappa_0n(\bar y-\mu_0)^2}{\kappa_n}=\frac{(\kappa_0+n)(\kappa_0\mu_0^2+n\bar y^2)}{\kappa_n}$. Así el numerador es $2\beta_n+\kappa_n(\mu-\mu_n)^2$ y la posterior tiene la forma [(2.5)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-nig) con los nuevos hiperparámetros.
 
 ∎
 
@@ -263,7 +263,7 @@ $$
 \Bigl[1+\frac{\kappa_n(\mu-\mu_n)^2}{2\beta_n}\Bigr]^{-(2\alpha_n+1)/2}=\Bigl[1+\frac1\nu\Bigl(\frac{\mu-\mu_n}{e}\Bigr)^2\Bigr]^{-(\nu+1)/2},
 $$
 
-con $\nu=2\alpha_n$ y $e^2=\beta_n/(\alpha_n\kappa_n)$, que es el núcleo de la $t_\nu(\mu_n,e)$. $\blacksquare$
+con $\nu=2\alpha_n$ y $e^2=\beta_n/(\alpha_n\kappa_n)$, que es el núcleo de la $t_\nu(\mu_n,e)$.
 
 ∎
 
@@ -309,7 +309,7 @@ $$
 K\bigl(\chi+\textstyle\sum T,\,\nu+n\bigr)=K(\chi,\nu)\displaystyle\int\pi(\theta\mid\chi,\nu)\prod_i\frac{p(y_i\mid\theta)}{h(y_i)}\,d\theta=\frac{K(\chi,\nu)\,m(y)}{\prod_ih(y_i)},
 $$
 
-finita porque la evidencia lo es (y $h(y_i)>0$ para datos posibles). Dividir el núcleo por esa área da $\pi(\theta\mid\chi+\sum T,\nu+n)$. $\blacksquare$
+finita porque la evidencia lo es (y $h(y_i)>0$ para datos posibles). Dividir el núcleo por esa área da $\pi(\theta\mid\chi+\sum T,\nu+n)$.
 
 ∎
 
@@ -333,7 +333,7 @@ $$
 
 donde $m_k(y)=\int p(y\mid\theta)\pi_k(\theta)\,d\theta$ es la evidencia de la componente $k$.
 
-**Demostración · [Proposición 2.20](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-mezcla).** $p(y\mid\theta)\pi(\theta)=\sum_kw_k\,p(y\mid\theta)\pi_k(\theta)=\sum_kw_k\,m_k(y)\,\pi_k(\theta\mid y)$, por Bayes en cada componente. Integrando en $\theta$, $m(y)=\sum_kw_km_k(y)$. Dividir la primera igualdad por $m(y)$ da [(2.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-mezcla). $\blacksquare$
+**Demostración · [Proposición 2.20](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-mezcla).** $p(y\mid\theta)\pi(\theta)=\sum_kw_k\,p(y\mid\theta)\pi_k(\theta)=\sum_kw_k\,m_k(y)\,\pi_k(\theta\mid y)$, por Bayes en cada componente. Integrando en $\theta$, $m(y)=\sum_kw_km_k(y)$. Dividir la primera igualdad por $m(y)$ da [(2.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-mezcla).
 
 ∎
 

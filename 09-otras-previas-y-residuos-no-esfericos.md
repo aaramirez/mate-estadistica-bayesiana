@@ -61,7 +61,7 @@ $$
 (\sigma^2)^{-(a_0+n/2)-1}\exp\{-(b_0+\frac12\|y-X\beta\|^2)/\sigma^2\},
 $$
 
-el núcleo de la gamma inversa [(9.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-cs). $\blacksquare$
+el núcleo de la gamma inversa [(9.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-cs).
 
 ∎
 
@@ -115,7 +115,7 @@ $$
 -2\sigma^2\log\pi(\beta)=-2\sigma^2\sum_j\bigl(-\frac{\lambda|\beta_j|}{2\sigma^2}\bigr)+\text{cte}=\lambda\|\beta\|_1+\text{cte}.
 $$
 
-Las constantes no cambian dónde está el mínimo. $\blacksquare$
+Las constantes no cambian dónde está el mínimo.
 
 ∎
 
@@ -165,7 +165,7 @@ $$
 \frac2\pi\kappa\cdot\frac12\kappa^{-3/2}(1-\kappa)^{-1/2}=\frac1\pi\kappa^{-1/2}(1-\kappa)^{-1/2},
 $$
 
-la $\text{Beta}(\frac12,\frac12)$. La última igualdad es la ley de la esperanza total. $\blacksquare$
+la $\text{Beta}(\frac12,\frac12)$. La última igualdad es la ley de la esperanza total.
 
 ∎
 
@@ -201,7 +201,7 @@ $$
 p(\varepsilon)=\frac{\Gamma(\frac{\nu+1}2)}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,\sigma}\bigl(1+\frac{\varepsilon^2}{\nu\sigma^2}\bigr)^{-\frac{\nu+1}2},
 $$
 
-la densidad de $t_\nu(0,\sigma)$. $\blacksquare$
+la densidad de $t_\nu(0,\sigma)$.
 
 ∎
 
@@ -219,7 +219,7 @@ $$
 \lambda_i^{1/2}e^{-\lambda_ir_i^2/(2\sigma^2)}\cdot\lambda_i^{\nu/2-1}e^{-\nu\lambda_i/2}=\lambda_i^{\frac{\nu+1}2-1}e^{-\lambda_i(\nu+r_i^2/\sigma^2)/2},
 $$
 
-el núcleo de la gamma de [(9.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-lam); su media es forma sobre tasa. Lo que depende de $\beta$ es $\exp\{-\frac1{2\sigma^2}\sum\lambda_i(y_i-x_i'\beta)^2\}$, la normal centrada en mínimos cuadrados ponderados, como en la proposición de la previa de referencia del [cap. 8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html) con los datos multiplicados por $\sqrt{\lambda_i}$. Lo que depende de $\sigma^2$ es $(\sigma^2)^{-n/2-1}\exp\{-\sum\lambda_ir_i^2/(2\sigma^2)\}$. $\blacksquare$
+el núcleo de la gamma de [(9.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-lam); su media es forma sobre tasa. Lo que depende de $\beta$ es $\exp\{-\frac1{2\sigma^2}\sum\lambda_i(y_i-x_i'\beta)^2\}$, la normal centrada en mínimos cuadrados ponderados, como en la proposición de la previa de referencia del [cap. 8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html) con los datos multiplicados por $\sqrt{\lambda_i}$. Lo que depende de $\sigma^2$ es $(\sigma^2)^{-n/2-1}\exp\{-\sum\lambda_ir_i^2/(2\sigma^2)\}$.
 
 ∎
 
@@ -350,7 +350,7 @@ $$
 \int(\sigma_0^2)^{-(n-p)/2-1}e^{-\text{SCE}_W/(2\sigma_0^2)}d\sigma_0^2\propto\text{SCE}_W^{-(n-p)/2}.
 $$
 
-Junto con $|W|^{1/2}$, es [(9.8)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-hetg). $\blacksquare$
+Junto con $|W|^{1/2}$, es [(9.8)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-hetg).
 
 ∎
 
@@ -396,7 +396,7 @@ $$
 (2\pi\sigma_u^2)^{-1/2}\exp\{-\frac{(\varepsilon_t-\rho\varepsilon_{t-1})^2}{2\sigma_u^2}\}.
 $$
 
-Con $\varepsilon_t=y_t-x_t'\beta$, se tiene $\sqrt{1-\rho^2}\,\varepsilon_1=y^*_1-x^{*\prime}_1\beta$ y $\varepsilon_t-\rho\varepsilon_{t-1}=y^*_t-x^{*\prime}_t\beta$; la suma de los cuadrados es $\|y^*-X^*\beta\|^2$. El cambio de variable de $\varepsilon$ a $y$ es una traslación, con jacobiano 1. $\blacksquare$
+Con $\varepsilon_t=y_t-x_t'\beta$, se tiene $\sqrt{1-\rho^2}\,\varepsilon_1=y^*_1-x^{*\prime}_1\beta$ y $\varepsilon_t-\rho\varepsilon_{t-1}=y^*_t-x^{*\prime}_t\beta$; la suma de los cuadrados es $\|y^*-X^*\beta\|^2$. El cambio de variable de $\varepsilon$ a $y$ es una traslación, con jacobiano 1.
 
 ∎
 

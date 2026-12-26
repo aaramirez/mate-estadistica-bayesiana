@@ -51,7 +51,7 @@ $$
 \frac{m(y_{1:i})}{m(y_{1:i-1})}=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{1:i-1})\,d\theta=p(y_i\mid y_{1:i-1}).
 $$
 
-Multiplicando de $i=1$ a $n$, el producto es telescópico y da $m(y_{1:n})/m(y_{1:0})=m(y_{1:n})$, porque $m(y_{1:0})=1$. $\square$
+Multiplicando de $i=1$ a $n$, el producto es telescópico y da $m(y_{1:n})/m(y_{1:0})=m(y_{1:n})$, porque $m(y_{1:0})=1$.
 
 ∎
 
@@ -137,7 +137,7 @@ $$
 B_{01}=\frac{(2\pi v_0)^{-1/2}e^{-\bar y^2/(2v_0)}}{(2\pi v_1)^{-1/2}e^{-\bar y^2/(2v_1)}}=\sqrt{\frac{v_1}{v_0}}\exp\Bigl(-\frac{\bar y^2}{2v_0}\Bigl(1-\frac{v_0}{v_1}\Bigr)\Bigr)=\sqrt{1+r}\,\exp\Bigl(-\frac{z^2}{2}\frac{r}{1+r}\Bigr),
 $$
 
-porque $\bar y^2/v_0=z^2$ y $1-1/(1+r)=r/(1+r)$. Cuando $r\to\infty$, el exponente tiende a $-z^2/2$, que es finito, y $\sqrt{1+r}\to\infty$. Para el mínimo, $g(r)=\log B_{01}=\tfrac12\log(1+r)-\tfrac{z^2}{2}\tfrac{r}{1+r}$ tiene $g'(r)=\tfrac{1}{2(1+r)}-\tfrac{z^2}{2(1+r)^2}=\tfrac{(1+r)-z^2}{2(1+r)^2}$, que es negativa para $1+r<z^2$ y positiva después. El mínimo está en $1+r=z^2$, donde $B_{01}=|z|\,e^{-(z^2-1)/2}$. $\square$
+porque $\bar y^2/v_0=z^2$ y $1-1/(1+r)=r/(1+r)$. Cuando $r\to\infty$, el exponente tiende a $-z^2/2$, que es finito, y $\sqrt{1+r}\to\infty$. Para el mínimo, $g(r)=\log B_{01}=\tfrac12\log(1+r)-\tfrac{z^2}{2}\tfrac{r}{1+r}$ tiene $g'(r)=\tfrac{1}{2(1+r)}-\tfrac{z^2}{2(1+r)^2}=\tfrac{(1+r)-z^2}{2(1+r)^2}$, que es negativa para $1+r<z^2$ y positiva después. El mínimo está en $1+r=z^2$, donde $B_{01}=|z|\,e^{-(z^2-1)/2}$.
 
 ∎
 
@@ -173,7 +173,7 @@ $$
 \log m(y)=\log p(y\mid\tilde\theta)+\log\pi(\tilde\theta)+\frac d2\log(2\pi)-\frac12\log\det H+o_p(1).
 $$
 
-Se reemplaza cada término. Como $\log\pi$ no crece con $n$ y $\log p(y\mid\theta)$ es una suma de $n$ términos, $\tilde\theta-\hat\theta=O_p(1/n)$; y como el gradiente de $\log p(y\mid\cdot)$ se anula en $\hat\theta$, el desarrollo de Taylor da $\log p(y\mid\tilde\theta)=\log p(y\mid\hat\theta)+O_p(1/n)$. Por la ley de los grandes números, $H=n\,\bar I+O_p(\sqrt n)$, con $\bar I$ la información de Fisher de una observación en $\hat\theta$, que es definida positiva; entonces $\log\det H=d\log n+\log\det\bar I+o_p(1)$. Los términos $\log\pi(\tilde\theta)$, $\tfrac d2\log 2\pi$ y $\log\det\bar I$ son $O_p(1)$. Juntando, $\log m(y)=\log p(y\mid\hat\theta)-\tfrac d2\log n+O_p(1)$, y al multiplicar por $-2$ sale el BIC. $\square$
+Se reemplaza cada término. Como $\log\pi$ no crece con $n$ y $\log p(y\mid\theta)$ es una suma de $n$ términos, $\tilde\theta-\hat\theta=O_p(1/n)$; y como el gradiente de $\log p(y\mid\cdot)$ se anula en $\hat\theta$, el desarrollo de Taylor da $\log p(y\mid\tilde\theta)=\log p(y\mid\hat\theta)+O_p(1/n)$. Por la ley de los grandes números, $H=n\,\bar I+O_p(\sqrt n)$, con $\bar I$ la información de Fisher de una observación en $\hat\theta$, que es definida positiva; entonces $\log\det H=d\log n+\log\det\bar I+o_p(1)$. Los términos $\log\pi(\tilde\theta)$, $\tfrac d2\log 2\pi$ y $\log\det\bar I$ son $O_p(1)$. Juntando, $\log m(y)=\log p(y\mid\hat\theta)-\tfrac d2\log n+O_p(1)$, y al multiplicar por $-2$ sale el BIC.
 
 ∎
 
@@ -213,7 +213,7 @@ $$
 p(y_i\mid y_{-i})=\frac{1}{E_{\theta\mid y}\bigl[1/p(y_i\mid\theta)\bigr]} .\tag{6.10}
 $$
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-estadistica-bayesiana/06-seleccion-de-modelos.html#bay06-loo).** Por la independencia condicional, $\pi(\theta\mid y)\propto p(y_i\mid\theta)\,p(y_{-i}\mid\theta)\,\pi(\theta)\propto p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})$, de donde $\pi(\theta\mid y_{-i})=c\,\pi(\theta\mid y)/p(y_i\mid\theta)$ con $c^{-1}=\int\pi(\theta\mid y)/p(y_i\mid\theta)\,d\theta=E_{\theta\mid y}[1/p(y_i\mid\theta)]$. Entonces $p(y_i\mid y_{-i})=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})\,d\theta=c\int\pi(\theta\mid y)\,d\theta=c$. $\square$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-estadistica-bayesiana/06-seleccion-de-modelos.html#bay06-loo).** Por la independencia condicional, $\pi(\theta\mid y)\propto p(y_i\mid\theta)\,p(y_{-i}\mid\theta)\,\pi(\theta)\propto p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})$, de donde $\pi(\theta\mid y_{-i})=c\,\pi(\theta\mid y)/p(y_i\mid\theta)$ con $c^{-1}=\int\pi(\theta\mid y)/p(y_i\mid\theta)\,d\theta=E_{\theta\mid y}[1/p(y_i\mid\theta)]$. Entonces $p(y_i\mid y_{-i})=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})\,d\theta=c\int\pi(\theta\mid y)\,d\theta=c$.
 
 ∎
 

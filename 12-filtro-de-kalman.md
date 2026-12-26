@@ -82,7 +82,7 @@ $$
 
 porque $\operatorname{Cov}(x_t,y_t)=\operatorname{Cov}(x_t,Fx_t+v_t)=R_tF^\top$. La marginal de $y_t$ es la afirmación 2.
 
-**Corrección.** Para un vector normal partido en $(u,z)$ con medias $(\mu_u,\mu_z)$ y covarianzas $\Sigma_{uu},\Sigma_{uz},\Sigma_{zz}$, la condicional es $u\mid z\sim N(\mu_u+\Sigma_{uz}\Sigma_{zz}^{-1}(z-\mu_z),\ \Sigma_{uu}-\Sigma_{uz}\Sigma_{zz}^{-1}\Sigma_{zu})$, con el complemento de Schur ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Con $u=x_t$, $z=y_t$: $\Sigma_{uz}\Sigma_{zz}^{-1}=R_tF^\top Q_t^{-1}=K_t$, la media es $a_t+K_t(y_t-Fa_t)$ y la covarianza $R_t-K_tFR_t=(I-K_tF)R_t$. Esa covarianza también se escribe $R_t-K_tQ_tK_t^\top$, porque $K_tQ_tK_t^\top=R_tF^\top Q_t^{-1}FR_t=K_tFR_t$. Y como $p(x_t\mid y_t,y_{1:t-1})$ es exactamente $p(x_t\mid y_{1:t})$, esa condicional es la distribución de filtrado. $\blacksquare$
+**Corrección.** Para un vector normal partido en $(u,z)$ con medias $(\mu_u,\mu_z)$ y covarianzas $\Sigma_{uu},\Sigma_{uz},\Sigma_{zz}$, la condicional es $u\mid z\sim N(\mu_u+\Sigma_{uz}\Sigma_{zz}^{-1}(z-\mu_z),\ \Sigma_{uu}-\Sigma_{uz}\Sigma_{zz}^{-1}\Sigma_{zu})$, con el complemento de Schur ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Con $u=x_t$, $z=y_t$: $\Sigma_{uz}\Sigma_{zz}^{-1}=R_tF^\top Q_t^{-1}=K_t$, la media es $a_t+K_t(y_t-Fa_t)$ y la covarianza $R_t-K_tFR_t=(I-K_tF)R_t$. Esa covarianza también se escribe $R_t-K_tQ_tK_t^\top$, porque $K_tQ_tK_t^\top=R_tF^\top Q_t^{-1}FR_t=K_tFR_t$. Y como $p(x_t\mid y_t,y_{1:t-1})$ es exactamente $p(x_t\mid y_{1:t})$, esa condicional es la distribución de filtrado.
 
 ∎
 
@@ -102,7 +102,7 @@ $$
 -\frac{(\mu_t-a_t)^2}{2R_t}-\frac{(y_t-\mu_t)^2}{2r}=-\frac12\Bigl(\frac1{R_t}+\frac1r\Bigr)\mu_t^2+\Bigl(\frac{a_t}{R_t}+\frac{y_t}{r}\Bigr)\mu_t+\text{cte}.
 $$
 
-Es el exponente de una normal con precisión $1/C_t=1/R_t+1/r$ y media $m_t=C_t(a_t/R_t+y_t/r)$. Como $C_t=R_tr/(R_t+r)$, los pesos son $C_t/R_t=r/(R_t+r)=1-K_t$ y $C_t/r=R_t/(R_t+r)=K_t$, y $m_t=(1-K_t)a_t+K_ty_t=a_t+K_t(y_t-a_t)$. $\blacksquare$
+Es el exponente de una normal con precisión $1/C_t=1/R_t+1/r$ y media $m_t=C_t(a_t/R_t+y_t/r)$. Como $C_t=R_tr/(R_t+r)$, los pesos son $C_t/R_t=r/(R_t+r)=1-K_t$ y $C_t/r=R_t/(R_t+r)=K_t$, y $m_t=(1-K_t)a_t+K_ty_t=a_t+K_t(y_t-a_t)$.
 
 ∎
 
@@ -142,7 +142,7 @@ $$
 
 La ganancia estacionaria solo depende del cociente $\lambda=q/r$: $K^*=(-\lambda+\sqrt{\lambda^2+4\lambda})/2$.
 
-**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-estacionaria).** Por [(12.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-escalar), $C_t=R_tr/(R_t+r)$ con $R_t=C_{t-1}+q$, es decir, $C_t=g(C_{t-1})$. **Punto fijo.** $C=g(C)$ equivale a $C(C+q+r)=(C+q)r$, o sea $C^2+qC-qr=0$, cuya única raíz positiva es $C^*$. **Convergencia.** $g'(C)=r^2/(C+q+r)^2$, que está en $(0,1)$ para $C\ge0$ porque $q>0$; más aún, $g'(C)\le r^2/(q+r)^2=:\rho<1$. Por el teorema del valor medio, $|C_t-C^*|=|g(C_{t-1})-g(C^*)|\le\rho\,|C_{t-1}-C^*|$, y $|C_t-C^*|\le\rho^t|C_0-C^*|\to0$. **Ganancia.** $K^*=R^*/(R^*+r)$ con $R^*=C^*+q$, y como $C^*=R^*r/(R^*+r)=K^*r$, $K^*=C^*/r$. Dividiendo la ecuación del punto fijo entre $r^2$ queda $(C^*/r)^2+\lambda(C^*/r)-\lambda=0$, que da la fórmula en $\lambda$. $\blacksquare$
+**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-estacionaria).** Por [(12.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-escalar), $C_t=R_tr/(R_t+r)$ con $R_t=C_{t-1}+q$, es decir, $C_t=g(C_{t-1})$. **Punto fijo.** $C=g(C)$ equivale a $C(C+q+r)=(C+q)r$, o sea $C^2+qC-qr=0$, cuya única raíz positiva es $C^*$. **Convergencia.** $g'(C)=r^2/(C+q+r)^2$, que está en $(0,1)$ para $C\ge0$ porque $q>0$; más aún, $g'(C)\le r^2/(q+r)^2=:\rho<1$. Por el teorema del valor medio, $|C_t-C^*|=|g(C_{t-1})-g(C^*)|\le\rho\,|C_{t-1}-C^*|$, y $|C_t-C^*|\le\rho^t|C_0-C^*|\to0$. **Ganancia.** $K^*=R^*/(R^*+r)$ con $R^*=C^*+q$, y como $C^*=R^*r/(R^*+r)=K^*r$, $K^*=C^*/r$. Dividiendo la ecuación del punto fijo entre $r^2$ queda $(C^*/r)^2+\lambda(C^*/r)-\lambda=0$, que da la fórmula en $\lambda$.
 
 ∎
 
@@ -180,7 +180,7 @@ $$
 
 donde $v_t=y_t-f_t$ y $Q_t$ son el error de predicción y su covarianza que calcula el filtro. En el nivel local, $Q_t=F_t=R_t+r$ y cada término es $-\frac12[\log(2\pi F_t)+v_t^2/F_t]$.
 
-**Demostración · [Teorema 12.7](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-dep).** La primera igualdad es la regla de la cadena para densidades: $p(y_{1:n})=p(y_1)\,p(y_2\mid y_1)\cdots p(y_n\mid y_{1:n-1})$, con $p(y_1\mid y_{1:0})=p(y_1)$. Por la afirmación 2 del [Teorema 12.3](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-kalman), cada factor es la densidad normal $N(y_t;f_t,Q_t)$ en $\mathbb R^k$, cuyo logaritmo es $-\frac12[k\log2\pi+\log\det Q_t+(y_t-f_t)^\top Q_t^{-1}(y_t-f_t)]$. Sumando sale [(12.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-dep). $\blacksquare$
+**Demostración · [Teorema 12.7](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-dep).** La primera igualdad es la regla de la cadena para densidades: $p(y_{1:n})=p(y_1)\,p(y_2\mid y_1)\cdots p(y_n\mid y_{1:n-1})$, con $p(y_1\mid y_{1:0})=p(y_1)$. Por la afirmación 2 del [Teorema 12.3](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-kalman), cada factor es la densidad normal $N(y_t;f_t,Q_t)$ en $\mathbb R^k$, cuyo logaritmo es $-\frac12[k\log2\pi+\log\det Q_t+(y_t-f_t)^\top Q_t^{-1}(y_t-f_t)]$. Sumando sale [(12.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-dep).
 
 ∎
 
@@ -208,7 +208,7 @@ $$
 \begin{gathered}J_t=C_tG^\top R_{t+1}^{-1},\qquad s_t=m_t+J_t\,(s_{t+1}-a_{t+1}),\\ S_t=C_t+J_t\,(S_{t+1}-R_{t+1})\,J_t^\top.\end{gathered}\tag{12.7}
 $$
 
-**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-rts).** La idea es condicionar en el estado de mañana, que resume todo el futuro. **Paso 1.** Dado $x_{t+1}$, el estado $x_t$ no depende de $y_{t+1:n}$: en el grafo, el futuro solo se conecta con $x_t$ a través de $x_{t+1}$. Así que $p(x_t\mid x_{t+1},y_{1:n})=p(x_t\mid x_{t+1},y_{1:t})$. **Paso 2.** Dado $y_{1:t}$, el par $(x_t,x_{t+1})$ es normal con medias $(m_t,a_{t+1})$, covarianzas $C_t$ y $R_{t+1}$ y $\operatorname{Cov}(x_t,x_{t+1})=\operatorname{Cov}(x_t,Gx_t+w_{t+1})=C_tG^\top$. La condicional normal da $x_t\mid x_{t+1},y_{1:t}\sim N(m_t+J_t(x_{t+1}-a_{t+1}),\ C_t-J_tR_{t+1}J_t^\top)$. **Paso 3.** Se promedia sobre $x_{t+1}\mid y_{1:n}\sim N(s_{t+1},S_{t+1})$. Por la esperanza total, $s_t=m_t+J_t(s_{t+1}-a_{t+1})$. Por la varianza total, $S_t=C_t-J_tR_{t+1}J_t^\top+J_tS_{t+1}J_t^\top$, que es [(12.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-rts). La mezcla de normales con media lineal en $x_{t+1}$ y varianza fija, con $x_{t+1}$ normal, es normal. $\blacksquare$
+**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-rts).** La idea es condicionar en el estado de mañana, que resume todo el futuro. **Paso 1.** Dado $x_{t+1}$, el estado $x_t$ no depende de $y_{t+1:n}$: en el grafo, el futuro solo se conecta con $x_t$ a través de $x_{t+1}$. Así que $p(x_t\mid x_{t+1},y_{1:n})=p(x_t\mid x_{t+1},y_{1:t})$. **Paso 2.** Dado $y_{1:t}$, el par $(x_t,x_{t+1})$ es normal con medias $(m_t,a_{t+1})$, covarianzas $C_t$ y $R_{t+1}$ y $\operatorname{Cov}(x_t,x_{t+1})=\operatorname{Cov}(x_t,Gx_t+w_{t+1})=C_tG^\top$. La condicional normal da $x_t\mid x_{t+1},y_{1:t}\sim N(m_t+J_t(x_{t+1}-a_{t+1}),\ C_t-J_tR_{t+1}J_t^\top)$. **Paso 3.** Se promedia sobre $x_{t+1}\mid y_{1:n}\sim N(s_{t+1},S_{t+1})$. Por la esperanza total, $s_t=m_t+J_t(s_{t+1}-a_{t+1})$. Por la varianza total, $S_t=C_t-J_tR_{t+1}J_t^\top+J_tS_{t+1}J_t^\top$, que es [(12.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-rts). La mezcla de normales con media lineal en $x_{t+1}$ y varianza fija, con $x_{t+1}$ normal, es normal.
 
 ∎
 

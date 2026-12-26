@@ -85,7 +85,7 @@ $$
 \pi(\beta,\tau\mid y)\propto\tau^{a_0+n/2-1}e^{-b_n\tau}\cdot\tau^{p/2}\exp\left\{-\tfrac\tau2(\beta-m_n)'V_n^{-1}(\beta-m_n)\right\}.
 $$
 
-El segundo factor es, salvo la constante $(2\pi)^{-p/2}|V_n|^{-1/2}$, que no depende de los parámetros, la densidad $N_p(m_n,\tau^{-1}V_n)$ de $\beta$ dado $\tau$; el primero es el núcleo de $\text{Gamma}(a_n,b_n)$. Falta ver que $b_n>0$: $2(b_n-b_0)$ es el mínimo en $\beta$ de una suma de dos formas cuadráticas no negativas, así que $b_n\ge b_0>0$. $\blacksquare$
+El segundo factor es, salvo la constante $(2\pi)^{-p/2}|V_n|^{-1/2}$, que no depende de los parámetros, la densidad $N_p(m_n,\tau^{-1}V_n)$ de $\beta$ dado $\tau$; el primero es el núcleo de $\text{Gamma}(a_n,b_n)$. Falta ver que $b_n>0$: $2(b_n-b_0)$ es el mínimo en $\beta$ de una suma de dos formas cuadráticas no negativas, así que $b_n\ge b_0>0$.
 
 ∎
 
@@ -93,7 +93,7 @@ Como $X'y=X'Xb$ cuando $X$ tiene rango completo, la media posterior es $m_n=(V_0
 
 **Corolario 8.6** (la t de Student de los coeficientes). Integrando $\tau$, $\beta\mid y$ tiene distribución $t$ multivariante con $\nu=2a_n$ grados de libertad, posición $m_n$ y matriz de escala $(b_n/a_n)V_n$. En particular, cada coeficiente cumple $\beta_j\mid y\sim t_{2a_n}\!\left(m_{n,j},\ \sqrt{(b_n/a_n)\,[V_n]_{jj}}\right)$, y $E(\sigma^2\mid y)=b_n/(a_n-1)$.
 
-**Demostración · [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg).** Sea $Q=(\beta-m_n)'V_n^{-1}(\beta-m_n)$. La densidad marginal de $\beta$ es proporcional a $\int_0^\infty\tau^{a_n+p/2-1}e^{-\tau(b_n+Q/2)}\,d\tau=\Gamma(a_n+p/2)\,(b_n+Q/2)^{-(a_n+p/2)}$, es decir, a $\left(1+\frac{Q}{2b_n}\right)^{-(2a_n+p)/2}$. Con $\nu=2a_n$, $\frac{Q}{2b_n}=\frac1\nu(\beta-m_n)'\left[\tfrac{b_n}{a_n}V_n\right]^{-1}(\beta-m_n)$, y $(1+\frac1\nu(\beta-m)'S^{-1}(\beta-m))^{-(\nu+p)/2}$ es el núcleo de la $t$ multivariante con $\nu$ grados de libertad, posición $m$ y escala $S$. Sus marginales son $t$ univariantes con los mismos $\nu$ y la escala del elemento diagonal (la $t$ multivariante es una normal multivariante dividida por la misma raíz de una ji cuadrada, y las marginales de la normal son normales). La media de $\sigma^2=1/\tau$ con $\tau\sim\text{Gamma}(a_n,b_n)$ es $b_n/(a_n-1)$. $\blacksquare$
+**Demostración · [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg).** Sea $Q=(\beta-m_n)'V_n^{-1}(\beta-m_n)$. La densidad marginal de $\beta$ es proporcional a $\int_0^\infty\tau^{a_n+p/2-1}e^{-\tau(b_n+Q/2)}\,d\tau=\Gamma(a_n+p/2)\,(b_n+Q/2)^{-(a_n+p/2)}$, es decir, a $\left(1+\frac{Q}{2b_n}\right)^{-(2a_n+p)/2}$. Con $\nu=2a_n$, $\frac{Q}{2b_n}=\frac1\nu(\beta-m_n)'\left[\tfrac{b_n}{a_n}V_n\right]^{-1}(\beta-m_n)$, y $(1+\frac1\nu(\beta-m)'S^{-1}(\beta-m))^{-(\nu+p)/2}$ es el núcleo de la $t$ multivariante con $\nu$ grados de libertad, posición $m$ y escala $S$. Sus marginales son $t$ univariantes con los mismos $\nu$ y la escala del elemento diagonal (la $t$ multivariante es una normal multivariante dividida por la misma raíz de una ji cuadrada, y las marginales de la normal son normales). La media de $\sigma^2=1/\tau$ con $\tau\sim\text{Gamma}(a_n,b_n)$ es $b_n/(a_n-1)$.
 
 ∎
 
@@ -115,7 +115,7 @@ con intervalos creíbles del 95 % ($t_{36;\,0{,}975}=2{,}0281$) de $(12{,}7334;\
 
 **Proposición 8.8** (con la previa de referencia, la posterior reproduce los números clásicos). Con $\pi(\beta,\tau)\propto1/\tau$ y $n>p$, $\beta\mid y\sim t_{n-p}\!\left(b,\ s^2(X'X)^{-1}\right)$ y $\tau\mid y\sim\text{Gamma}\!\left(\frac{n-p}2,\frac{\text{SCE}}2\right)$. El intervalo creíble de colas iguales de cada $\beta_j$ coincide numéricamente con el intervalo de confianza $t$ clásico.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ref).** Por la ortogonalidad del residuo de mínimos cuadrados, $\|y-X\beta\|^2=\text{SCE}+(\beta-b)'X'X(\beta-b)$. La posterior es $\pi(\beta,\tau\mid y)\propto\tau^{n/2-1}\exp\{-\frac\tau2[\text{SCE}+(\beta-b)'X'X(\beta-b)]\}$, que es $\text{NG}(b,(X'X)^{-1},\frac{n-p}2,\frac{\text{SCE}}2)$: el factor $\tau^{p/2}$ de la normal de $\beta$ sale de $\tau^{n/2-1}=\tau^{(n-p)/2-1}\tau^{p/2}$. Por el corolario [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg), $\beta\mid y$ es $t$ con $2a_n=n-p$ grados de libertad y escala $(b_n/a_n)(X'X)^{-1}=\frac{\text{SCE}}{n-p}(X'X)^{-1}=s^2(X'X)^{-1}$. La posterior es propia si $n>p$, porque entonces $a_n>0$. El intervalo de colas iguales es $b_j\pm t_{n-p;\,0{,}975}\,s\sqrt{[(X'X)^{-1}]_{jj}}$, el mismo número que el clásico. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ref).** Por la ortogonalidad del residuo de mínimos cuadrados, $\|y-X\beta\|^2=\text{SCE}+(\beta-b)'X'X(\beta-b)$. La posterior es $\pi(\beta,\tau\mid y)\propto\tau^{n/2-1}\exp\{-\frac\tau2[\text{SCE}+(\beta-b)'X'X(\beta-b)]\}$, que es $\text{NG}(b,(X'X)^{-1},\frac{n-p}2,\frac{\text{SCE}}2)$: el factor $\tau^{p/2}$ de la normal de $\beta$ sale de $\tau^{n/2-1}=\tau^{(n-p)/2-1}\tau^{p/2}$. Por el corolario [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg), $\beta\mid y$ es $t$ con $2a_n=n-p$ grados de libertad y escala $(b_n/a_n)(X'X)^{-1}=\frac{\text{SCE}}{n-p}(X'X)^{-1}=s^2(X'X)^{-1}$. La posterior es propia si $n>p$, porque entonces $a_n>0$. El intervalo de colas iguales es $b_j\pm t_{n-p;\,0{,}975}\,s\sqrt{[(X'X)^{-1}]_{jj}}$, el mismo número que el clásico.
 
 ∎
 
@@ -226,7 +226,7 @@ $$
 
 con SCT la suma de cuadrados total. La media posterior de las pendientes es la de mínimos cuadrados encogida hacia cero por $g/(1+g)$.
 
-**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-gcontr).** Como $Z'\mathbf 1=0$, $\|y-\alpha\mathbf 1-Z\beta\|^2=n(\bar y-\alpha)^2+\|y_c-Z\beta\|^2$ con $y_c=y-\bar y\mathbf 1$, y la integral en $\alpha$ deja un factor $\sigma\sqrt{2\pi/n}$. En $\beta$, dado $\sigma^2$, se multiplican $\exp\{-\frac1{2\sigma^2}\|y_c-Z\beta\|^2\}$ y $\exp\{-\frac1{2g\sigma^2}\beta'Z'Z\beta\}$. Es el [Teorema 8.5](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-post) con $V_0=g(Z'Z)^{-1}$ y $m_0=0$: $V_n^{-1}=Z'Z/g+Z'Z=\frac{1+g}{g}Z'Z$, así que $V_n=\frac g{1+g}(Z'Z)^{-1}$ y $m_n=V_nZ'y_c=\frac g{1+g}(Z'Z)^{-1}Z'y=\frac g{1+g}b$. El resto del exponente es $y_c'y_c-m_n'V_n^{-1}m_n=\text{SCT}-\frac g{1+g}b'Z'Zb$, y $b'Z'Zb=R^2\,\text{SCT}$ es la suma de cuadrados explicada. Las potencias de $\sigma^2$: $-\frac n2$ de la verosimilitud, $+\frac12$ de la integral de $\alpha$, $-\frac k2$ de la previa de $\beta$, $-1$ de $\pi(\sigma^2)$ y $+\frac k2$ al integrar $\beta$; suman $-\frac{n-1}2-1$, el exponente de una $\text{GI}(\frac{n-1}2,\cdot)$. $\blacksquare$
+**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-gcontr).** Como $Z'\mathbf 1=0$, $\|y-\alpha\mathbf 1-Z\beta\|^2=n(\bar y-\alpha)^2+\|y_c-Z\beta\|^2$ con $y_c=y-\bar y\mathbf 1$, y la integral en $\alpha$ deja un factor $\sigma\sqrt{2\pi/n}$. En $\beta$, dado $\sigma^2$, se multiplican $\exp\{-\frac1{2\sigma^2}\|y_c-Z\beta\|^2\}$ y $\exp\{-\frac1{2g\sigma^2}\beta'Z'Z\beta\}$. Es el [Teorema 8.5](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-post) con $V_0=g(Z'Z)^{-1}$ y $m_0=0$: $V_n^{-1}=Z'Z/g+Z'Z=\frac{1+g}{g}Z'Z$, así que $V_n=\frac g{1+g}(Z'Z)^{-1}$ y $m_n=V_nZ'y_c=\frac g{1+g}(Z'Z)^{-1}Z'y=\frac g{1+g}b$. El resto del exponente es $y_c'y_c-m_n'V_n^{-1}m_n=\text{SCT}-\frac g{1+g}b'Z'Zb$, y $b'Z'Zb=R^2\,\text{SCT}$ es la suma de cuadrados explicada. Las potencias de $\sigma^2$: $-\frac n2$ de la verosimilitud, $+\frac12$ de la integral de $\alpha$, $-\frac k2$ de la previa de $\beta$, $-1$ de $\pi(\sigma^2)$ y $+\frac k2$ al integrar $\beta$; suman $-\frac{n-1}2-1$, el exponente de una $\text{GI}(\frac{n-1}2,\cdot)$.
 
 ∎
 
@@ -246,7 +246,7 @@ $$
 m_\gamma(y)=K\,(1+g)^{-k_\gamma/2}\Bigl[\text{SCT}\Bigl(1-\tfrac g{1+g}R^2_\gamma\Bigr)\Bigr]^{-(n-1)/2},
 $$
 
-con la misma constante $K$ en todos los modelos, porque $\alpha$ y $\sigma^2$ son comunes y tienen la misma previa (por eso la previa impropia no estorba). El modelo nulo es el caso $k=0$, $R^2=0$. Dividiendo, $(1+g)^{-k_\gamma/2}(1-\frac g{1+g}R^2_\gamma)^{-(n-1)/2}=(1+g)^{-k_\gamma/2}\bigl(\frac{1+g(1-R_\gamma^2)}{1+g}\bigr)^{-(n-1)/2}$, que es [(8.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-gbf). $\blacksquare$
+con la misma constante $K$ en todos los modelos, porque $\alpha$ y $\sigma^2$ son comunes y tienen la misma previa (por eso la previa impropia no estorba). El modelo nulo es el caso $k=0$, $R^2=0$. Dividiendo, $(1+g)^{-k_\gamma/2}(1-\frac g{1+g}R^2_\gamma)^{-(n-1)/2}=(1+g)^{-k_\gamma/2}\bigl(\frac{1+g(1-R_\gamma^2)}{1+g}\bigr)^{-(n-1)/2}$, que es [(8.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-gbf).
 
 ∎
 
@@ -266,7 +266,7 @@ La previa g se puede leer como datos: $\beta\sim N(0,g\sigma^2(Z'Z)^{-1})$ es lo
 
 **Proposición 8.14** (la previa conjugada son datos ficticios). Sean $X_0$ ($n_0\times p$) e $y_0$ tales que $X_0'X_0=V_0^{-1}$ y $X_0'y_0=V_0^{-1}m_0$; existen siempre, por ejemplo con $X_0=L'$ e $y_0=L'm_0$, donde $V_0^{-1}=LL'$ es la factorización de Cholesky. Entonces la media posterior $m_n$ es el estimador de mínimos cuadrados con los datos aumentados $\binom{X}{X_0}$ y $\binom{y}{y_0}$.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ficticios).** Mínimos cuadrados con los datos aumentados es $(X'X+X_0'X_0)^{-1}(X'y+X_0'y_0)=(X'X+V_0^{-1})^{-1}(X'y+V_0^{-1}m_0)=m_n$ por [(8.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-vm). Con $X_0=L'$, $X_0'X_0=LL'=V_0^{-1}$ y $X_0'y_0=LL'm_0=V_0^{-1}m_0$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ficticios).** Mínimos cuadrados con los datos aumentados es $(X'X+X_0'X_0)^{-1}(X'y+X_0'y_0)=(X'X+V_0^{-1})^{-1}(X'y+V_0^{-1}m_0)=m_n$ por [(8.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-vm). Con $X_0=L'$, $X_0'X_0=LL'=V_0^{-1}$ y $X_0'y_0=LL'm_0=V_0^{-1}m_0$.
 
 ∎
 
@@ -306,7 +306,7 @@ $$
 p(\tilde y\mid y)=\int_0^\infty\sqrt{\tfrac{\tau}{2\pi h}}\,e^{-\tau(\tilde y-\tilde x'm_n)^2/(2h)}\,\frac{b_n^{a_n}}{\Gamma(a_n)}\tau^{a_n-1}e^{-b_n\tau}\,d\tau\propto\Bigl(b_n+\frac{(\tilde y-\tilde x'm_n)^2}{2h}\Bigr)^{-(a_n+1/2)}.
 $$
 
-Con $\nu=2a_n$ y $s^2=b_nh/a_n$, el último paréntesis es proporcional a $\bigl(1+\frac1\nu\frac{(\tilde y-\tilde x'm_n)^2}{s^2}\bigr)^{-(\nu+1)/2}$, el núcleo de $t_\nu(\tilde x'm_n,s)$. $\blacksquare$
+Con $\nu=2a_n$ y $s^2=b_nh/a_n$, el último paréntesis es proporcional a $\bigl(1+\frac1\nu\frac{(\tilde y-\tilde x'm_n)^2}{s^2}\bigr)^{-(\nu+1)/2}$, el núcleo de $t_\nu(\tilde x'm_n,s)$.
 
 ∎
 
@@ -324,7 +324,7 @@ Un modelo bayesiano se revisa con dos preguntas distintas: ¿el código calcula 
 
 **Proposición 8.17** (el rango del parámetro verdadero es uniforme). Sean $\tilde\theta\sim\pi$, $\tilde y\mid\tilde\theta\sim p(y\mid\tilde\theta)$ y, dado $\tilde y$, $\theta^{(1)},\dots,\theta^{(L)}$ independientes de $\pi(\theta\mid\tilde y)$, con $\theta$ real y distribución continua. Entonces el rango $r=\#\{l:\theta^{(l)}<\tilde\theta\}$ es uniforme en $\{0,1,\dots,L\}$.
 
-**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-sbc).** La densidad conjunta de $(\tilde\theta,\theta^{(1)},\dots,\theta^{(L)})$ es $\int\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$. Por el teorema de Bayes, $\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)=m(\tilde y)\pi(\tilde\theta\mid\tilde y)$, así que la conjunta es $\int m(\tilde y)\,\pi(\tilde\theta\mid\tilde y)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$, simétrica en sus $L+1$ argumentos: los $L+1$ valores son intercambiables. Como no hay empates (con probabilidad 1), cada uno de ellos tiene la misma probabilidad, $1/(L+1)$, de ser el $(r+1)$-ésimo menor, para cada $r$. $\blacksquare$
+**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-sbc).** La densidad conjunta de $(\tilde\theta,\theta^{(1)},\dots,\theta^{(L)})$ es $\int\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$. Por el teorema de Bayes, $\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)=m(\tilde y)\pi(\tilde\theta\mid\tilde y)$, así que la conjunta es $\int m(\tilde y)\,\pi(\tilde\theta\mid\tilde y)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$, simétrica en sus $L+1$ argumentos: los $L+1$ valores son intercambiables. Como no hay empates (con probabilidad 1), cada uno de ellos tiene la misma probabilidad, $1/(L+1)$, de ser el $(r+1)$-ésimo menor, para cada $r$.
 
 ∎
 

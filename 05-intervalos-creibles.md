@@ -69,7 +69,7 @@ $$
 
 Si $f(a)<f(b)$, $L$ decrece: conviene correr el intervalo a la derecha. Si $f(a)>f(b)$, $L$ crece: conviene correrlo a la izquierda. Falta ver que el signo cambia una sola vez. Sea $m$ la moda. Cuando $a$ crece, $b(a)$ también crece. Mientras $b(a)\le m$, los dos extremos están en la parte creciente y $f(a)<f(b)$; cuando $a\ge m$, los dos están en la decreciente y $f(a)>f(b)$. En el tramo intermedio, $a<m<b(a)$, la función $f(a)$ es creciente en $a$ y $f(b(a))$ es decreciente en $a$, así que $f(a)-f(b(a))$ es creciente y cruza el cero a lo sumo una vez. Entonces $L$ baja y luego sube, y su mínimo está donde $f(a)=f(b)$, con $a<m<b$ (si el cruce no ocurre, el mínimo está en un borde, como cuando la moda es 0 y el intervalo es $[0,q_{1-\alpha}]$).
 
-Queda ver que ese intervalo es el HPD. Con $k=f(a)=f(b)$ y $f$ unimodal, $\{f\ge k\}=[a,b]$: dentro, la densidad está por encima de $k$ porque la moda está entre $a$ y $b$, y fuera está por debajo. Ese conjunto tiene masa $1-\alpha$, así que es el $C_k$ de [(5.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-hpd). $\blacksquare$
+Queda ver que ese intervalo es el HPD. Con $k=f(a)=f(b)$ y $f$ unimodal, $\{f\ge k\}=[a,b]$: dentro, la densidad está por encima de $k$ porque la moda está entre $a$ y $b$, y fuera está por debajo. Ese conjunto tiene masa $1-\alpha$, así que es el $C_k$ de [(5.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-hpd).
 
 ∎
 
@@ -81,7 +81,7 @@ La región HPD no siempre es un intervalo: con una posterior bimodal, que aparec
 
 **Proposición 5.6** (invariancia del intervalo de colas iguales). Si $g$ es estrictamente creciente y $[q_{\alpha/2},q_{1-\alpha/2}]$ es el intervalo de colas iguales de $\theta$, entonces $[g(q_{\alpha/2}),g(q_{1-\alpha/2})]$ es el de colas iguales de $\eta=g(\theta)$. El HPD no tiene esta propiedad.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-invariancia).** Como $g$ es creciente, $P(\eta\le g(q)\mid y)=P(\theta\le q\mid y)$, así que los cuantiles de $\eta$ son las imágenes de los de $\theta$. Para el HPD basta un contraejemplo: la densidad de $\eta$ es $\pi(g^{-1}(\eta)\mid y)\,|dg^{-1}/d\eta|$, y el jacobiano cambia qué puntos tienen densidad alta. Con la posterior Beta(15, 385), el HPD de $p$ es $(0{,}0199;\ 0{,}0564)$, mientras que el HPD de $\text{logit}\,p$, devuelto a la escala de $p$, es $(0{,}0217;\ 0{,}0593)$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-invariancia).** Como $g$ es creciente, $P(\eta\le g(q)\mid y)=P(\theta\le q\mid y)$, así que los cuantiles de $\eta$ son las imágenes de los de $\theta$. Para el HPD basta un contraejemplo: la densidad de $\eta$ es $\pi(g^{-1}(\eta)\mid y)\,|dg^{-1}/d\eta|$, y el jacobiano cambia qué puntos tienen densidad alta. Con la posterior Beta(15, 385), el HPD de $p$ es $(0{,}0199;\ 0{,}0564)$, mientras que el HPD de $\text{logit}\,p$, devuelto a la escala de $p$, es $(0{,}0217;\ 0{,}0593)$.
 
 ∎
 
@@ -189,7 +189,7 @@ En un caso los dos coinciden exactamente.
 
 **Proposición 5.7** (previa plana y media normal). Sean $y_1,\dots,y_n$ independientes $N(\mu,\sigma^2)$ con $\sigma$ conocida y previa plana $\pi(\mu)\propto1$. La posterior es $\mu\mid y\sim N(\bar y,\sigma^2/n)$ y el intervalo creíble de colas iguales es $\bar y\pm z_{\alpha/2}\,\sigma/\sqrt n$, idéntico al intervalo de confianza clásico.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-normal).** La verosimilitud es $\prod_i\exp\{-(y_i-\mu)^2/(2\sigma^2)\}$. Como $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\bar y-\mu)^2$ y el primer término no depende de $\mu$, la verosimilitud es proporcional a $\exp\{-n(\mu-\bar y)^2/(2\sigma^2)\}$. Con previa constante, la posterior es proporcional a lo mismo, que es el núcleo de $N(\bar y,\sigma^2/n)$, integrable, así que la previa impropia da una posterior propia. Sus cuantiles 2,5 % y 97,5 % son $\bar y\mp z_{\alpha/2}\sigma/\sqrt n$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-normal).** La verosimilitud es $\prod_i\exp\{-(y_i-\mu)^2/(2\sigma^2)\}$. Como $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\bar y-\mu)^2$ y el primer término no depende de $\mu$, la verosimilitud es proporcional a $\exp\{-n(\mu-\bar y)^2/(2\sigma^2)\}$. Con previa constante, la posterior es proporcional a lo mismo, que es el núcleo de $N(\bar y,\sigma^2/n)$, integrable, así que la previa impropia da una posterior propia. Sus cuantiles 2,5 % y 97,5 % son $\bar y\mp z_{\alpha/2}\sigma/\sqrt n$.
 
 ∎
 
@@ -235,7 +235,7 @@ $$
 \int_{|\theta-\hat\theta|<\delta}e^{n(g(\theta)-g(\hat\theta))}d\theta\ \text{ está entre }\ \frac1{\sqrt n}\int_{|u|<\delta\sqrt n}e^{-\frac12(c\pm\varepsilon)u^2}du,
 $$
 
-y las dos cotas, multiplicadas por $\sqrt n$, tienden a $\sqrt{2\pi/(c\pm\varepsilon)}$. Fuera del entorno, como el máximo es único y $g$ es continua con $g\to-\infty$ o acotada lejos de $\hat\theta$ (lo que pide que la integral exista para algún $n_0$), hay $\eta>0$ con $g(\theta)\le g(\hat\theta)-\eta$, y entonces $\int_{|\theta-\hat\theta|\ge\delta}e^{n(g-g(\hat\theta))}\le e^{-(n-n_0)\eta}\int e^{n_0(g-g(\hat\theta))}$, que es $o(1/\sqrt n)$. Juntando, $\sqrt n\,e^{-ng(\hat\theta)}\int e^{ng}$ queda entre $\sqrt{2\pi/(c+\varepsilon)}$ y $\sqrt{2\pi/(c-\varepsilon)}$ para $n$ grande, y como $\varepsilon$ es arbitrario, tiende a $\sqrt{2\pi/c}$, que es [(5.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-laplace-int). $\blacksquare$
+y las dos cotas, multiplicadas por $\sqrt n$, tienden a $\sqrt{2\pi/(c\pm\varepsilon)}$. Fuera del entorno, como el máximo es único y $g$ es continua con $g\to-\infty$ o acotada lejos de $\hat\theta$ (lo que pide que la integral exista para algún $n_0$), hay $\eta>0$ con $g(\theta)\le g(\hat\theta)-\eta$, y entonces $\int_{|\theta-\hat\theta|\ge\delta}e^{n(g-g(\hat\theta))}\le e^{-(n-n_0)\eta}\int e^{n_0(g-g(\hat\theta))}$, que es $o(1/\sqrt n)$. Juntando, $\sqrt n\,e^{-ng(\hat\theta)}\int e^{ng}$ queda entre $\sqrt{2\pi/(c+\varepsilon)}$ y $\sqrt{2\pi/(c-\varepsilon)}$ para $n$ grande, y como $\varepsilon$ es arbitrario, tiende a $\sqrt{2\pi/c}$, que es [(5.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-laplace-int).
 
 ∎
 
@@ -271,7 +271,7 @@ La idea: la log-verosimilitud crece como $n$ y la log-previa no cambia; cerca de
 
 **Corolario 5.11** (los creíbles son asintóticamente de confianza). Bajo las hipótesis del teorema, el intervalo creíble de colas iguales para una coordenada $\theta_j$ difiere de $\hat\theta_{n,j}\pm z_{\alpha/2}\sqrt{[I(\theta_0)^{-1}]_{jj}/n}$ en $o_P(1/\sqrt n)$, y su cobertura frecuentista tiende a $1-\alpha$.
 
-**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-bvm-cob).** La distancia de variación total acota la diferencia entre las probabilidades de cualquier conjunto, así que las funciones de distribución marginales de la posterior y de la normal difieren uniformemente en $o_P(1)$. Como la normal límite tiene densidad acotada inferiormente cerca de sus cuantiles, en la escala $\sqrt n(\theta_j-\hat\theta_{n,j})$ sus cuantiles se mueven en $o_P(1)$, es decir, los de $\theta_j$ en $o_P(1/\sqrt n)$. El intervalo de Wald basado en $\hat\theta_n$ tiene cobertura que tiende a $1-\alpha$ por la normalidad asintótica del EMV, y un cambio de $o_P(1/\sqrt n)$ en los extremos no cambia ese límite (lema de Slutsky). $\blacksquare$
+**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-bvm-cob).** La distancia de variación total acota la diferencia entre las probabilidades de cualquier conjunto, así que las funciones de distribución marginales de la posterior y de la normal difieren uniformemente en $o_P(1)$. Como la normal límite tiene densidad acotada inferiormente cerca de sus cuantiles, en la escala $\sqrt n(\theta_j-\hat\theta_{n,j})$ sus cuantiles se mueven en $o_P(1)$, es decir, los de $\theta_j$ en $o_P(1/\sqrt n)$. El intervalo de Wald basado en $\hat\theta_n$ tiene cobertura que tiende a $1-\alpha$ por la normalidad asintótica del EMV, y un cambio de $o_P(1/\sqrt n)$ en los extremos no cambia ese límite (lema de Slutsky).
 
 ∎
 
@@ -301,7 +301,7 @@ $$
 
 con $\chi^2_{d;\alpha}$ el cuantil que deja $\alpha$ a la derecha de la $\chi^2_d$. Para $d=2$ y 95 %, $\chi^2_{2;0{,}05}=5{,}991$.
 
-**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-elipse).** La densidad normal es una función decreciente de $Q(\theta)=(\theta-m)^\top\Sigma^{-1}(\theta-m)$, así que $\{\pi\ge k\}=\{Q\le c\}$ para algún $c$: las regiones HPD son elipsoides de este tipo. Falta la probabilidad. Sea $\Sigma=LL^\top$ (Cholesky) y $Z=L^{-1}(\theta-m)$. Entonces $Z\sim N_d(0,I)$ y $Q=Z^\top L^\top\Sigma^{-1}LZ=Z^\top Z=\sum_jZ_j^2\sim\chi^2_d$ ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Así, $P(Q\le\chi^2_{d;\alpha})=1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-elipse).** La densidad normal es una función decreciente de $Q(\theta)=(\theta-m)^\top\Sigma^{-1}(\theta-m)$, así que $\{\pi\ge k\}=\{Q\le c\}$ para algún $c$: las regiones HPD son elipsoides de este tipo. Falta la probabilidad. Sea $\Sigma=LL^\top$ (Cholesky) y $Z=L^{-1}(\theta-m)$. Entonces $Z\sim N_d(0,I)$ y $Q=Z^\top L^\top\Sigma^{-1}LZ=Z^\top Z=\sum_jZ_j^2\sim\chi^2_d$ ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Así, $P(Q\le\chi^2_{d;\alpha})=1-\alpha$.
 
 ∎
 

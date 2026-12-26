@@ -45,7 +45,7 @@ $$
 
 **Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-bayes).** La idea: la condicional es la conjunta dividida por la marginal, y la marginal de $Y$ es la integral de la conjunta en $\theta$.
 
-Por el teorema de Tonelli, como $f\ge 0$, la marginal de $Y$ es $m(y)=\int f(\theta,y)\,d\theta$. Para los $y$ con $0<m(y)<\infty$, la función $g(\theta)=f(\theta,y)/m(y)$ es no negativa e integra 1 en $\theta$: es una densidad. Falta ver que es la condicional, es decir, que para conjuntos medibles $A$ y $B$ se cumple $P(\theta\in A,\,Y\in B)=\int_B\bigl(\int_A g\,d\theta\bigr)m(y)\,dy$. El lado derecho es $\int_B\int_A f(\theta,y)\,d\theta\,dy$, porque $g\,m=f$ donde $m>0$, y el conjunto $\{m=0\}$ tiene probabilidad cero para $Y$. Por Tonelli otra vez, eso es $\iint_{A\times B}f$, que es el lado izquierdo. La constante $m(y)$ no depende de $\theta$, de donde sale la proporcionalidad. $\blacksquare$
+Por el teorema de Tonelli, como $f\ge 0$, la marginal de $Y$ es $m(y)=\int f(\theta,y)\,d\theta$. Para los $y$ con $0<m(y)<\infty$, la función $g(\theta)=f(\theta,y)/m(y)$ es no negativa e integra 1 en $\theta$: es una densidad. Falta ver que es la condicional, es decir, que para conjuntos medibles $A$ y $B$ se cumple $P(\theta\in A,\,Y\in B)=\int_B\bigl(\int_A g\,d\theta\bigr)m(y)\,dy$. El lado derecho es $\int_B\int_A f(\theta,y)\,d\theta\,dy$, porque $g\,m=f$ donde $m>0$, y el conjunto $\{m=0\}$ tiene probabilidad cero para $Y$. Por Tonelli otra vez, eso es $\iint_{A\times B}f$, que es el lado izquierdo. La constante $m(y)$ no depende de $\theta$, de donde sale la proporcionalidad.
 
 ∎
 
@@ -298,7 +298,7 @@ Como la posterior solo usa los datos a través de $L(\theta;y)$, y $L$ se define
 
 **Teorema 1.8** (la posterior cumple el principio de verosimilitud). Si $L_1(\theta;y_1)=c\,L_2(\theta;y_2)$ para todo $\theta$ y las dos evidencias son finitas y positivas, con la misma previa $\pi$ se obtiene la misma posterior: $\pi(\theta\mid y_1)=\pi(\theta\mid y_2)$.
 
-**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pv-post).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes), $\pi(\theta\mid y_1)=\pi(\theta)L_1(\theta;y_1)/\int\pi L_1$. Sustituyendo $L_1=cL_2$ en el numerador y en el denominador, $c$ sale de la integral y se cancela: queda $\pi(\theta)L_2(\theta;y_2)/\int\pi L_2=\pi(\theta\mid y_2)$. $\blacksquare$
+**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pv-post).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes), $\pi(\theta\mid y_1)=\pi(\theta)L_1(\theta;y_1)/\int\pi L_1$. Sustituyendo $L_1=cL_2$ en el numerador y en el denominador, $c$ sale de la integral y se cancela: queda $\pi(\theta)L_2(\theta;y_2)/\int\pi L_2=\pi(\theta\mid y_2)$.
 
 ∎
 
@@ -352,7 +352,7 @@ $$
 P(y_1,\dots,y_n)=\frac{\Gamma(a+k)\,\Gamma(b+n-k)}{\Gamma(a)\,\Gamma(b)}\cdot\frac{\Gamma(a+b)}{\Gamma(a+b+n)}=\frac{B(a+k,b+n-k)}{B(a,b)}.
 $$
 
-La integral de la derecha de [(1.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-polya) es $B(a+k,b+n-k)/B(a,b)$ por la definición de la función beta, así que la igualdad vale. La sucesión infinita de sacadas es intercambiable, y por la unicidad en el [Teorema 1.11](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-finetti) su medida $Q$ es $\text{Beta}(a,b)$. La proporción en la urna después de $n$ sacadas es $(a+k)/(a+b+n)$, que tiene el mismo límite que $k/n$; por el teorema, ese límite tiene distribución $\text{Beta}(a,b)$. $\blacksquare$
+La integral de la derecha de [(1.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-polya) es $B(a+k,b+n-k)/B(a,b)$ por la definición de la función beta, así que la igualdad vale. La sucesión infinita de sacadas es intercambiable, y por la unicidad en el [Teorema 1.11](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-finetti) su medida $Q$ es $\text{Beta}(a,b)$. La proporción en la urna después de $n$ sacadas es $(a+k)/(a+b+n)$, que tiene el mismo límite que $k/n$; por el teorema, ese límite tiene distribución $\text{Beta}(a,b)$.
 
 ∎
 
@@ -382,7 +382,7 @@ $$
 p(\tilde y\mid y)=\int p(\tilde y\mid\theta)\,\pi(\theta\mid y)\,d\theta.\tag{1.4}
 $$
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post).** La densidad conjunta de $(\tilde y,\theta)$ dado $y$ es $p(\tilde y,\theta\mid y)=p(\tilde y\mid\theta,y)\,\pi(\theta\mid y)$, por la definición de densidad condicional aplicada dentro de la ley condicionada a $y$. La independencia condicional da $p(\tilde y\mid\theta,y)=p(\tilde y\mid\theta)$. Integrando en $\theta$ se obtiene la marginal de $\tilde y$ dado $y$, que es [(1.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-predictiva). $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post).** La densidad conjunta de $(\tilde y,\theta)$ dado $y$ es $p(\tilde y,\theta\mid y)=p(\tilde y\mid\theta,y)\,\pi(\theta\mid y)$, por la definición de densidad condicional aplicada dentro de la ley condicionada a $y$. La independencia condicional da $p(\tilde y\mid\theta,y)=p(\tilde y\mid\theta)$. Integrando en $\theta$ se obtiene la marginal de $\tilde y$ dado $y$, que es [(1.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-predictiva).
 
 ∎
 
@@ -414,7 +414,7 @@ $$
 
 Es decir: la posterior tras $y_1$ hace de previa para $y_2$, y el resultado es la posterior con los dos datos juntos. En particular, el orden en que llegan no importa.
 
-**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-secuencial).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con los dos datos y la independencia condicional, $\pi(\theta\mid y_1,y_2)=p(y_1\mid\theta)\,p(y_2\mid\theta)\,\pi(\theta)/m(y_1,y_2)$. Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con $y_1$, $p(y_1\mid\theta)\pi(\theta)=m(y_1)\,\pi(\theta\mid y_1)$. Sustituyendo, $\pi(\theta\mid y_1,y_2)=p(y_2\mid\theta)\,\pi(\theta\mid y_1)\cdot m(y_1)/m(y_1,y_2)$. Como $m(y_1,y_2)=m(y_1)\,p(y_2\mid y_1)$ por la definición de densidad condicional, la constante es $1/p(y_2\mid y_1)$. Por la [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post), $p(y_2\mid y_1)=\int p(y_2\mid\theta)\pi(\theta\mid y_1)\,d\theta$, que es justo el área del numerador. El caso de $n$ datos sale por inducción, y la expresión con todos juntos es simétrica en el orden. $\blacksquare$
+**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-secuencial).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con los dos datos y la independencia condicional, $\pi(\theta\mid y_1,y_2)=p(y_1\mid\theta)\,p(y_2\mid\theta)\,\pi(\theta)/m(y_1,y_2)$. Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con $y_1$, $p(y_1\mid\theta)\pi(\theta)=m(y_1)\,\pi(\theta\mid y_1)$. Sustituyendo, $\pi(\theta\mid y_1,y_2)=p(y_2\mid\theta)\,\pi(\theta\mid y_1)\cdot m(y_1)/m(y_1,y_2)$. Como $m(y_1,y_2)=m(y_1)\,p(y_2\mid y_1)$ por la definición de densidad condicional, la constante es $1/p(y_2\mid y_1)$. Por la [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post), $p(y_2\mid y_1)=\int p(y_2\mid\theta)\pi(\theta\mid y_1)\,d\theta$, que es justo el área del numerador. El caso de $n$ datos sale por inducción, y la expresión con todos juntos es simétrica en el orden.
 
 ∎
 

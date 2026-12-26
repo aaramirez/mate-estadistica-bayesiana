@@ -67,7 +67,7 @@ $$
 
 (b) dado $\phi$, los $\theta_j$ son independientes a posteriori, y cada uno depende solo de su $y_j$: $\pi(\theta_j\mid\phi,y)\propto p(\theta_j\mid\phi)\,p(y_j\mid\theta_j)$.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).** (a) Integra la posterior conjunta en $\theta=(\theta_1,\dots,\theta_J)$: como el integrando es un producto de factores que dependen cada uno de un solo $\theta_j$, la integral múltiple es el producto de las integrales, $\int\prod_jp(\theta_j\mid\phi)p(y_j\mid\theta_j)\,d\theta=\prod_jp(y_j\mid\phi)$. (b) Divide la conjunta entre la marginal de (a): $\pi(\theta\mid\phi,y)=\prod_j\big[p(\theta_j\mid\phi)p(y_j\mid\theta_j)/p(y_j\mid\phi)\big]$, un producto de densidades en cada $\theta_j$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).** (a) Integra la posterior conjunta en $\theta=(\theta_1,\dots,\theta_J)$: como el integrando es un producto de factores que dependen cada uno de un solo $\theta_j$, la integral múltiple es el producto de las integrales, $\int\prod_jp(\theta_j\mid\phi)p(y_j\mid\theta_j)\,d\theta=\prod_jp(y_j\mid\phi)$. (b) Divide la conjunta entre la marginal de (a): $\pi(\theta\mid\phi,y)=\prod_j\big[p(\theta_j\mid\phi)p(y_j\mid\theta_j)/p(y_j\mid\phi)\big]$, un producto de densidades en cada $\theta_j$.
 
 ∎
 
@@ -77,7 +77,7 @@ La proposición da el algoritmo de la malla que usan los laboratorios: se calcul
 
 **Proposición 11.4** (la previa 1/τ da una posterior impropia). En el modelo de las plantas con $\mu$ con previa propia y $\pi(\tau)\propto1/\tau$ en $(0,\infty)$, la posterior de $\tau$ no es integrable.
 
-**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-impropia).** Sea $g(\tau)=\int\pi(\mu)\prod_jp(y_j\mid\mu,\tau)\,d\mu$, de modo que $\pi(\tau\mid y)\propto g(\tau)/\tau$. Cuando $\tau\to0$, la normal $N(\mu,\tau^2)$ se concentra en $\mu$ y, como la binomial es continua y acotada en $\theta$, $p(y_j\mid\mu,\tau)\to p(y_j\mid\theta=\mu)$. Como cada $p(y_j\mid\mu,\tau)$ es una probabilidad, el integrando de $g$ está acotado por $\pi(\mu)$, que es integrable, y por convergencia dominada $g(\tau)\to g(0)=\int\pi(\mu)\prod_jp(y_j\mid\mu)\,d\mu>0$. Entonces existe $\varepsilon>0$ con $g(\tau)\ge g(0)/2$ en $(0,\varepsilon)$, y $\int_0^\varepsilon g(\tau)/\tau\,d\tau\ge\frac{g(0)}2\int_0^\varepsilon\frac{d\tau}\tau=\infty$. $\blacksquare$
+**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-impropia).** Sea $g(\tau)=\int\pi(\mu)\prod_jp(y_j\mid\mu,\tau)\,d\mu$, de modo que $\pi(\tau\mid y)\propto g(\tau)/\tau$. Cuando $\tau\to0$, la normal $N(\mu,\tau^2)$ se concentra en $\mu$ y, como la binomial es continua y acotada en $\theta$, $p(y_j\mid\mu,\tau)\to p(y_j\mid\theta=\mu)$. Como cada $p(y_j\mid\mu,\tau)$ es una probabilidad, el integrando de $g$ está acotado por $\pi(\mu)$, que es integrable, y por convergencia dominada $g(\tau)\to g(0)=\int\pi(\mu)\prod_jp(y_j\mid\mu)\,d\mu>0$. Entonces existe $\varepsilon>0$ con $g(\tau)\ge g(0)/2$ en $(0,\varepsilon)$, y $\int_0^\varepsilon g(\tau)/\tau\,d\tau\ge\frac{g(0)}2\int_0^\varepsilon\frac{d\tau}\tau=\infty$.
 
 ∎
 
@@ -113,13 +113,13 @@ La media posterior es el promedio de $y_j$ y $\mu$ ponderado por sus precisiones
 
 La idea: es la normal-normal del [cap. 2](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html) con $\mu$ y $\tau^2$ en el papel de la previa.
 
-**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-contraccion).** Por la proposición [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal), $\pi(\theta_j\mid y_j,\mu,\tau)\propto\exp\{-(y_j-\theta_j)^2/(2\sigma_j^2)-(\theta_j-\mu)^2/(2\tau^2)\}$. Con $a=1/\sigma_j^2+1/\tau^2$ y $b=y_j/\sigma_j^2+\mu/\tau^2$, el exponente es $-\frac a2\theta_j^2+b\theta_j+\text{cte}=-\frac a2(\theta_j-b/a)^2+\text{cte}$, al completar el cuadrado. Es una normal de media $b/a$ y varianza $1/a$. Como $\frac{1/\tau^2}{a}=B_j$ y $\frac{1/\sigma_j^2}{a}=1-B_j$, la media es $B_j\mu+(1-B_j)y_j$; y $1/a=\frac{\sigma_j^2\tau^2}{\sigma_j^2+\tau^2}=(1-B_j)\sigma_j^2$. $\blacksquare$
+**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-contraccion).** Por la proposición [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal), $\pi(\theta_j\mid y_j,\mu,\tau)\propto\exp\{-(y_j-\theta_j)^2/(2\sigma_j^2)-(\theta_j-\mu)^2/(2\tau^2)\}$. Con $a=1/\sigma_j^2+1/\tau^2$ y $b=y_j/\sigma_j^2+\mu/\tau^2$, el exponente es $-\frac a2\theta_j^2+b\theta_j+\text{cte}=-\frac a2(\theta_j-b/a)^2+\text{cte}$, al completar el cuadrado. Es una normal de media $b/a$ y varianza $1/a$. Como $\frac{1/\tau^2}{a}=B_j$ y $\frac{1/\sigma_j^2}{a}=1-B_j$, la media es $B_j\mu+(1-B_j)y_j$; y $1/a=\frac{\sigma_j^2\tau^2}{\sigma_j^2+\tau^2}=(1-B_j)\sigma_j^2$.
 
 ∎
 
 **Corolario 11.7** (la marginal de cada grupo). En el mismo modelo, $y_j\mid\mu,\tau\sim N(\mu,\ \sigma_j^2+\tau^2)$, independientes entre grupos.
 
-**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal).** $y_j=\theta_j+e_j$ con $\theta_j\sim N(\mu,\tau^2)$ y $e_j\sim N(0,\sigma_j^2)$ independientes, y la suma de normales independientes es normal con las medias y las varianzas sumadas. La independencia entre grupos viene de [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal). $\blacksquare$
+**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal).** $y_j=\theta_j+e_j$ con $\theta_j\sim N(\mu,\tau^2)$ y $e_j\sim N(0,\sigma_j^2)$ independientes, y la suma de normales independientes es normal con las medias y las varianzas sumadas. La independencia entre grupos viene de [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).
 
 ∎
 
@@ -174,7 +174,7 @@ $$
 
 donde $\hat\mu=\sum_jy_jw_j/\sum_jw_j$, $w_j=1/(\sigma_j^2+\tau^2)$ y $V_\mu=1/\sum_jw_j$. Además, $\mu\mid\tau,y\sim N(\hat\mu,V_\mu)$.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-ptau).** Por el corolario [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal), $p(y\mid\mu,\tau)=\prod_j(2\pi)^{-1/2}w_j^{1/2}\exp\{-w_j(y_j-\mu)^2/2\}$. Desarrolla $\sum_jw_j(y_j-\mu)^2=\sum_jw_j(y_j-\hat\mu)^2+(\mu-\hat\mu)^2\sum_jw_j$: el término cruzado es $2(\hat\mu-\mu)\sum_jw_j(y_j-\hat\mu)=0$ por la definición de $\hat\mu$. Como función de $\mu$, lo que queda es una normal de media $\hat\mu$ y varianza $V_\mu$, que es $\mu\mid\tau,y$. Su integral en $\mu$ vale $\sqrt{2\pi V_\mu}$. Así $p(y\mid\tau)=\int p(y\mid\mu,\tau)\,d\mu\propto V_\mu^{1/2}\prod_jw_j^{1/2}\exp\{-w_j(y_j-\hat\mu)^2/2\}$, y basta multiplicar por $\pi(\tau)$. $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-ptau).** Por el corolario [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal), $p(y\mid\mu,\tau)=\prod_j(2\pi)^{-1/2}w_j^{1/2}\exp\{-w_j(y_j-\mu)^2/2\}$. Desarrolla $\sum_jw_j(y_j-\mu)^2=\sum_jw_j(y_j-\hat\mu)^2+(\mu-\hat\mu)^2\sum_jw_j$: el término cruzado es $2(\hat\mu-\mu)\sum_jw_j(y_j-\hat\mu)=0$ por la definición de $\hat\mu$. Como función de $\mu$, lo que queda es una normal de media $\hat\mu$ y varianza $V_\mu$, que es $\mu\mid\tau,y$. Su integral en $\mu$ vale $\sqrt{2\pi V_\mu}$. Así $p(y\mid\tau)=\int p(y\mid\mu,\tau)\,d\mu\propto V_\mu^{1/2}\prod_jw_j^{1/2}\exp\{-w_j(y_j-\hat\mu)^2/2\}$, y basta multiplicar por $\pi(\tau)$.
 
 ∎
 

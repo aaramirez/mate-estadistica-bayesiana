@@ -405,7 +405,7 @@ $$
 
 **Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-bayes).** La idea: la condicional es la conjunta dividida por la marginal, y la marginal de $Y$ es la integral de la conjunta en $\theta$.
 
-Por el teorema de Tonelli, como $f\ge 0$, la marginal de $Y$ es $m(y)=\int f(\theta,y)\,d\theta$. Para los $y$ con $0<m(y)<\infty$, la función $g(\theta)=f(\theta,y)/m(y)$ es no negativa e integra 1 en $\theta$: es una densidad. Falta ver que es la condicional, es decir, que para conjuntos medibles $A$ y $B$ se cumple $P(\theta\in A,\,Y\in B)=\int_B\bigl(\int_A g\,d\theta\bigr)m(y)\,dy$. El lado derecho es $\int_B\int_A f(\theta,y)\,d\theta\,dy$, porque $g\,m=f$ donde $m>0$, y el conjunto $\{m=0\}$ tiene probabilidad cero para $Y$. Por Tonelli otra vez, eso es $\iint_{A\times B}f$, que es el lado izquierdo. La constante $m(y)$ no depende de $\theta$, de donde sale la proporcionalidad. $\blacksquare$
+Por el teorema de Tonelli, como $f\ge 0$, la marginal de $Y$ es $m(y)=\int f(\theta,y)\,d\theta$. Para los $y$ con $0<m(y)<\infty$, la función $g(\theta)=f(\theta,y)/m(y)$ es no negativa e integra 1 en $\theta$: es una densidad. Falta ver que es la condicional, es decir, que para conjuntos medibles $A$ y $B$ se cumple $P(\theta\in A,\,Y\in B)=\int_B\bigl(\int_A g\,d\theta\bigr)m(y)\,dy$. El lado derecho es $\int_B\int_A f(\theta,y)\,d\theta\,dy$, porque $g\,m=f$ donde $m>0$, y el conjunto $\{m=0\}$ tiene probabilidad cero para $Y$. Por Tonelli otra vez, eso es $\iint_{A\times B}f$, que es el lado izquierdo. La constante $m(y)$ no depende de $\theta$, de donde sale la proporcionalidad.
 
 ∎
 
@@ -658,7 +658,7 @@ Como la posterior solo usa los datos a través de $L(\theta;y)$, y $L$ se define
 
 **Teorema 1.8** (la posterior cumple el principio de verosimilitud). Si $L_1(\theta;y_1)=c\,L_2(\theta;y_2)$ para todo $\theta$ y las dos evidencias son finitas y positivas, con la misma previa $\pi$ se obtiene la misma posterior: $\pi(\theta\mid y_1)=\pi(\theta\mid y_2)$.
 
-**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pv-post).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes), $\pi(\theta\mid y_1)=\pi(\theta)L_1(\theta;y_1)/\int\pi L_1$. Sustituyendo $L_1=cL_2$ en el numerador y en el denominador, $c$ sale de la integral y se cancela: queda $\pi(\theta)L_2(\theta;y_2)/\int\pi L_2=\pi(\theta\mid y_2)$. $\blacksquare$
+**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pv-post).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes), $\pi(\theta\mid y_1)=\pi(\theta)L_1(\theta;y_1)/\int\pi L_1$. Sustituyendo $L_1=cL_2$ en el numerador y en el denominador, $c$ sale de la integral y se cancela: queda $\pi(\theta)L_2(\theta;y_2)/\int\pi L_2=\pi(\theta\mid y_2)$.
 
 ∎
 
@@ -712,7 +712,7 @@ $$
 P(y_1,\dots,y_n)=\frac{\Gamma(a+k)\,\Gamma(b+n-k)}{\Gamma(a)\,\Gamma(b)}\cdot\frac{\Gamma(a+b)}{\Gamma(a+b+n)}=\frac{B(a+k,b+n-k)}{B(a,b)}.
 $$
 
-La integral de la derecha de [(1.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-polya) es $B(a+k,b+n-k)/B(a,b)$ por la definición de la función beta, así que la igualdad vale. La sucesión infinita de sacadas es intercambiable, y por la unicidad en el [Teorema 1.11](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-finetti) su medida $Q$ es $\text{Beta}(a,b)$. La proporción en la urna después de $n$ sacadas es $(a+k)/(a+b+n)$, que tiene el mismo límite que $k/n$; por el teorema, ese límite tiene distribución $\text{Beta}(a,b)$. $\blacksquare$
+La integral de la derecha de [(1.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-polya) es $B(a+k,b+n-k)/B(a,b)$ por la definición de la función beta, así que la igualdad vale. La sucesión infinita de sacadas es intercambiable, y por la unicidad en el [Teorema 1.11](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-finetti) su medida $Q$ es $\text{Beta}(a,b)$. La proporción en la urna después de $n$ sacadas es $(a+k)/(a+b+n)$, que tiene el mismo límite que $k/n$; por el teorema, ese límite tiene distribución $\text{Beta}(a,b)$.
 
 ∎
 
@@ -742,7 +742,7 @@ $$
 p(\tilde y\mid y)=\int p(\tilde y\mid\theta)\,\pi(\theta\mid y)\,d\theta.\tag{1.4}
 $$
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post).** La densidad conjunta de $(\tilde y,\theta)$ dado $y$ es $p(\tilde y,\theta\mid y)=p(\tilde y\mid\theta,y)\,\pi(\theta\mid y)$, por la definición de densidad condicional aplicada dentro de la ley condicionada a $y$. La independencia condicional da $p(\tilde y\mid\theta,y)=p(\tilde y\mid\theta)$. Integrando en $\theta$ se obtiene la marginal de $\tilde y$ dado $y$, que es [(1.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-predictiva). $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post).** La densidad conjunta de $(\tilde y,\theta)$ dado $y$ es $p(\tilde y,\theta\mid y)=p(\tilde y\mid\theta,y)\,\pi(\theta\mid y)$, por la definición de densidad condicional aplicada dentro de la ley condicionada a $y$. La independencia condicional da $p(\tilde y\mid\theta,y)=p(\tilde y\mid\theta)$. Integrando en $\theta$ se obtiene la marginal de $\tilde y$ dado $y$, que es [(1.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-predictiva).
 
 ∎
 
@@ -774,7 +774,7 @@ $$
 
 Es decir: la posterior tras $y_1$ hace de previa para $y_2$, y el resultado es la posterior con los dos datos juntos. En particular, el orden en que llegan no importa.
 
-**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-secuencial).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con los dos datos y la independencia condicional, $\pi(\theta\mid y_1,y_2)=p(y_1\mid\theta)\,p(y_2\mid\theta)\,\pi(\theta)/m(y_1,y_2)$. Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con $y_1$, $p(y_1\mid\theta)\pi(\theta)=m(y_1)\,\pi(\theta\mid y_1)$. Sustituyendo, $\pi(\theta\mid y_1,y_2)=p(y_2\mid\theta)\,\pi(\theta\mid y_1)\cdot m(y_1)/m(y_1,y_2)$. Como $m(y_1,y_2)=m(y_1)\,p(y_2\mid y_1)$ por la definición de densidad condicional, la constante es $1/p(y_2\mid y_1)$. Por la [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post), $p(y_2\mid y_1)=\int p(y_2\mid\theta)\pi(\theta\mid y_1)\,d\theta$, que es justo el área del numerador. El caso de $n$ datos sale por inducción, y la expresión con todos juntos es simétrica en el orden. $\blacksquare$
+**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-secuencial).** Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con los dos datos y la independencia condicional, $\pi(\theta\mid y_1,y_2)=p(y_1\mid\theta)\,p(y_2\mid\theta)\,\pi(\theta)/m(y_1,y_2)$. Por [(1.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#eq:bay01-bayes) con $y_1$, $p(y_1\mid\theta)\pi(\theta)=m(y_1)\,\pi(\theta\mid y_1)$. Sustituyendo, $\pi(\theta\mid y_1,y_2)=p(y_2\mid\theta)\,\pi(\theta\mid y_1)\cdot m(y_1)/m(y_1,y_2)$. Como $m(y_1,y_2)=m(y_1)\,p(y_2\mid y_1)$ por la definición de densidad condicional, la constante es $1/p(y_2\mid y_1)$. Por la [Proposición 1.14](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html#bay01-pred-post), $p(y_2\mid y_1)=\int p(y_2\mid\theta)\pi(\theta\mid y_1)\,d\theta$, que es justo el área del numerador. El caso de $n$ datos sale por inducción, y la expresión con todos juntos es simétrica en el orden.
 
 ∎
 
@@ -940,7 +940,7 @@ $$
 p\mid y\sim\text{Beta}(a+y,\;b+n-y),\qquad m(y)=\binom ny\frac{B(a+y,\,b+n-y)}{B(a,b)}.\tag{2.1}
 $$
 
-**Demostración · [Teorema 2.3](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-betabin).** Por Bayes, $\pi(p\mid y)\propto p^{a-1}(1-p)^{b-1}\cdot p^y(1-p)^{n-y}=p^{a+y-1}(1-p)^{b+n-y-1}$ en $(0,1)$, que es el núcleo de la $\text{Beta}(a+y,b+n-y)$; como las dos funciones son densidades proporcionales, son iguales. La evidencia es $m(y)=\int_0^1\binom ny p^y(1-p)^{n-y}\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}dp=\binom ny\frac{B(a+y,b+n-y)}{B(a,b)}$, por la definición de la función beta. $\blacksquare$
+**Demostración · [Teorema 2.3](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-betabin).** Por Bayes, $\pi(p\mid y)\propto p^{a-1}(1-p)^{b-1}\cdot p^y(1-p)^{n-y}=p^{a+y-1}(1-p)^{b+n-y-1}$ en $(0,1)$, que es el núcleo de la $\text{Beta}(a+y,b+n-y)$; como las dos funciones son densidades proporcionales, son iguales. La evidencia es $m(y)=\int_0^1\binom ny p^y(1-p)^{n-y}\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}dp=\binom ny\frac{B(a+y,b+n-y)}{B(a,b)}$, por la definición de la función beta.
 
 ∎
 
@@ -950,7 +950,7 @@ $$
 E(p\mid y)=\frac{a+y}{a+b+n}=w\,\frac a{a+b}+(1-w)\,\frac yn,\qquad w=\frac{a+b}{a+b+n}.\tag{2.2}
 $$
 
-**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-promedio).** $w\frac a{a+b}=\frac a{a+b+n}$ y $(1-w)\frac yn=\frac n{a+b+n}\cdot\frac yn=\frac y{a+b+n}$; la suma es $\frac{a+y}{a+b+n}$, la media de la $\text{Beta}(a+y,b+n-y)$. $\blacksquare$
+**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-promedio).** $w\frac a{a+b}=\frac a{a+b+n}$ y $(1-w)\frac yn=\frac n{a+b+n}\cdot\frac yn=\frac y{a+b+n}$; la suma es $\frac{a+y}{a+b+n}$, la media de la $\text{Beta}(a+y,b+n-y)$.
 
 ∎
 
@@ -976,7 +976,7 @@ La lectura es la del título: la previa $\text{Beta}(a,b)$ actúa como si ya se 
 
 **Teorema 2.7** (gamma-Poisson). Si $y_1,\dots,y_n\mid\lambda$ son independientes $\text{Poi}(\lambda)$ y $\lambda\sim\text{Gamma}(\alpha,\beta)$, entonces $\lambda\mid y\sim\text{Gamma}(\alpha+S,\ \beta+n)$, con $S=\sum y_i$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gampois).** La verosimilitud es $\prod_i e^{-\lambda}\lambda^{y_i}/y_i!\propto\lambda^Se^{-n\lambda}$. Multiplicada por la previa, $\lambda^{\alpha-1}e^{-\beta\lambda}$, da $\lambda^{\alpha+S-1}e^{-(\beta+n)\lambda}$, el núcleo de la $\text{Gamma}(\alpha+S,\beta+n)$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gampois).** La verosimilitud es $\prod_i e^{-\lambda}\lambda^{y_i}/y_i!\propto\lambda^Se^{-n\lambda}$. Multiplicada por la previa, $\lambda^{\alpha-1}e^{-\beta\lambda}$, da $\lambda^{\alpha+S-1}e^{-(\beta+n)\lambda}$, el núcleo de la $\text{Gamma}(\alpha+S,\beta+n)$.
 
 ∎
 
@@ -990,7 +990,7 @@ $$
 
 una **binomial negativa** (*negative binomial*) con media $\alpha'/\beta'$ y varianza $\frac{\alpha'}{\beta'}\bigl(1+\frac1{\beta'}\bigr)$.
 
-**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-binneg).** Por la [proposición de la predictiva del cap. 1](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html), $P(\tilde y=k\mid y)=\int_0^\infty\frac{e^{-\lambda}\lambda^k}{k!}\cdot\frac{\beta'^{\alpha'}}{\Gamma(\alpha')}\lambda^{\alpha'-1}e^{-\beta'\lambda}d\lambda=\frac{\beta'^{\alpha'}}{k!\,\Gamma(\alpha')}\int_0^\infty\lambda^{\alpha'+k-1}e^{-(\beta'+1)\lambda}d\lambda$. La integral es $\Gamma(\alpha'+k)/(\beta'+1)^{\alpha'+k}$, y reordenando sale [(2.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-binneg). Por la esperanza y la varianza totales, $E(\tilde y)=E(\lambda)=\alpha'/\beta'$ y $\text{Var}(\tilde y)=E(\lambda)+\text{Var}(\lambda)=\alpha'/\beta'+\alpha'/\beta'^2$. $\blacksquare$
+**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-binneg).** Por la [proposición de la predictiva del cap. 1](https://aaramirez.github.io/mate-estadistica-bayesiana/01-de-la-verosimilitud-a-la-posterior.html), $P(\tilde y=k\mid y)=\int_0^\infty\frac{e^{-\lambda}\lambda^k}{k!}\cdot\frac{\beta'^{\alpha'}}{\Gamma(\alpha')}\lambda^{\alpha'-1}e^{-\beta'\lambda}d\lambda=\frac{\beta'^{\alpha'}}{k!\,\Gamma(\alpha')}\int_0^\infty\lambda^{\alpha'+k-1}e^{-(\beta'+1)\lambda}d\lambda$. La integral es $\Gamma(\alpha'+k)/(\beta'+1)^{\alpha'+k}$, y reordenando sale [(2.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-binneg). Por la esperanza y la varianza totales, $E(\tilde y)=E(\lambda)=\alpha'/\beta'$ y $\text{Var}(\tilde y)=E(\lambda)+\text{Var}(\lambda)=\alpha'/\beta'+\alpha'/\beta'^2$.
 
 ∎
 
@@ -1000,7 +1000,7 @@ El mismo par sirve para tiempos. Si la vida de una batería es exponencial con t
 
 **Teorema 2.10** (gamma-exponencial). Si $t_1,\dots,t_n\mid\lambda$ son independientes $\text{Exp}(\lambda)$ (densidad $\lambda e^{-\lambda t}$) y $\lambda\sim\text{Gamma}(\alpha,\beta)$, entonces $\lambda\mid t\sim\text{Gamma}(\alpha+n,\ \beta+\sum t_i)$.
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gamexp).** $\prod_i\lambda e^{-\lambda t_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}=\lambda^{\alpha+n-1}e^{-(\beta+\sum t_i)\lambda}$. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-gamexp).** $\prod_i\lambda e^{-\lambda t_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}=\lambda^{\alpha+n-1}e^{-(\beta+\sum t_i)\lambda}$.
 
 ∎
 
@@ -1100,7 +1100,7 @@ $$
 -2\log\pi(\mu\mid y)=\frac{(\mu-\mu_0)^2}{\tau_0^2}+\frac{n(\mu-\bar y)^2}{\sigma^2}+c=\Bigl(\frac1{\tau_0^2}+\frac n{\sigma^2}\Bigr)\mu^2-2\mu\Bigl(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\Bigr)+c'.
 $$
 
-Con $P=1/\tau_0^2+n/\sigma^2$ y $Q=\mu_0/\tau_0^2+n\bar y/\sigma^2$, eso es $P\mu^2-2Q\mu+c'=P(\mu-Q/P)^2+c''$. Entonces $\pi(\mu\mid y)\propto\exp\{-\frac P2(\mu-Q/P)^2\}$, el núcleo de $N(Q/P,1/P)$, que es [(2.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-normal). $\blacksquare$
+Con $P=1/\tau_0^2+n/\sigma^2$ y $Q=\mu_0/\tau_0^2+n\bar y/\sigma^2$, eso es $P\mu^2-2Q\mu+c'=P(\mu-Q/P)^2+c''$. Entonces $\pi(\mu\mid y)\propto\exp\{-\frac P2(\mu-Q/P)^2\}$, el núcleo de $N(Q/P,1/P)$, que es [(2.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-normal).
 
 ∎
 
@@ -1150,7 +1150,7 @@ $$
 \kappa_0(\mu-\mu_0)^2+n(\mu-\bar y)^2=\kappa_n(\mu-\mu_n)^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2,
 $$
 
-que se comprueba desarrollando: los coeficientes de $\mu^2$ son $\kappa_0+n=\kappa_n$ a los dos lados; los de $\mu$, $-2(\kappa_0\mu_0+n\bar y)=-2\kappa_n\mu_n$; y los términos constantes, $\kappa_0\mu_0^2+n\bar y^2$ contra $\kappa_n\mu_n^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2=\frac{(\kappa_0\mu_0+n\bar y)^2+\kappa_0n(\bar y-\mu_0)^2}{\kappa_n}=\frac{(\kappa_0+n)(\kappa_0\mu_0^2+n\bar y^2)}{\kappa_n}$. Así el numerador es $2\beta_n+\kappa_n(\mu-\mu_n)^2$ y la posterior tiene la forma [(2.5)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-nig) con los nuevos hiperparámetros. $\blacksquare$
+que se comprueba desarrollando: los coeficientes de $\mu^2$ son $\kappa_0+n=\kappa_n$ a los dos lados; los de $\mu$, $-2(\kappa_0\mu_0+n\bar y)=-2\kappa_n\mu_n$; y los términos constantes, $\kappa_0\mu_0^2+n\bar y^2$ contra $\kappa_n\mu_n^2+\frac{\kappa_0n}{\kappa_n}(\bar y-\mu_0)^2=\frac{(\kappa_0\mu_0+n\bar y)^2+\kappa_0n(\bar y-\mu_0)^2}{\kappa_n}=\frac{(\kappa_0+n)(\kappa_0\mu_0^2+n\bar y^2)}{\kappa_n}$. Así el numerador es $2\beta_n+\kappa_n(\mu-\mu_n)^2$ y la posterior tiene la forma [(2.5)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-nig) con los nuevos hiperparámetros.
 
 ∎
 
@@ -1162,7 +1162,7 @@ $$
 \Bigl[1+\frac{\kappa_n(\mu-\mu_n)^2}{2\beta_n}\Bigr]^{-(2\alpha_n+1)/2}=\Bigl[1+\frac1\nu\Bigl(\frac{\mu-\mu_n}{e}\Bigr)^2\Bigr]^{-(\nu+1)/2},
 $$
 
-con $\nu=2\alpha_n$ y $e^2=\beta_n/(\alpha_n\kappa_n)$, que es el núcleo de la $t_\nu(\mu_n,e)$. $\blacksquare$
+con $\nu=2\alpha_n$ y $e^2=\beta_n/(\alpha_n\kappa_n)$, que es el núcleo de la $t_\nu(\mu_n,e)$.
 
 ∎
 
@@ -1208,7 +1208,7 @@ $$
 K\bigl(\chi+\textstyle\sum T,\,\nu+n\bigr)=K(\chi,\nu)\displaystyle\int\pi(\theta\mid\chi,\nu)\prod_i\frac{p(y_i\mid\theta)}{h(y_i)}\,d\theta=\frac{K(\chi,\nu)\,m(y)}{\prod_ih(y_i)},
 $$
 
-finita porque la evidencia lo es (y $h(y_i)>0$ para datos posibles). Dividir el núcleo por esa área da $\pi(\theta\mid\chi+\sum T,\nu+n)$. $\blacksquare$
+finita porque la evidencia lo es (y $h(y_i)>0$ para datos posibles). Dividir el núcleo por esa área da $\pi(\theta\mid\chi+\sum T,\nu+n)$.
 
 ∎
 
@@ -1232,7 +1232,7 @@ $$
 
 donde $m_k(y)=\int p(y\mid\theta)\pi_k(\theta)\,d\theta$ es la evidencia de la componente $k$.
 
-**Demostración · [Proposición 2.20](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-mezcla).** $p(y\mid\theta)\pi(\theta)=\sum_kw_k\,p(y\mid\theta)\pi_k(\theta)=\sum_kw_k\,m_k(y)\,\pi_k(\theta\mid y)$, por Bayes en cada componente. Integrando en $\theta$, $m(y)=\sum_kw_km_k(y)$. Dividir la primera igualdad por $m(y)$ da [(2.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-mezcla). $\blacksquare$
+**Demostración · [Proposición 2.20](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#bay02-mezcla).** $p(y\mid\theta)\pi(\theta)=\sum_kw_k\,p(y\mid\theta)\pi_k(\theta)=\sum_kw_k\,m_k(y)\,\pi_k(\theta\mid y)$, por Bayes en cada componente. Integrando en $\theta$, $m(y)=\sum_kw_km_k(y)$. Dividir la primera igualdad por $m(y)$ da [(2.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html#eq:bay02-mezcla).
 
 ∎
 
@@ -1426,7 +1426,7 @@ $$
 \pi_\varphi(\varphi)=\pi_\theta\bigl(g(\varphi)\bigr)\,\bigl|g'(\varphi)\bigr| .\tag{3.1}
 $$
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-cambio).** Si $h$ es creciente, $P(\varphi\le c)=P(\theta\le g(c))=\int_{-\infty}^{g(c)}\pi_\theta(t)\,dt$, y derivando en $c$ con la regla de la cadena queda $\pi_\theta(g(c))\,g'(c)$. Si es decreciente, $P(\varphi\le c)=P(\theta\ge g(c))$ y la derivada es $-\pi_\theta(g(c))\,g'(c)$, positiva porque $g'<0$. En los dos casos es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio). $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-cambio).** Si $h$ es creciente, $P(\varphi\le c)=P(\theta\le g(c))=\int_{-\infty}^{g(c)}\pi_\theta(t)\,dt$, y derivando en $c$ con la regla de la cadena queda $\pi_\theta(g(c))\,g'(c)$. Si es decreciente, $P(\varphi\le c)=P(\theta\ge g(c))$ y la derivada es $-\pi_\theta(g(c))\,g'(c)$, positiva porque $g'<0$. En los dos casos es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio).
 
 ∎
 
@@ -1472,7 +1472,7 @@ $$
 I_\varphi(\varphi)=E\Bigl[\bigl(\partial_\theta\log p(Y\mid\theta)\bigr)^2\Bigr]_{\theta=g(\varphi)}\,g'(\varphi)^2=I_\theta\bigl(g(\varphi)\bigr)\,g'(\varphi)^2 .
 $$
 
-Tomando la raíz, $\sqrt{I_\varphi(\varphi)}=\sqrt{I_\theta(g(\varphi))}\,|g'(\varphi)|$, que es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio) aplicada a $\pi_\theta=\sqrt{I_\theta}$. En varias dimensiones, con $J$ la matriz jacobiana de $g$, el *score* se transforma con $J^\top$, la información queda $J^\top I_\theta J$ y $\sqrt{\det(J^\top I_\theta J)}=\sqrt{\det I_\theta}\,|\det J|$. $\blacksquare$
+Tomando la raíz, $\sqrt{I_\varphi(\varphi)}=\sqrt{I_\theta(g(\varphi))}\,|g'(\varphi)|$, que es [(3.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#eq:bay03-cambio) aplicada a $\pi_\theta=\sqrt{I_\theta}$. En varias dimensiones, con $J$ la matriz jacobiana de $g$, el *score* se transforma con $J^\top$, la información queda $J^\top I_\theta J$ y $\sqrt{\det(J^\top I_\theta J)}=\sqrt{\det I_\theta}\,|\det J|$.
 
 ∎
 
@@ -1621,13 +1621,13 @@ Una previa impropia no es una distribución de probabilidad: no se puede muestre
 
 **Proposición 3.11** (la previa de Haldane en la binomial). Con $y$ éxitos en $n$ ensayos y la previa impropia de Haldane $\pi(p)\propto p^{-1}(1-p)^{-1}$, la $\text{Beta}(0,0)$, la posterior es propia si y solo si $0<y<n$, y entonces es $\text{Beta}(y,\,n-y)$, de media $y/n$.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-haldane).** La posterior formal es proporcional a $p^{y-1}(1-p)^{n-y-1}$. Si $y\ge1$ y $n-y\ge1$, los dos exponentes son mayores que $-1$ y la integral en $(0,1)$ es la función beta $B(y,n-y)<\infty$. Si $y=0$, cerca de $0$ el integrando es $p^{-1}(1-p)^{n-1}\ge p^{-1}2^{-(n-1)}$ en $(0,\frac12)$, y $\int_\varepsilon^{1/2}p^{-1}\,dp=\log\frac{1}{2\varepsilon}\to\infty$ cuando $\varepsilon\to0$; si $y=n$, lo mismo cerca de 1. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-haldane).** La posterior formal es proporcional a $p^{y-1}(1-p)^{n-y-1}$. Si $y\ge1$ y $n-y\ge1$, los dos exponentes son mayores que $-1$ y la integral en $(0,1)$ es la función beta $B(y,n-y)<\infty$. Si $y=0$, cerca de $0$ el integrando es $p^{-1}(1-p)^{n-1}\ge p^{-1}2^{-(n-1)}$ en $(0,\frac12)$, y $\int_\varepsilon^{1/2}p^{-1}\,dp=\log\frac{1}{2\varepsilon}\to\infty$ cuando $\varepsilon\to0$; si $y=n$, lo mismo cerca de 1.
 
 ∎
 
 **Proposición 3.12** (la Poisson con π(λ) ∝ 1/λ). Con $n\ge1$ conteos Poisson de suma $s$ y $\pi(\lambda)\propto\lambda^{-1}$, la posterior es propia si y solo si $s>0$, y entonces es $\text{Gamma}(s,\,n)$, de media $\bar y$.
 
-**Demostración · [Proposición 3.12](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-poisson-impropia).** La posterior formal es $\lambda^{s-1}e^{-n\lambda}$. En el infinito, la exponencial hace la cola integrable siempre. Cerca de 0, $e^{-n\lambda}\ge e^{-n}$ en $(0,1)$, así que la integral converge si y solo si $\int_0^1\lambda^{s-1}d\lambda<\infty$, es decir, si $s-1>-1$. Con $s\ge1$, $\int_0^\infty\lambda^{s-1}e^{-n\lambda}d\lambda=\Gamma(s)/n^s$. $\blacksquare$
+**Demostración · [Proposición 3.12](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-poisson-impropia).** La posterior formal es $\lambda^{s-1}e^{-n\lambda}$. En el infinito, la exponencial hace la cola integrable siempre. Cerca de 0, $e^{-n\lambda}\ge e^{-n}$ en $(0,1)$, así que la integral converge si y solo si $\int_0^1\lambda^{s-1}d\lambda<\infty$, es decir, si $s-1>-1$. Con $s\ge1$, $\int_0^\infty\lambda^{s-1}e^{-n\lambda}d\lambda=\Gamma(s)/n^s$.
 
 ∎
 
@@ -1683,7 +1683,7 @@ $$
 
 Para dos previas beta, las medias posteriores difieren en a lo sumo $\frac{a_1+b_1}{a_1+b_1+n}+\frac{a_2+b_2}{a_2+b_2+n}$, que tiende a 0 como $1/n$.
 
-**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-peso).** $E(p\mid y)=\frac{a+y}{a+b+n}=\frac{a+b}{a+b+n}\,m+\frac{n}{a+b+n}\,\frac yn$, un promedio ponderado de la media previa y la proporción. Restando $y/n$ queda $\frac{a+b}{a+b+n}(m-\frac yn)$, y $|m-\frac yn|\le1$ porque los dos están en $[0,1]$. La segunda parte es la desigualdad triangular pasando por $y/n$. $\blacksquare$
+**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-estadistica-bayesiana/03-elegir-la-previa.html#bay03-peso).** $E(p\mid y)=\frac{a+y}{a+b+n}=\frac{a+b}{a+b+n}\,m+\frac{n}{a+b+n}\,\frac yn$, un promedio ponderado de la media previa y la proporción. Restando $y/n$ queda $\frac{a+b}{a+b+n}(m-\frac yn)$, y $|m-\frac yn|\le1$ porque los dos están en $[0,1]$. La segunda parte es la desigualdad triangular pasando por $y/n$.
 
 ∎
 
@@ -1875,7 +1875,7 @@ $$
 r(\pi,\delta)=\int\!\!\int\mathcal L(\theta,\delta(y))\,p(y\mid\theta)\,\pi(\theta)\,dy\,d\theta=\int\Bigl[\int\mathcal L(\theta,\delta(y))\,\pi(\theta\mid y)\,d\theta\Bigr]m(y)\,dy=\int\rho(\delta(y)\mid y)\,m(y)\,dy .
 $$
 
-Para cada $y$, $\rho(\delta^\pi(y)\mid y)\le\rho(\delta(y)\mid y)$; integrando contra $m(y)\ge0$, $r(\pi,\delta^\pi)\le r(\pi,\delta)$. $\blacksquare$
+Para cada $y$, $\rho(\delta^\pi(y)\mid y)\le\rho(\delta(y)\mid y)$; integrando contra $m(y)\ge0$, $r(\pi,\delta^\pi)\le r(\pi,\delta)$.
 
 ∎
 
@@ -1976,7 +1976,7 @@ $$
 
 cuyas derivadas laterales son $k_oF(a^\pm)-k_u(1-F(a^\pm))=(k_o+k_u)F(a^\pm)-k_u$. Como $F$ es creciente, $\rho$ es convexa: decrece mientras $F(a)<k_u/(k_u+k_o)$ y crece cuando $F(a)>k_u/(k_u+k_o)$. Su mínimo está en los $a$ con $F(a^-)\le q\le F(a)$, $q=k_u/(k_u+k_o)$: los cuantiles $q$. Con $k_u=k_o$, $q=\frac12$.
 
-**3.** $\rho(a)=1-\Pi(a-\varepsilon\le\theta\le a+\varepsilon\mid y)$: hay que encontrar la ventana de ancho $2\varepsilon$ con más probabilidad. La masa de la ventana, $M(a)=F(a+\varepsilon)-F(a-\varepsilon)$, tiene derivada $\pi(a+\varepsilon\mid y)-\pi(a-\varepsilon\mid y)$, así que en el máximo las densidades de los dos extremos son iguales. Si los dos extremos estuvieran del mismo lado de la moda, la densidad sería estrictamente monótona entre ellos y no podrían ser iguales. Entonces $\theta^\ast\in[a_\varepsilon-\varepsilon,a_\varepsilon+\varepsilon]$, es decir, $|a_\varepsilon-\theta^\ast|\le\varepsilon$. $\blacksquare$
+**3.** $\rho(a)=1-\Pi(a-\varepsilon\le\theta\le a+\varepsilon\mid y)$: hay que encontrar la ventana de ancho $2\varepsilon$ con más probabilidad. La masa de la ventana, $M(a)=F(a+\varepsilon)-F(a-\varepsilon)$, tiene derivada $\pi(a+\varepsilon\mid y)-\pi(a-\varepsilon\mid y)$, así que en el máximo las densidades de los dos extremos son iguales. Si los dos extremos estuvieran del mismo lado de la moda, la densidad sería estrictamente monótona entre ellos y no podrían ser iguales. Entonces $\theta^\ast\in[a_\varepsilon-\varepsilon,a_\varepsilon+\varepsilon]$, es decir, $|a_\varepsilon-\theta^\ast|\le\varepsilon$.
 
 ∎
 
@@ -2026,7 +2026,7 @@ $$
 \hat\mu_{\text{MAP}}=\arg\min_\mu\Bigl[\sum_{i=1}^n(y_i-\mu)^2+\lambda(\mu-\mu_0)^2\Bigr]=\frac{n\bar y+\lambda\mu_0}{n+\lambda},\qquad\lambda=\frac{\sigma^2}{\tau^2}.\tag{4.2}
 $$
 
-**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-map-normal).** Salvo constantes, $\log p(y\mid\mu)+\log\pi(\mu)=-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2-\frac{1}{2\tau^2}(\mu-\mu_0)^2$. Multiplicar por $-2\sigma^2<0$ cambia el máximo por un mínimo y deja $\sum(y_i-\mu)^2+\frac{\sigma^2}{\tau^2}(\mu-\mu_0)^2$. La derivada, $-2\sum(y_i-\mu)+2\lambda(\mu-\mu_0)=-2n(\bar y-\mu)+2\lambda(\mu-\mu_0)$, se anula en $\mu=(n\bar y+\lambda\mu_0)/(n+\lambda)$, y la segunda derivada, $2(n+\lambda)$, es positiva. $\blacksquare$
+**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-map-normal).** Salvo constantes, $\log p(y\mid\mu)+\log\pi(\mu)=-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2-\frac{1}{2\tau^2}(\mu-\mu_0)^2$. Multiplicar por $-2\sigma^2<0$ cambia el máximo por un mínimo y deja $\sum(y_i-\mu)^2+\frac{\sigma^2}{\tau^2}(\mu-\mu_0)^2$. La derivada, $-2\sum(y_i-\mu)+2\lambda(\mu-\mu_0)=-2n(\bar y-\mu)+2\lambda(\mu-\mu_0)$, se anula en $\mu=(n\bar y+\lambda\mu_0)/(n+\lambda)$, y la segunda derivada, $2(n+\lambda)$, es positiva.
 
 ∎
 
@@ -2062,7 +2062,7 @@ Que ningún estimador gane para todo $\theta$ no impide descartar algunos: los q
 
 **Teorema 4.13** (los estimadores de Bayes son admisibles). Si $\delta^\pi$ es el único estimador de Bayes para la previa $\pi$ (cualquier otro estimador de Bayes coincide con él con probabilidad 1 bajo cada $\theta$) y $r(\pi,\delta^\pi)<\infty$, entonces $\delta^\pi$ es admisible.
 
-**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-bayes-admisible).** Supón que $\delta'$ domina a $\delta^\pi$. Integrando $R(\theta,\delta')\le R(\theta,\delta^\pi)$ contra $\pi$, $r(\pi,\delta')\le r(\pi,\delta^\pi)<\infty$. Como $\delta^\pi$ minimiza el riesgo de Bayes, también $r(\pi,\delta^\pi)\le r(\pi,\delta')$, así que son iguales y $\delta'$ es otro estimador de Bayes. Por la unicidad, $\delta'=\delta^\pi$ con probabilidad 1 bajo cada $\theta$, y entonces $R(\theta,\delta')=R(\theta,\delta^\pi)$ para todo $\theta$, en contra de la desigualdad estricta de la dominación. $\blacksquare$
+**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-bayes-admisible).** Supón que $\delta'$ domina a $\delta^\pi$. Integrando $R(\theta,\delta')\le R(\theta,\delta^\pi)$ contra $\pi$, $r(\pi,\delta')\le r(\pi,\delta^\pi)<\infty$. Como $\delta^\pi$ minimiza el riesgo de Bayes, también $r(\pi,\delta^\pi)\le r(\pi,\delta')$, así que son iguales y $\delta'$ es otro estimador de Bayes. Por la unicidad, $\delta'=\delta^\pi$ con probabilidad 1 bajo cada $\theta$, y entonces $R(\theta,\delta')=R(\theta,\delta^\pi)$ para todo $\theta$, en contra de la desigualdad estricta de la dominación.
 
 ∎
 
@@ -2070,7 +2070,7 @@ Con pérdida cuadrática y una previa propia con varianza finita, la media poste
 
 **Corolario 4.14** (un estimador de Bayes de riesgo constante es minimax). Si $\delta^\pi$ es de Bayes para $\pi$ y su riesgo $R(\theta,\delta^\pi)=c$ es constante, entonces minimiza el riesgo máximo: $\sup_\theta R(\theta,\delta)\ge c$ para todo $\delta$.
 
-**Demostración · [Corolario 4.14](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-minimax).** Si hubiera $\delta$ con $\sup_\theta R(\theta,\delta)<c$, entonces $r(\pi,\delta)<c=r(\pi,\delta^\pi)$, y $\delta^\pi$ no sería de Bayes. $\blacksquare$
+**Demostración · [Corolario 4.14](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-minimax).** Si hubiera $\delta$ con $\sup_\theta R(\theta,\delta)<c$, entonces $r(\pi,\delta)<c=r(\pi,\delta^\pi)$, y $\delta^\pi$ no sería de Bayes.
 
 ∎
 
@@ -2096,7 +2096,7 @@ $$
 E\|\delta^{JS}-\theta\|^2=E\|X-\theta\|^2-2\sum_iE[(X_i-\theta_i)g_i(X)]+E\|g(X)\|^2 .
 $$
 
-El primer término es $k$. Por el lema, coordenada a coordenada, $E[(X_i-\theta_i)g_i(X)]=E[\partial_ig_i(X)]$, y $\sum_i\partial_i\frac{x_i}{\|x\|^2}=\sum_i\bigl(\frac{1}{\|x\|^2}-\frac{2x_i^2}{\|x\|^4}\bigr)=\frac{k-2}{\|x\|^2}$, así que el término del medio es $-2(k-2)^2E[1/\|X\|^2]$. El último es $(k-2)^2E[1/\|X\|^2]$. Sumando queda $k-(k-2)^2E[1/\|X\|^2]$. La esperanza es finita porque $k\ge3$: cerca del origen, $1/\|x\|^2$ es integrable en dimensión 3 o más. $\blacksquare$
+El primer término es $k$. Por el lema, coordenada a coordenada, $E[(X_i-\theta_i)g_i(X)]=E[\partial_ig_i(X)]$, y $\sum_i\partial_i\frac{x_i}{\|x\|^2}=\sum_i\bigl(\frac{1}{\|x\|^2}-\frac{2x_i^2}{\|x\|^4}\bigr)=\frac{k-2}{\|x\|^2}$, así que el término del medio es $-2(k-2)^2E[1/\|X\|^2]$. El último es $(k-2)^2E[1/\|X\|^2]$. Sumando queda $k-(k-2)^2E[1/\|X\|^2]$. La esperanza es finita porque $k\ge3$: cerca del origen, $1/\|x\|^2$ es integrable en dimensión 3 o más.
 
 ∎
 
@@ -2125,7 +2125,7 @@ Todo lo anterior supone un $n$ dado. Queda la pregunta de fondo: con datos sin f
 **Demostración · [Proposición 4.18](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-consistencia-beta).** Con $y_n$ defectuosas en $n$ celdas, la posterior es $\text{Beta}(a+y_n,\,b+n-y_n)$, de media $m_n=\frac{a+y_n}{a+b+n}$ y varianza $v_n=\frac{m_n(1-m_n)}{a+b+n+1}\le\frac{1}{4(a+b+n+1)}$. Por la ley fuerte de los grandes números ([Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)), $y_n/n\to p_0$ con probabilidad 1, y entonces $m_n\to p_0$. Fijo $\varepsilon>0$, para $n$ grande $|m_n-p_0|<\varepsilon/2$, y por la desigualdad de Chebyshev aplicada a la posterior,
 
 $$
-\Pi\bigl(|p-p_0|>\varepsilon\mid y\bigr)\le\Pi\bigl(|p-m_n|>\varepsilon/2\mid y\bigr)\le\frac{4v_n}{\varepsilon^2}\le\frac{1}{\varepsilon^2(a+b+n+1)}\to0 .\ \blacksquare
+\Pi\bigl(|p-p_0|>\varepsilon\mid y\bigr)\le\Pi\bigl(|p-m_n|>\varepsilon/2\mid y\bigr)\le\frac{4v_n}{\varepsilon^2}\le\frac{1}{\varepsilon^2(a+b+n+1)}\to0 .
 $$
 
 ∎
@@ -2326,7 +2326,7 @@ $$
 
 Si $f(a)<f(b)$, $L$ decrece: conviene correr el intervalo a la derecha. Si $f(a)>f(b)$, $L$ crece: conviene correrlo a la izquierda. Falta ver que el signo cambia una sola vez. Sea $m$ la moda. Cuando $a$ crece, $b(a)$ también crece. Mientras $b(a)\le m$, los dos extremos están en la parte creciente y $f(a)<f(b)$; cuando $a\ge m$, los dos están en la decreciente y $f(a)>f(b)$. En el tramo intermedio, $a<m<b(a)$, la función $f(a)$ es creciente en $a$ y $f(b(a))$ es decreciente en $a$, así que $f(a)-f(b(a))$ es creciente y cruza el cero a lo sumo una vez. Entonces $L$ baja y luego sube, y su mínimo está donde $f(a)=f(b)$, con $a<m<b$ (si el cruce no ocurre, el mínimo está en un borde, como cuando la moda es 0 y el intervalo es $[0,q_{1-\alpha}]$).
 
-Queda ver que ese intervalo es el HPD. Con $k=f(a)=f(b)$ y $f$ unimodal, $\{f\ge k\}=[a,b]$: dentro, la densidad está por encima de $k$ porque la moda está entre $a$ y $b$, y fuera está por debajo. Ese conjunto tiene masa $1-\alpha$, así que es el $C_k$ de [(5.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-hpd). $\blacksquare$
+Queda ver que ese intervalo es el HPD. Con $k=f(a)=f(b)$ y $f$ unimodal, $\{f\ge k\}=[a,b]$: dentro, la densidad está por encima de $k$ porque la moda está entre $a$ y $b$, y fuera está por debajo. Ese conjunto tiene masa $1-\alpha$, así que es el $C_k$ de [(5.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-hpd).
 
 ∎
 
@@ -2338,7 +2338,7 @@ La región HPD no siempre es un intervalo: con una posterior bimodal, que aparec
 
 **Proposición 5.6** (invariancia del intervalo de colas iguales). Si $g$ es estrictamente creciente y $[q_{\alpha/2},q_{1-\alpha/2}]$ es el intervalo de colas iguales de $\theta$, entonces $[g(q_{\alpha/2}),g(q_{1-\alpha/2})]$ es el de colas iguales de $\eta=g(\theta)$. El HPD no tiene esta propiedad.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-invariancia).** Como $g$ es creciente, $P(\eta\le g(q)\mid y)=P(\theta\le q\mid y)$, así que los cuantiles de $\eta$ son las imágenes de los de $\theta$. Para el HPD basta un contraejemplo: la densidad de $\eta$ es $\pi(g^{-1}(\eta)\mid y)\,|dg^{-1}/d\eta|$, y el jacobiano cambia qué puntos tienen densidad alta. Con la posterior Beta(15, 385), el HPD de $p$ es $(0{,}0199;\ 0{,}0564)$, mientras que el HPD de $\text{logit}\,p$, devuelto a la escala de $p$, es $(0{,}0217;\ 0{,}0593)$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-invariancia).** Como $g$ es creciente, $P(\eta\le g(q)\mid y)=P(\theta\le q\mid y)$, así que los cuantiles de $\eta$ son las imágenes de los de $\theta$. Para el HPD basta un contraejemplo: la densidad de $\eta$ es $\pi(g^{-1}(\eta)\mid y)\,|dg^{-1}/d\eta|$, y el jacobiano cambia qué puntos tienen densidad alta. Con la posterior Beta(15, 385), el HPD de $p$ es $(0{,}0199;\ 0{,}0564)$, mientras que el HPD de $\text{logit}\,p$, devuelto a la escala de $p$, es $(0{,}0217;\ 0{,}0593)$.
 
 ∎
 
@@ -2446,7 +2446,7 @@ En un caso los dos coinciden exactamente.
 
 **Proposición 5.7** (previa plana y media normal). Sean $y_1,\dots,y_n$ independientes $N(\mu,\sigma^2)$ con $\sigma$ conocida y previa plana $\pi(\mu)\propto1$. La posterior es $\mu\mid y\sim N(\bar y,\sigma^2/n)$ y el intervalo creíble de colas iguales es $\bar y\pm z_{\alpha/2}\,\sigma/\sqrt n$, idéntico al intervalo de confianza clásico.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-normal).** La verosimilitud es $\prod_i\exp\{-(y_i-\mu)^2/(2\sigma^2)\}$. Como $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\bar y-\mu)^2$ y el primer término no depende de $\mu$, la verosimilitud es proporcional a $\exp\{-n(\mu-\bar y)^2/(2\sigma^2)\}$. Con previa constante, la posterior es proporcional a lo mismo, que es el núcleo de $N(\bar y,\sigma^2/n)$, integrable, así que la previa impropia da una posterior propia. Sus cuantiles 2,5 % y 97,5 % son $\bar y\mp z_{\alpha/2}\sigma/\sqrt n$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-normal).** La verosimilitud es $\prod_i\exp\{-(y_i-\mu)^2/(2\sigma^2)\}$. Como $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\bar y-\mu)^2$ y el primer término no depende de $\mu$, la verosimilitud es proporcional a $\exp\{-n(\mu-\bar y)^2/(2\sigma^2)\}$. Con previa constante, la posterior es proporcional a lo mismo, que es el núcleo de $N(\bar y,\sigma^2/n)$, integrable, así que la previa impropia da una posterior propia. Sus cuantiles 2,5 % y 97,5 % son $\bar y\mp z_{\alpha/2}\sigma/\sqrt n$.
 
 ∎
 
@@ -2492,7 +2492,7 @@ $$
 \int_{|\theta-\hat\theta|<\delta}e^{n(g(\theta)-g(\hat\theta))}d\theta\ \text{ está entre }\ \frac1{\sqrt n}\int_{|u|<\delta\sqrt n}e^{-\frac12(c\pm\varepsilon)u^2}du,
 $$
 
-y las dos cotas, multiplicadas por $\sqrt n$, tienden a $\sqrt{2\pi/(c\pm\varepsilon)}$. Fuera del entorno, como el máximo es único y $g$ es continua con $g\to-\infty$ o acotada lejos de $\hat\theta$ (lo que pide que la integral exista para algún $n_0$), hay $\eta>0$ con $g(\theta)\le g(\hat\theta)-\eta$, y entonces $\int_{|\theta-\hat\theta|\ge\delta}e^{n(g-g(\hat\theta))}\le e^{-(n-n_0)\eta}\int e^{n_0(g-g(\hat\theta))}$, que es $o(1/\sqrt n)$. Juntando, $\sqrt n\,e^{-ng(\hat\theta)}\int e^{ng}$ queda entre $\sqrt{2\pi/(c+\varepsilon)}$ y $\sqrt{2\pi/(c-\varepsilon)}$ para $n$ grande, y como $\varepsilon$ es arbitrario, tiende a $\sqrt{2\pi/c}$, que es [(5.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-laplace-int). $\blacksquare$
+y las dos cotas, multiplicadas por $\sqrt n$, tienden a $\sqrt{2\pi/(c\pm\varepsilon)}$. Fuera del entorno, como el máximo es único y $g$ es continua con $g\to-\infty$ o acotada lejos de $\hat\theta$ (lo que pide que la integral exista para algún $n_0$), hay $\eta>0$ con $g(\theta)\le g(\hat\theta)-\eta$, y entonces $\int_{|\theta-\hat\theta|\ge\delta}e^{n(g-g(\hat\theta))}\le e^{-(n-n_0)\eta}\int e^{n_0(g-g(\hat\theta))}$, que es $o(1/\sqrt n)$. Juntando, $\sqrt n\,e^{-ng(\hat\theta)}\int e^{ng}$ queda entre $\sqrt{2\pi/(c+\varepsilon)}$ y $\sqrt{2\pi/(c-\varepsilon)}$ para $n$ grande, y como $\varepsilon$ es arbitrario, tiende a $\sqrt{2\pi/c}$, que es [(5.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#eq:bay05-laplace-int).
 
 ∎
 
@@ -2528,7 +2528,7 @@ La idea: la log-verosimilitud crece como $n$ y la log-previa no cambia; cerca de
 
 **Corolario 5.11** (los creíbles son asintóticamente de confianza). Bajo las hipótesis del teorema, el intervalo creíble de colas iguales para una coordenada $\theta_j$ difiere de $\hat\theta_{n,j}\pm z_{\alpha/2}\sqrt{[I(\theta_0)^{-1}]_{jj}/n}$ en $o_P(1/\sqrt n)$, y su cobertura frecuentista tiende a $1-\alpha$.
 
-**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-bvm-cob).** La distancia de variación total acota la diferencia entre las probabilidades de cualquier conjunto, así que las funciones de distribución marginales de la posterior y de la normal difieren uniformemente en $o_P(1)$. Como la normal límite tiene densidad acotada inferiormente cerca de sus cuantiles, en la escala $\sqrt n(\theta_j-\hat\theta_{n,j})$ sus cuantiles se mueven en $o_P(1)$, es decir, los de $\theta_j$ en $o_P(1/\sqrt n)$. El intervalo de Wald basado en $\hat\theta_n$ tiene cobertura que tiende a $1-\alpha$ por la normalidad asintótica del EMV, y un cambio de $o_P(1/\sqrt n)$ en los extremos no cambia ese límite (lema de Slutsky). $\blacksquare$
+**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-bvm-cob).** La distancia de variación total acota la diferencia entre las probabilidades de cualquier conjunto, así que las funciones de distribución marginales de la posterior y de la normal difieren uniformemente en $o_P(1)$. Como la normal límite tiene densidad acotada inferiormente cerca de sus cuantiles, en la escala $\sqrt n(\theta_j-\hat\theta_{n,j})$ sus cuantiles se mueven en $o_P(1)$, es decir, los de $\theta_j$ en $o_P(1/\sqrt n)$. El intervalo de Wald basado en $\hat\theta_n$ tiene cobertura que tiende a $1-\alpha$ por la normalidad asintótica del EMV, y un cambio de $o_P(1/\sqrt n)$ en los extremos no cambia ese límite (lema de Slutsky).
 
 ∎
 
@@ -2558,7 +2558,7 @@ $$
 
 con $\chi^2_{d;\alpha}$ el cuantil que deja $\alpha$ a la derecha de la $\chi^2_d$. Para $d=2$ y 95 %, $\chi^2_{2;0{,}05}=5{,}991$.
 
-**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-elipse).** La densidad normal es una función decreciente de $Q(\theta)=(\theta-m)^\top\Sigma^{-1}(\theta-m)$, así que $\{\pi\ge k\}=\{Q\le c\}$ para algún $c$: las regiones HPD son elipsoides de este tipo. Falta la probabilidad. Sea $\Sigma=LL^\top$ (Cholesky) y $Z=L^{-1}(\theta-m)$. Entonces $Z\sim N_d(0,I)$ y $Q=Z^\top L^\top\Sigma^{-1}LZ=Z^\top Z=\sum_jZ_j^2\sim\chi^2_d$ ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Así, $P(Q\le\chi^2_{d;\alpha})=1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-estadistica-bayesiana/05-intervalos-creibles.html#bay05-elipse).** La densidad normal es una función decreciente de $Q(\theta)=(\theta-m)^\top\Sigma^{-1}(\theta-m)$, así que $\{\pi\ge k\}=\{Q\le c\}$ para algún $c$: las regiones HPD son elipsoides de este tipo. Falta la probabilidad. Sea $\Sigma=LL^\top$ (Cholesky) y $Z=L^{-1}(\theta-m)$. Entonces $Z\sim N_d(0,I)$ y $Q=Z^\top L^\top\Sigma^{-1}LZ=Z^\top Z=\sum_jZ_j^2\sim\chi^2_d$ ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Así, $P(Q\le\chi^2_{d;\alpha})=1-\alpha$.
 
 ∎
 
@@ -2739,7 +2739,7 @@ $$
 \frac{m(y_{1:i})}{m(y_{1:i-1})}=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{1:i-1})\,d\theta=p(y_i\mid y_{1:i-1}).
 $$
 
-Multiplicando de $i=1$ a $n$, el producto es telescópico y da $m(y_{1:n})/m(y_{1:0})=m(y_{1:n})$, porque $m(y_{1:0})=1$. $\square$
+Multiplicando de $i=1$ a $n$, el producto es telescópico y da $m(y_{1:n})/m(y_{1:0})=m(y_{1:n})$, porque $m(y_{1:0})=1$.
 
 ∎
 
@@ -2825,7 +2825,7 @@ $$
 B_{01}=\frac{(2\pi v_0)^{-1/2}e^{-\bar y^2/(2v_0)}}{(2\pi v_1)^{-1/2}e^{-\bar y^2/(2v_1)}}=\sqrt{\frac{v_1}{v_0}}\exp\Bigl(-\frac{\bar y^2}{2v_0}\Bigl(1-\frac{v_0}{v_1}\Bigr)\Bigr)=\sqrt{1+r}\,\exp\Bigl(-\frac{z^2}{2}\frac{r}{1+r}\Bigr),
 $$
 
-porque $\bar y^2/v_0=z^2$ y $1-1/(1+r)=r/(1+r)$. Cuando $r\to\infty$, el exponente tiende a $-z^2/2$, que es finito, y $\sqrt{1+r}\to\infty$. Para el mínimo, $g(r)=\log B_{01}=\tfrac12\log(1+r)-\tfrac{z^2}{2}\tfrac{r}{1+r}$ tiene $g'(r)=\tfrac{1}{2(1+r)}-\tfrac{z^2}{2(1+r)^2}=\tfrac{(1+r)-z^2}{2(1+r)^2}$, que es negativa para $1+r<z^2$ y positiva después. El mínimo está en $1+r=z^2$, donde $B_{01}=|z|\,e^{-(z^2-1)/2}$. $\square$
+porque $\bar y^2/v_0=z^2$ y $1-1/(1+r)=r/(1+r)$. Cuando $r\to\infty$, el exponente tiende a $-z^2/2$, que es finito, y $\sqrt{1+r}\to\infty$. Para el mínimo, $g(r)=\log B_{01}=\tfrac12\log(1+r)-\tfrac{z^2}{2}\tfrac{r}{1+r}$ tiene $g'(r)=\tfrac{1}{2(1+r)}-\tfrac{z^2}{2(1+r)^2}=\tfrac{(1+r)-z^2}{2(1+r)^2}$, que es negativa para $1+r<z^2$ y positiva después. El mínimo está en $1+r=z^2$, donde $B_{01}=|z|\,e^{-(z^2-1)/2}$.
 
 ∎
 
@@ -2861,7 +2861,7 @@ $$
 \log m(y)=\log p(y\mid\tilde\theta)+\log\pi(\tilde\theta)+\frac d2\log(2\pi)-\frac12\log\det H+o_p(1).
 $$
 
-Se reemplaza cada término. Como $\log\pi$ no crece con $n$ y $\log p(y\mid\theta)$ es una suma de $n$ términos, $\tilde\theta-\hat\theta=O_p(1/n)$; y como el gradiente de $\log p(y\mid\cdot)$ se anula en $\hat\theta$, el desarrollo de Taylor da $\log p(y\mid\tilde\theta)=\log p(y\mid\hat\theta)+O_p(1/n)$. Por la ley de los grandes números, $H=n\,\bar I+O_p(\sqrt n)$, con $\bar I$ la información de Fisher de una observación en $\hat\theta$, que es definida positiva; entonces $\log\det H=d\log n+\log\det\bar I+o_p(1)$. Los términos $\log\pi(\tilde\theta)$, $\tfrac d2\log 2\pi$ y $\log\det\bar I$ son $O_p(1)$. Juntando, $\log m(y)=\log p(y\mid\hat\theta)-\tfrac d2\log n+O_p(1)$, y al multiplicar por $-2$ sale el BIC. $\square$
+Se reemplaza cada término. Como $\log\pi$ no crece con $n$ y $\log p(y\mid\theta)$ es una suma de $n$ términos, $\tilde\theta-\hat\theta=O_p(1/n)$; y como el gradiente de $\log p(y\mid\cdot)$ se anula en $\hat\theta$, el desarrollo de Taylor da $\log p(y\mid\tilde\theta)=\log p(y\mid\hat\theta)+O_p(1/n)$. Por la ley de los grandes números, $H=n\,\bar I+O_p(\sqrt n)$, con $\bar I$ la información de Fisher de una observación en $\hat\theta$, que es definida positiva; entonces $\log\det H=d\log n+\log\det\bar I+o_p(1)$. Los términos $\log\pi(\tilde\theta)$, $\tfrac d2\log 2\pi$ y $\log\det\bar I$ son $O_p(1)$. Juntando, $\log m(y)=\log p(y\mid\hat\theta)-\tfrac d2\log n+O_p(1)$, y al multiplicar por $-2$ sale el BIC.
 
 ∎
 
@@ -2901,7 +2901,7 @@ $$
 p(y_i\mid y_{-i})=\frac{1}{E_{\theta\mid y}\bigl[1/p(y_i\mid\theta)\bigr]} .\tag{6.10}
 $$
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-estadistica-bayesiana/06-seleccion-de-modelos.html#bay06-loo).** Por la independencia condicional, $\pi(\theta\mid y)\propto p(y_i\mid\theta)\,p(y_{-i}\mid\theta)\,\pi(\theta)\propto p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})$, de donde $\pi(\theta\mid y_{-i})=c\,\pi(\theta\mid y)/p(y_i\mid\theta)$ con $c^{-1}=\int\pi(\theta\mid y)/p(y_i\mid\theta)\,d\theta=E_{\theta\mid y}[1/p(y_i\mid\theta)]$. Entonces $p(y_i\mid y_{-i})=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})\,d\theta=c\int\pi(\theta\mid y)\,d\theta=c$. $\square$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-estadistica-bayesiana/06-seleccion-de-modelos.html#bay06-loo).** Por la independencia condicional, $\pi(\theta\mid y)\propto p(y_i\mid\theta)\,p(y_{-i}\mid\theta)\,\pi(\theta)\propto p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})$, de donde $\pi(\theta\mid y_{-i})=c\,\pi(\theta\mid y)/p(y_i\mid\theta)$ con $c^{-1}=\int\pi(\theta\mid y)/p(y_i\mid\theta)\,d\theta=E_{\theta\mid y}[1/p(y_i\mid\theta)]$. Entonces $p(y_i\mid y_{-i})=\int p(y_i\mid\theta)\,\pi(\theta\mid y_{-i})\,d\theta=c\int\pi(\theta\mid y)\,d\theta=c$.
 
 ∎
 
@@ -3224,7 +3224,7 @@ $$
 
 **Teorema 7.4** (el error de Monte Carlo). Si $\sigma_h^2=\operatorname{Var}[h(\theta)\mid y]<\infty$, entonces $E(\hat\mu_S)=\mu_h$, $\operatorname{Var}(\hat\mu_S)=\sigma_h^2/S$, $\hat\mu_S\to\mu_h$ casi seguramente y $\sqrt S(\hat\mu_S-\mu_h)\to N(0,\sigma_h^2)$ en distribución. El **error estándar de Monte Carlo** (*Monte Carlo standard error*, MCSE) es $\sigma_h/\sqrt S$, y se estima con la desviación de la muestra.
 
-**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-error-mc).** Las $h(\theta^{(s)})$ son independientes, cada una con media $\mu_h$ y varianza $\sigma_h^2$. La esperanza de su promedio es $\frac1S\sum_s\mu_h=\mu_h$. Por independencia, la varianza de la suma es la suma de las varianzas: $\operatorname{Var}(\sum_sh(\theta^{(s)}))=S\sigma_h^2$, y al dividir la suma por $S$ la varianza se divide por $S^2$: queda $\sigma_h^2/S$. La convergencia casi segura es la ley fuerte de los grandes números ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) y la normal límite, el teorema central del límite ([cap. 8](https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html)), los dos para variables iid con varianza finita. $\blacksquare$
+**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-error-mc).** Las $h(\theta^{(s)})$ son independientes, cada una con media $\mu_h$ y varianza $\sigma_h^2$. La esperanza de su promedio es $\frac1S\sum_s\mu_h=\mu_h$. Por independencia, la varianza de la suma es la suma de las varianzas: $\operatorname{Var}(\sum_sh(\theta^{(s)}))=S\sigma_h^2$, y al dividir la suma por $S$ la varianza se divide por $S^2$: queda $\sigma_h^2/S$. La convergencia casi segura es la ley fuerte de los grandes números ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) y la normal límite, el teorema central del límite ([cap. 8](https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html)), los dos para variables iid con varianza finita.
 
 ∎
 
@@ -3265,7 +3265,7 @@ Como $m(y)$ aparece arriba y abajo, se cancela: [(7.4)](https://aaramirez.github
 
 **Proposición 7.7** (por qué funciona el muestreo de importancia). (a) Si se conoce la posterior normalizada y $w=\pi(\theta\mid y)/q(\theta)$, el estimador $\frac1S\sum_sw_sh(\theta^{(s)})$ es insesgado para $\mu_h$, y $E_q(w)=1$. (b) Con $w=\tilde\pi/q$, $\frac1S\sum_sw_s$ es insesgado para $m(y)$, y el estimador autonormalizado [(7.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-is) converge casi seguramente a $\mu_h$.
 
-**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-is-insesgado).** (a) Cada sumando tiene esperanza $E_q[wh]=\int\frac{\pi(\theta\mid y)}{q(\theta)}h(\theta)\,q(\theta)\,d\theta=\int h(\theta)\pi(\theta\mid y)\,d\theta=\mu_h$; la hipótesis $q>0$ donde $\tilde\pi>0$ garantiza que no se pierde ningún pedazo de la integral. Con $h\equiv1$, $E_q(w)=1$. (b) Igual, $E_q[\tilde\pi/q]=\int\tilde\pi=m(y)$. El numerador de [(7.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-is) dividido por $S$ converge casi seguramente a $\int h\tilde\pi=m(y)\mu_h$ y el denominador dividido por $S$, a $m(y)$, por la ley fuerte; el cociente converge a $\mu_h$. El cociente de dos estimadores insesgados no es insesgado: el autonormalizado tiene un sesgo de orden $1/S$. $\blacksquare$
+**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-is-insesgado).** (a) Cada sumando tiene esperanza $E_q[wh]=\int\frac{\pi(\theta\mid y)}{q(\theta)}h(\theta)\,q(\theta)\,d\theta=\int h(\theta)\pi(\theta\mid y)\,d\theta=\mu_h$; la hipótesis $q>0$ donde $\tilde\pi>0$ garantiza que no se pierde ningún pedazo de la integral. Con $h\equiv1$, $E_q(w)=1$. (b) Igual, $E_q[\tilde\pi/q]=\int\tilde\pi=m(y)$. El numerador de [(7.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-is) dividido por $S$ converge casi seguramente a $\int h\tilde\pi=m(y)\mu_h$ y el denominador dividido por $S$, a $m(y)$, por la ley fuerte; el cociente converge a $\mu_h$. El cociente de dos estimadores insesgados no es insesgado: el autonormalizado tiene un sesgo de orden $1/S$.
 
 ∎
 
@@ -3277,7 +3277,7 @@ $$
 
 el **tamaño efectivo de muestra** (*effective sample size*, ESS), que se estima con los pesos de la muestra como $\widehat{\text{ESS}}=(\sum_sw_s)^2/\sum_sw_s^2$, que tampoco depende de $m(y)$.
 
-**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-ess-is).** Escribe $\bar w=\frac1S\sum w_s$ y $\hat\mu_{\text{IS}}-\mu_h=\frac{\frac1S\sum_sw_s(h_s-\mu_h)}{\bar w}$, con $h_s=h(\theta^{(s)})$. El numerador tiene media $E_q[w(h-\mu_h)]=\int(h-\mu_h)\pi(\theta\mid y)\,d\theta=0$, y $\bar w\to E_q(w)=1$. A primer orden (el método delta), $\hat\mu_{\text{IS}}-\mu_h\approx\frac1S\sum_sw_s(h_s-\mu_h)$, un promedio de $S$ términos iid de media cero, de varianza $\frac1SE_q[w^2(h-\mu_h)^2]$. Como $q\,w=\pi(\cdot\mid y)$, esa esperanza es $E_\pi[w\,(h-\mu_h)^2]$, y sin correlación entre $w$ y $(h-\mu_h)^2$ bajo la posterior vale $E_\pi(w)\,\sigma_h^2$, con $E_\pi(w)=\int\frac{\pi^2}q=E_q(w^2)$. Queda $\sigma_h^2E_q(w^2)/S$, la varianza de un promedio de $S/E_q(w^2)$ muestras directas (Kong, 1992). Como $E_q(w)=1$, $E_q(w^2)=1+\operatorname{Var}_q(w)\ge1$. Para el estimador, $E_q(w^2)/E_q(w)^2$ se aproxima por $\frac1S\sum w_s^2/\bar w^2$, y $S$ dividido por eso es $(\sum w_s)^2/\sum w_s^2$; una constante que multiplique a todos los pesos se cancela. $\blacksquare$
+**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-ess-is).** Escribe $\bar w=\frac1S\sum w_s$ y $\hat\mu_{\text{IS}}-\mu_h=\frac{\frac1S\sum_sw_s(h_s-\mu_h)}{\bar w}$, con $h_s=h(\theta^{(s)})$. El numerador tiene media $E_q[w(h-\mu_h)]=\int(h-\mu_h)\pi(\theta\mid y)\,d\theta=0$, y $\bar w\to E_q(w)=1$. A primer orden (el método delta), $\hat\mu_{\text{IS}}-\mu_h\approx\frac1S\sum_sw_s(h_s-\mu_h)$, un promedio de $S$ términos iid de media cero, de varianza $\frac1SE_q[w^2(h-\mu_h)^2]$. Como $q\,w=\pi(\cdot\mid y)$, esa esperanza es $E_\pi[w\,(h-\mu_h)^2]$, y sin correlación entre $w$ y $(h-\mu_h)^2$ bajo la posterior vale $E_\pi(w)\,\sigma_h^2$, con $E_\pi(w)=\int\frac{\pi^2}q=E_q(w^2)$. Queda $\sigma_h^2E_q(w^2)/S$, la varianza de un promedio de $S/E_q(w^2)$ muestras directas (Kong, 1992). Como $E_q(w)=1$, $E_q(w^2)=1+\operatorname{Var}_q(w)\ge1$. Para el estimador, $E_q(w^2)/E_q(w)^2$ se aproxima por $\frac1S\sum w_s^2/\bar w^2$, y $S$ dividido por eso es $(\sum w_s)^2/\sum w_s^2$; una constante que multiplique a todos los pesos se cancela.
 
 ∎
 
@@ -3323,7 +3323,7 @@ $$
 
 Con los lotes, $\ell(\eta)=15\eta-400\log(1+e^\eta)$.
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-jacobiano).** La inversa es $p=e^\eta/(1+e^\eta)$, con $dp/d\eta=p(1-p)$. Por el cambio de variable, la densidad de $\eta$ es $\pi(p\mid y)\,p(1-p)\propto p^{a-1}(1-p)^{b-1}p(1-p)=p^a(1-p)^b$. Con $p=e^\eta/(1+e^\eta)$ y $1-p=1/(1+e^\eta)$, eso es $e^{a\eta}(1+e^\eta)^{-a}(1+e^\eta)^{-b}$. El factor $p(1-p)$ es el **jacobiano**: olvidarlo es el error más común al reparametrizar, y la cadena muestrea entonces Beta(14, 384) en lugar de Beta(15, 385). $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-jacobiano).** La inversa es $p=e^\eta/(1+e^\eta)$, con $dp/d\eta=p(1-p)$. Por el cambio de variable, la densidad de $\eta$ es $\pi(p\mid y)\,p(1-p)\propto p^{a-1}(1-p)^{b-1}p(1-p)=p^a(1-p)^b$. Con $p=e^\eta/(1+e^\eta)$ y $1-p=1/(1+e^\eta)$, eso es $e^{a\eta}(1+e^\eta)^{-a}(1+e^\eta)^{-b}$. El factor $p(1-p)$ es el **jacobiano**: olvidarlo es el error más común al reparametrizar, y la cadena muestrea entonces Beta(14, 384) en lugar de Beta(15, 385).
 
 ∎
 
@@ -3355,7 +3355,7 @@ $$
 \exp\!\Big\{-\frac{(\mu-\mu_0)^2}{2\tau_0^2}\Big\}\,(\sigma^2)^{-\alpha_0-1}e^{-\beta_0/\sigma^2}\,(\sigma^2)^{-n/2}\exp\!\Big\{-\frac{\sum_i(y_i-\mu)^2}{2\sigma^2}\Big\}.
 $$
 
-Como función de $\mu$ con $\sigma^2$ fijo, sobreviven el primer y el último factor. Con $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\mu-\bar y)^2$, el exponente es, salvo constantes, $-\frac12[\mu^2(1/\tau_0^2+n/\sigma^2)-2\mu(\mu_0/\tau_0^2+n\bar y/\sigma^2)]$, y completar el cuadrado da la normal de [(7.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-gibbs): precisión la suma de precisiones, media el promedio de $\mu_0$ y $\bar y$ ponderado por ellas. Como función de $\sigma^2$ con $\mu$ fijo, sobreviven $(\sigma^2)^{-(\alpha_0+n/2)-1}\exp\{-[\beta_0+\frac12\sum(y_i-\mu)^2]/\sigma^2\}$, que es el núcleo de la gamma inversa del enunciado. $\blacksquare$
+Como función de $\mu$ con $\sigma^2$ fijo, sobreviven el primer y el último factor. Con $\sum_i(y_i-\mu)^2=\sum_i(y_i-\bar y)^2+n(\mu-\bar y)^2$, el exponente es, salvo constantes, $-\frac12[\mu^2(1/\tau_0^2+n/\sigma^2)-2\mu(\mu_0/\tau_0^2+n\bar y/\sigma^2)]$, y completar el cuadrado da la normal de [(7.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-gibbs): precisión la suma de precisiones, media el promedio de $\mu_0$ y $\bar y$ ponderado por ellas. Como función de $\sigma^2$ con $\mu$ fijo, sobreviven $(\sigma^2)^{-(\alpha_0+n/2)-1}\exp\{-[\beta_0+\frac12\sum(y_i-\mu)^2]/\sigma^2\}$, que es el núcleo de la gamma inversa del enunciado.
 
 ∎
 
@@ -3399,7 +3399,7 @@ el número de muestras independientes que darían la misma varianza del promedio
 
 **Proposición 7.18** (el ESS de una cadena autorregresiva). Si $\theta^{(s)}$ es estacionaria con varianza $\sigma^2$ y $\rho_k=\rho^k$, con $|\rho|<1$ (el caso AR(1)), entonces $S\operatorname{Var}(\bar\theta_S)\to\sigma^2\frac{1+\rho}{1-\rho}$ y $\text{ESS}=S\,\frac{1-\rho}{1+\rho}$.
 
-**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-ar1).** $\operatorname{Var}(\sum_s\theta^{(s)})=\sum_s\sum_t\operatorname{Cov}(\theta^{(s)},\theta^{(t)})=\sigma^2\big[S+2\sum_{k=1}^{S-1}(S-k)\rho^k\big]$, porque hay $S-k$ pares a distancia $k$. Al dividir por $S^2$ y multiplicar por $S$: $S\operatorname{Var}(\bar\theta_S)=\sigma^2\big[1+2\sum_{k=1}^{S-1}(1-k/S)\rho^k\big]$. Cada término tiende a $\rho^k$ y está acotado por $|\rho|^k$, sumable, así que la suma tiende a $\sum_{k\ge1}\rho^k=\rho/(1-\rho)$ y el corchete a $1+2\rho/(1-\rho)=(1+\rho)/(1-\rho)$. Igualar $\sigma^2(1+\rho)/[S(1-\rho)]$ con $\sigma^2/\text{ESS}$ da el ESS del enunciado, que es [(7.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-ess) con $\sum_k\rho^k=\rho/(1-\rho)$. $\blacksquare$
+**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-ar1).** $\operatorname{Var}(\sum_s\theta^{(s)})=\sum_s\sum_t\operatorname{Cov}(\theta^{(s)},\theta^{(t)})=\sigma^2\big[S+2\sum_{k=1}^{S-1}(S-k)\rho^k\big]$, porque hay $S-k$ pares a distancia $k$. Al dividir por $S^2$ y multiplicar por $S$: $S\operatorname{Var}(\bar\theta_S)=\sigma^2\big[1+2\sum_{k=1}^{S-1}(1-k/S)\rho^k\big]$. Cada término tiende a $\rho^k$ y está acotado por $|\rho|^k$, sumable, así que la suma tiende a $\sum_{k\ge1}\rho^k=\rho/(1-\rho)$ y el corchete a $1+2\rho/(1-\rho)=(1+\rho)/(1-\rho)$. Igualar $\sigma^2(1+\rho)/[S(1-\rho)]$ con $\sigma^2/\text{ESS}$ da el ESS del enunciado, que es [(7.9)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-ess) con $\sum_k\rho^k=\rho/(1-\rho)$.
 
 ∎
 
@@ -3431,7 +3431,7 @@ El salto de rana integra las ecuaciones de Hamilton con error; la aceptación lo
 
 **Reversibilidad.** Sea $(\theta_1,r_1)$ el resultado de un paso desde $(\theta_0,r_0)$, con $r_{1/2}=r_0-\frac\varepsilon2\nabla U(\theta_0)$, $\theta_1=\theta_0+\varepsilon M^{-1}r_{1/2}$ y $r_1=r_{1/2}-\frac\varepsilon2\nabla U(\theta_1)$. Desde $(\theta_1,-r_1)$: el primer corte da $-r_1-\frac\varepsilon2\nabla U(\theta_1)=-r_{1/2}$; el segundo, $\theta_1-\varepsilon M^{-1}r_{1/2}=\theta_0$; el tercero, $-r_{1/2}-\frac\varepsilon2\nabla U(\theta_0)=-r_0$. Se llega a $(\theta_0,-r_0)$, y por inducción vale para $L$ pasos.
 
-**Invariancia.** La propuesta «$L$ saltos y cambiar el signo del momento» es entonces una involución que conserva el volumen: la densidad de proponer $(\theta^*,-r^*)$ desde $(\theta,r)$ es la misma que la de volver. En la razón de Metropolis-Hastings los términos de la propuesta se cancelan y queda $e^{-H(\theta^*,r^*)}/e^{-H(\theta,r)}$, porque $H$ es par en $r$. La propuesta con esa aceptación cumple el balance detallado respecto de $e^{-H}$, y sortear un momento nuevo de su condicional exacta también la deja invariante (Neal, 2011). $\blacksquare$
+**Invariancia.** La propuesta «$L$ saltos y cambiar el signo del momento» es entonces una involución que conserva el volumen: la densidad de proponer $(\theta^*,-r^*)$ desde $(\theta,r)$ es la misma que la de volver. En la razón de Metropolis-Hastings los términos de la propuesta se cancelan y queda $e^{-H(\theta^*,r^*)}/e^{-H(\theta,r)}$, porque $H$ es par en $r$. La propuesta con esa aceptación cumple el balance detallado respecto de $e^{-H}$, y sortear un momento nuevo de su condicional exacta también la deja invariante (Neal, 2011).
 
 ∎
 
@@ -3577,7 +3577,7 @@ $$
 
 con $p(y,\theta)=p(y\mid\theta)\pi(\theta)$. Minimizar la KL equivale a maximizar la **cota inferior de la evidencia** (*evidence lower bound*, ELBO), que solo usa $\tilde\pi$ y, como la KL es no negativa, nunca pasa de $\log m(y)$.
 
-**Demostración · [Teorema 7.24](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-elbo).** Para todo $\theta$, de [(7.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-posterior), $\log m(y)=\log p(y,\theta)-\log\pi(\theta\mid y)$. Suma y resta $\log q(\theta)$: $\log m(y)=[\log p(y,\theta)-\log q(\theta)]+[\log q(\theta)-\log\pi(\theta\mid y)]$. El lado izquierdo no depende de $\theta$; toma la esperanza bajo $q$ de los dos lados. El primer corchete da el ELBO y el segundo, la KL. La KL es mayor o igual que cero por la desigualdad de Jensen aplicada al logaritmo, que es cóncavo: $-\operatorname{KL}=E_q[\log(\pi/q)]\le\log E_q[\pi/q]\le\log1=0$. $\blacksquare$
+**Demostración · [Teorema 7.24](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-elbo).** Para todo $\theta$, de [(7.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#eq:bay07-posterior), $\log m(y)=\log p(y,\theta)-\log\pi(\theta\mid y)$. Suma y resta $\log q(\theta)$: $\log m(y)=[\log p(y,\theta)-\log q(\theta)]+[\log q(\theta)-\log\pi(\theta\mid y)]$. El lado izquierdo no depende de $\theta$; toma la esperanza bajo $q$ de los dos lados. El primer corchete da el ELBO y el segundo, la KL. La KL es mayor o igual que cero por la desigualdad de Jensen aplicada al logaritmo, que es cóncavo: $-\operatorname{KL}=E_q[\log(\pi/q)]\le\log E_q[\pi/q]\le\log1=0$.
 
 ∎
 
@@ -3585,7 +3585,7 @@ Esta KL castiga poner masa de $q$ donde la posterior casi no tiene, y no castiga
 
 **Proposición 7.25** (el campo medio subestima la varianza). Si la posterior es $N(\mu,\Sigma)$ en dos dimensiones, con precisión $\Lambda=\Sigma^{-1}$ y correlación $\rho$, la aproximación de campo medio óptima es $q_j=N(\mu_j,1/\Lambda_{jj})$, y $1/\Lambda_{jj}=\sigma_j^2(1-\rho^2)$: la varianza marginal se subestima en el factor $1-\rho^2$.
 
-**Demostración · [Proposición 7.25](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-campo-medio).** Con $q=q_1q_2$, el ELBO como función de $q_1$ con $q_2$ fija es $E_{q_1}\{E_{q_2}[\log\pi(\theta\mid y)]\}-E_{q_1}[\log q_1]+\text{constante}$, que es $-\operatorname{KL}(q_1\|g)$ más una constante, con $\log g(\theta_1)=E_{q_2}[\log\pi(\theta\mid y)]$ normalizada; se maximiza con $q_1=g$. Con $\log\pi=-\frac12(\theta-\mu)^\top\Lambda(\theta-\mu)+c$, $E_{q_2}[\log\pi]=-\frac12\Lambda_{11}(\theta_1-\mu_1)^2-\Lambda_{12}(\theta_1-\mu_1)(m_2-\mu_2)+c'$, con $m_2$ la media de $q_2$. Es cuadrático en $\theta_1$ con coeficiente $-\frac12\Lambda_{11}$: $q_1$ es normal con varianza $1/\Lambda_{11}$ y media $\mu_1-\frac{\Lambda_{12}}{\Lambda_{11}}(m_2-\mu_2)$. Lo mismo para $q_2$. El punto fijo de las dos medias es $m=\mu$. Invirtiendo la matriz de $2\times2$, $\Lambda_{11}=\sigma_2^2/\det\Sigma=\sigma_2^2/[\sigma_1^2\sigma_2^2(1-\rho^2)]=1/[\sigma_1^2(1-\rho^2)]$. $\blacksquare$
+**Demostración · [Proposición 7.25](https://aaramirez.github.io/mate-estadistica-bayesiana/07-computacion-bayesiana.html#bay07-campo-medio).** Con $q=q_1q_2$, el ELBO como función de $q_1$ con $q_2$ fija es $E_{q_1}\{E_{q_2}[\log\pi(\theta\mid y)]\}-E_{q_1}[\log q_1]+\text{constante}$, que es $-\operatorname{KL}(q_1\|g)$ más una constante, con $\log g(\theta_1)=E_{q_2}[\log\pi(\theta\mid y)]$ normalizada; se maximiza con $q_1=g$. Con $\log\pi=-\frac12(\theta-\mu)^\top\Lambda(\theta-\mu)+c$, $E_{q_2}[\log\pi]=-\frac12\Lambda_{11}(\theta_1-\mu_1)^2-\Lambda_{12}(\theta_1-\mu_1)(m_2-\mu_2)+c'$, con $m_2$ la media de $q_2$. Es cuadrático en $\theta_1$ con coeficiente $-\frac12\Lambda_{11}$: $q_1$ es normal con varianza $1/\Lambda_{11}$ y media $\mu_1-\frac{\Lambda_{12}}{\Lambda_{11}}(m_2-\mu_2)$. Lo mismo para $q_2$. El punto fijo de las dos medias es $m=\mu$. Invirtiendo la matriz de $2\times2$, $\Lambda_{11}=\sigma_2^2/\det\Sigma=\sigma_2^2/[\sigma_1^2\sigma_2^2(1-\rho^2)]=1/[\sigma_1^2(1-\rho^2)]$.
 
 ∎
 
@@ -3799,7 +3799,7 @@ $$
 \pi(\beta,\tau\mid y)\propto\tau^{a_0+n/2-1}e^{-b_n\tau}\cdot\tau^{p/2}\exp\left\{-\tfrac\tau2(\beta-m_n)'V_n^{-1}(\beta-m_n)\right\}.
 $$
 
-El segundo factor es, salvo la constante $(2\pi)^{-p/2}|V_n|^{-1/2}$, que no depende de los parámetros, la densidad $N_p(m_n,\tau^{-1}V_n)$ de $\beta$ dado $\tau$; el primero es el núcleo de $\text{Gamma}(a_n,b_n)$. Falta ver que $b_n>0$: $2(b_n-b_0)$ es el mínimo en $\beta$ de una suma de dos formas cuadráticas no negativas, así que $b_n\ge b_0>0$. $\blacksquare$
+El segundo factor es, salvo la constante $(2\pi)^{-p/2}|V_n|^{-1/2}$, que no depende de los parámetros, la densidad $N_p(m_n,\tau^{-1}V_n)$ de $\beta$ dado $\tau$; el primero es el núcleo de $\text{Gamma}(a_n,b_n)$. Falta ver que $b_n>0$: $2(b_n-b_0)$ es el mínimo en $\beta$ de una suma de dos formas cuadráticas no negativas, así que $b_n\ge b_0>0$.
 
 ∎
 
@@ -3807,7 +3807,7 @@ Como $X'y=X'Xb$ cuando $X$ tiene rango completo, la media posterior es $m_n=(V_0
 
 **Corolario 8.6** (la t de Student de los coeficientes). Integrando $\tau$, $\beta\mid y$ tiene distribución $t$ multivariante con $\nu=2a_n$ grados de libertad, posición $m_n$ y matriz de escala $(b_n/a_n)V_n$. En particular, cada coeficiente cumple $\beta_j\mid y\sim t_{2a_n}\!\left(m_{n,j},\ \sqrt{(b_n/a_n)\,[V_n]_{jj}}\right)$, y $E(\sigma^2\mid y)=b_n/(a_n-1)$.
 
-**Demostración · [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg).** Sea $Q=(\beta-m_n)'V_n^{-1}(\beta-m_n)$. La densidad marginal de $\beta$ es proporcional a $\int_0^\infty\tau^{a_n+p/2-1}e^{-\tau(b_n+Q/2)}\,d\tau=\Gamma(a_n+p/2)\,(b_n+Q/2)^{-(a_n+p/2)}$, es decir, a $\left(1+\frac{Q}{2b_n}\right)^{-(2a_n+p)/2}$. Con $\nu=2a_n$, $\frac{Q}{2b_n}=\frac1\nu(\beta-m_n)'\left[\tfrac{b_n}{a_n}V_n\right]^{-1}(\beta-m_n)$, y $(1+\frac1\nu(\beta-m)'S^{-1}(\beta-m))^{-(\nu+p)/2}$ es el núcleo de la $t$ multivariante con $\nu$ grados de libertad, posición $m$ y escala $S$. Sus marginales son $t$ univariantes con los mismos $\nu$ y la escala del elemento diagonal (la $t$ multivariante es una normal multivariante dividida por la misma raíz de una ji cuadrada, y las marginales de la normal son normales). La media de $\sigma^2=1/\tau$ con $\tau\sim\text{Gamma}(a_n,b_n)$ es $b_n/(a_n-1)$. $\blacksquare$
+**Demostración · [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg).** Sea $Q=(\beta-m_n)'V_n^{-1}(\beta-m_n)$. La densidad marginal de $\beta$ es proporcional a $\int_0^\infty\tau^{a_n+p/2-1}e^{-\tau(b_n+Q/2)}\,d\tau=\Gamma(a_n+p/2)\,(b_n+Q/2)^{-(a_n+p/2)}$, es decir, a $\left(1+\frac{Q}{2b_n}\right)^{-(2a_n+p)/2}$. Con $\nu=2a_n$, $\frac{Q}{2b_n}=\frac1\nu(\beta-m_n)'\left[\tfrac{b_n}{a_n}V_n\right]^{-1}(\beta-m_n)$, y $(1+\frac1\nu(\beta-m)'S^{-1}(\beta-m))^{-(\nu+p)/2}$ es el núcleo de la $t$ multivariante con $\nu$ grados de libertad, posición $m$ y escala $S$. Sus marginales son $t$ univariantes con los mismos $\nu$ y la escala del elemento diagonal (la $t$ multivariante es una normal multivariante dividida por la misma raíz de una ji cuadrada, y las marginales de la normal son normales). La media de $\sigma^2=1/\tau$ con $\tau\sim\text{Gamma}(a_n,b_n)$ es $b_n/(a_n-1)$.
 
 ∎
 
@@ -3829,7 +3829,7 @@ con intervalos creíbles del 95 % ($t_{36;\,0{,}975}=2{,}0281$) de $(12{,}7334;\
 
 **Proposición 8.8** (con la previa de referencia, la posterior reproduce los números clásicos). Con $\pi(\beta,\tau)\propto1/\tau$ y $n>p$, $\beta\mid y\sim t_{n-p}\!\left(b,\ s^2(X'X)^{-1}\right)$ y $\tau\mid y\sim\text{Gamma}\!\left(\frac{n-p}2,\frac{\text{SCE}}2\right)$. El intervalo creíble de colas iguales de cada $\beta_j$ coincide numéricamente con el intervalo de confianza $t$ clásico.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ref).** Por la ortogonalidad del residuo de mínimos cuadrados, $\|y-X\beta\|^2=\text{SCE}+(\beta-b)'X'X(\beta-b)$. La posterior es $\pi(\beta,\tau\mid y)\propto\tau^{n/2-1}\exp\{-\frac\tau2[\text{SCE}+(\beta-b)'X'X(\beta-b)]\}$, que es $\text{NG}(b,(X'X)^{-1},\frac{n-p}2,\frac{\text{SCE}}2)$: el factor $\tau^{p/2}$ de la normal de $\beta$ sale de $\tau^{n/2-1}=\tau^{(n-p)/2-1}\tau^{p/2}$. Por el corolario [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg), $\beta\mid y$ es $t$ con $2a_n=n-p$ grados de libertad y escala $(b_n/a_n)(X'X)^{-1}=\frac{\text{SCE}}{n-p}(X'X)^{-1}=s^2(X'X)^{-1}$. La posterior es propia si $n>p$, porque entonces $a_n>0$. El intervalo de colas iguales es $b_j\pm t_{n-p;\,0{,}975}\,s\sqrt{[(X'X)^{-1}]_{jj}}$, el mismo número que el clásico. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ref).** Por la ortogonalidad del residuo de mínimos cuadrados, $\|y-X\beta\|^2=\text{SCE}+(\beta-b)'X'X(\beta-b)$. La posterior es $\pi(\beta,\tau\mid y)\propto\tau^{n/2-1}\exp\{-\frac\tau2[\text{SCE}+(\beta-b)'X'X(\beta-b)]\}$, que es $\text{NG}(b,(X'X)^{-1},\frac{n-p}2,\frac{\text{SCE}}2)$: el factor $\tau^{p/2}$ de la normal de $\beta$ sale de $\tau^{n/2-1}=\tau^{(n-p)/2-1}\tau^{p/2}$. Por el corolario [Corolario 8.6](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-tmarg), $\beta\mid y$ es $t$ con $2a_n=n-p$ grados de libertad y escala $(b_n/a_n)(X'X)^{-1}=\frac{\text{SCE}}{n-p}(X'X)^{-1}=s^2(X'X)^{-1}$. La posterior es propia si $n>p$, porque entonces $a_n>0$. El intervalo de colas iguales es $b_j\pm t_{n-p;\,0{,}975}\,s\sqrt{[(X'X)^{-1}]_{jj}}$, el mismo número que el clásico.
 
 ∎
 
@@ -3940,7 +3940,7 @@ $$
 
 con SCT la suma de cuadrados total. La media posterior de las pendientes es la de mínimos cuadrados encogida hacia cero por $g/(1+g)$.
 
-**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-gcontr).** Como $Z'\mathbf 1=0$, $\|y-\alpha\mathbf 1-Z\beta\|^2=n(\bar y-\alpha)^2+\|y_c-Z\beta\|^2$ con $y_c=y-\bar y\mathbf 1$, y la integral en $\alpha$ deja un factor $\sigma\sqrt{2\pi/n}$. En $\beta$, dado $\sigma^2$, se multiplican $\exp\{-\frac1{2\sigma^2}\|y_c-Z\beta\|^2\}$ y $\exp\{-\frac1{2g\sigma^2}\beta'Z'Z\beta\}$. Es el [Teorema 8.5](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-post) con $V_0=g(Z'Z)^{-1}$ y $m_0=0$: $V_n^{-1}=Z'Z/g+Z'Z=\frac{1+g}{g}Z'Z$, así que $V_n=\frac g{1+g}(Z'Z)^{-1}$ y $m_n=V_nZ'y_c=\frac g{1+g}(Z'Z)^{-1}Z'y=\frac g{1+g}b$. El resto del exponente es $y_c'y_c-m_n'V_n^{-1}m_n=\text{SCT}-\frac g{1+g}b'Z'Zb$, y $b'Z'Zb=R^2\,\text{SCT}$ es la suma de cuadrados explicada. Las potencias de $\sigma^2$: $-\frac n2$ de la verosimilitud, $+\frac12$ de la integral de $\alpha$, $-\frac k2$ de la previa de $\beta$, $-1$ de $\pi(\sigma^2)$ y $+\frac k2$ al integrar $\beta$; suman $-\frac{n-1}2-1$, el exponente de una $\text{GI}(\frac{n-1}2,\cdot)$. $\blacksquare$
+**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-gcontr).** Como $Z'\mathbf 1=0$, $\|y-\alpha\mathbf 1-Z\beta\|^2=n(\bar y-\alpha)^2+\|y_c-Z\beta\|^2$ con $y_c=y-\bar y\mathbf 1$, y la integral en $\alpha$ deja un factor $\sigma\sqrt{2\pi/n}$. En $\beta$, dado $\sigma^2$, se multiplican $\exp\{-\frac1{2\sigma^2}\|y_c-Z\beta\|^2\}$ y $\exp\{-\frac1{2g\sigma^2}\beta'Z'Z\beta\}$. Es el [Teorema 8.5](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-post) con $V_0=g(Z'Z)^{-1}$ y $m_0=0$: $V_n^{-1}=Z'Z/g+Z'Z=\frac{1+g}{g}Z'Z$, así que $V_n=\frac g{1+g}(Z'Z)^{-1}$ y $m_n=V_nZ'y_c=\frac g{1+g}(Z'Z)^{-1}Z'y=\frac g{1+g}b$. El resto del exponente es $y_c'y_c-m_n'V_n^{-1}m_n=\text{SCT}-\frac g{1+g}b'Z'Zb$, y $b'Z'Zb=R^2\,\text{SCT}$ es la suma de cuadrados explicada. Las potencias de $\sigma^2$: $-\frac n2$ de la verosimilitud, $+\frac12$ de la integral de $\alpha$, $-\frac k2$ de la previa de $\beta$, $-1$ de $\pi(\sigma^2)$ y $+\frac k2$ al integrar $\beta$; suman $-\frac{n-1}2-1$, el exponente de una $\text{GI}(\frac{n-1}2,\cdot)$.
 
 ∎
 
@@ -3960,7 +3960,7 @@ $$
 m_\gamma(y)=K\,(1+g)^{-k_\gamma/2}\Bigl[\text{SCT}\Bigl(1-\tfrac g{1+g}R^2_\gamma\Bigr)\Bigr]^{-(n-1)/2},
 $$
 
-con la misma constante $K$ en todos los modelos, porque $\alpha$ y $\sigma^2$ son comunes y tienen la misma previa (por eso la previa impropia no estorba). El modelo nulo es el caso $k=0$, $R^2=0$. Dividiendo, $(1+g)^{-k_\gamma/2}(1-\frac g{1+g}R^2_\gamma)^{-(n-1)/2}=(1+g)^{-k_\gamma/2}\bigl(\frac{1+g(1-R_\gamma^2)}{1+g}\bigr)^{-(n-1)/2}$, que es [(8.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-gbf). $\blacksquare$
+con la misma constante $K$ en todos los modelos, porque $\alpha$ y $\sigma^2$ son comunes y tienen la misma previa (por eso la previa impropia no estorba). El modelo nulo es el caso $k=0$, $R^2=0$. Dividiendo, $(1+g)^{-k_\gamma/2}(1-\frac g{1+g}R^2_\gamma)^{-(n-1)/2}=(1+g)^{-k_\gamma/2}\bigl(\frac{1+g(1-R_\gamma^2)}{1+g}\bigr)^{-(n-1)/2}$, que es [(8.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-gbf).
 
 ∎
 
@@ -3980,7 +3980,7 @@ La previa g se puede leer como datos: $\beta\sim N(0,g\sigma^2(Z'Z)^{-1})$ es lo
 
 **Proposición 8.14** (la previa conjugada son datos ficticios). Sean $X_0$ ($n_0\times p$) e $y_0$ tales que $X_0'X_0=V_0^{-1}$ y $X_0'y_0=V_0^{-1}m_0$; existen siempre, por ejemplo con $X_0=L'$ e $y_0=L'm_0$, donde $V_0^{-1}=LL'$ es la factorización de Cholesky. Entonces la media posterior $m_n$ es el estimador de mínimos cuadrados con los datos aumentados $\binom{X}{X_0}$ y $\binom{y}{y_0}$.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ficticios).** Mínimos cuadrados con los datos aumentados es $(X'X+X_0'X_0)^{-1}(X'y+X_0'y_0)=(X'X+V_0^{-1})^{-1}(X'y+V_0^{-1}m_0)=m_n$ por [(8.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-vm). Con $X_0=L'$, $X_0'X_0=LL'=V_0^{-1}$ y $X_0'y_0=LL'm_0=V_0^{-1}m_0$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-ficticios).** Mínimos cuadrados con los datos aumentados es $(X'X+X_0'X_0)^{-1}(X'y+X_0'y_0)=(X'X+V_0^{-1})^{-1}(X'y+V_0^{-1}m_0)=m_n$ por [(8.2)](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#eq:bay08-vm). Con $X_0=L'$, $X_0'X_0=LL'=V_0^{-1}$ y $X_0'y_0=LL'm_0=V_0^{-1}m_0$.
 
 ∎
 
@@ -4020,7 +4020,7 @@ $$
 p(\tilde y\mid y)=\int_0^\infty\sqrt{\tfrac{\tau}{2\pi h}}\,e^{-\tau(\tilde y-\tilde x'm_n)^2/(2h)}\,\frac{b_n^{a_n}}{\Gamma(a_n)}\tau^{a_n-1}e^{-b_n\tau}\,d\tau\propto\Bigl(b_n+\frac{(\tilde y-\tilde x'm_n)^2}{2h}\Bigr)^{-(a_n+1/2)}.
 $$
 
-Con $\nu=2a_n$ y $s^2=b_nh/a_n$, el último paréntesis es proporcional a $\bigl(1+\frac1\nu\frac{(\tilde y-\tilde x'm_n)^2}{s^2}\bigr)^{-(\nu+1)/2}$, el núcleo de $t_\nu(\tilde x'm_n,s)$. $\blacksquare$
+Con $\nu=2a_n$ y $s^2=b_nh/a_n$, el último paréntesis es proporcional a $\bigl(1+\frac1\nu\frac{(\tilde y-\tilde x'm_n)^2}{s^2}\bigr)^{-(\nu+1)/2}$, el núcleo de $t_\nu(\tilde x'm_n,s)$.
 
 ∎
 
@@ -4038,7 +4038,7 @@ Un modelo bayesiano se revisa con dos preguntas distintas: ¿el código calcula 
 
 **Proposición 8.17** (el rango del parámetro verdadero es uniforme). Sean $\tilde\theta\sim\pi$, $\tilde y\mid\tilde\theta\sim p(y\mid\tilde\theta)$ y, dado $\tilde y$, $\theta^{(1)},\dots,\theta^{(L)}$ independientes de $\pi(\theta\mid\tilde y)$, con $\theta$ real y distribución continua. Entonces el rango $r=\#\{l:\theta^{(l)}<\tilde\theta\}$ es uniforme en $\{0,1,\dots,L\}$.
 
-**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-sbc).** La densidad conjunta de $(\tilde\theta,\theta^{(1)},\dots,\theta^{(L)})$ es $\int\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$. Por el teorema de Bayes, $\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)=m(\tilde y)\pi(\tilde\theta\mid\tilde y)$, así que la conjunta es $\int m(\tilde y)\,\pi(\tilde\theta\mid\tilde y)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$, simétrica en sus $L+1$ argumentos: los $L+1$ valores son intercambiables. Como no hay empates (con probabilidad 1), cada uno de ellos tiene la misma probabilidad, $1/(L+1)$, de ser el $(r+1)$-ésimo menor, para cada $r$. $\blacksquare$
+**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html#bay08-sbc).** La densidad conjunta de $(\tilde\theta,\theta^{(1)},\dots,\theta^{(L)})$ es $\int\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$. Por el teorema de Bayes, $\pi(\tilde\theta)p(\tilde y\mid\tilde\theta)=m(\tilde y)\pi(\tilde\theta\mid\tilde y)$, así que la conjunta es $\int m(\tilde y)\,\pi(\tilde\theta\mid\tilde y)\prod_l\pi(\theta^{(l)}\mid\tilde y)\,d\tilde y$, simétrica en sus $L+1$ argumentos: los $L+1$ valores son intercambiables. Como no hay empates (con probabilidad 1), cada uno de ellos tiene la misma probabilidad, $1/(L+1)$, de ser el $(r+1)$-ésimo menor, para cada $r$.
 
 ∎
 
@@ -4237,7 +4237,7 @@ $$
 (\sigma^2)^{-(a_0+n/2)-1}\exp\{-(b_0+\frac12\|y-X\beta\|^2)/\sigma^2\},
 $$
 
-el núcleo de la gamma inversa [(9.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-cs). $\blacksquare$
+el núcleo de la gamma inversa [(9.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-cs).
 
 ∎
 
@@ -4291,7 +4291,7 @@ $$
 -2\sigma^2\log\pi(\beta)=-2\sigma^2\sum_j\bigl(-\frac{\lambda|\beta_j|}{2\sigma^2}\bigr)+\text{cte}=\lambda\|\beta\|_1+\text{cte}.
 $$
 
-Las constantes no cambian dónde está el mínimo. $\blacksquare$
+Las constantes no cambian dónde está el mínimo.
 
 ∎
 
@@ -4341,7 +4341,7 @@ $$
 \frac2\pi\kappa\cdot\frac12\kappa^{-3/2}(1-\kappa)^{-1/2}=\frac1\pi\kappa^{-1/2}(1-\kappa)^{-1/2},
 $$
 
-la $\text{Beta}(\frac12,\frac12)$. La última igualdad es la ley de la esperanza total. $\blacksquare$
+la $\text{Beta}(\frac12,\frac12)$. La última igualdad es la ley de la esperanza total.
 
 ∎
 
@@ -4377,7 +4377,7 @@ $$
 p(\varepsilon)=\frac{\Gamma(\frac{\nu+1}2)}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,\sigma}\bigl(1+\frac{\varepsilon^2}{\nu\sigma^2}\bigr)^{-\frac{\nu+1}2},
 $$
 
-la densidad de $t_\nu(0,\sigma)$. $\blacksquare$
+la densidad de $t_\nu(0,\sigma)$.
 
 ∎
 
@@ -4395,7 +4395,7 @@ $$
 \lambda_i^{1/2}e^{-\lambda_ir_i^2/(2\sigma^2)}\cdot\lambda_i^{\nu/2-1}e^{-\nu\lambda_i/2}=\lambda_i^{\frac{\nu+1}2-1}e^{-\lambda_i(\nu+r_i^2/\sigma^2)/2},
 $$
 
-el núcleo de la gamma de [(9.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-lam); su media es forma sobre tasa. Lo que depende de $\beta$ es $\exp\{-\frac1{2\sigma^2}\sum\lambda_i(y_i-x_i'\beta)^2\}$, la normal centrada en mínimos cuadrados ponderados, como en la proposición de la previa de referencia del [cap. 8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html) con los datos multiplicados por $\sqrt{\lambda_i}$. Lo que depende de $\sigma^2$ es $(\sigma^2)^{-n/2-1}\exp\{-\sum\lambda_ir_i^2/(2\sigma^2)\}$. $\blacksquare$
+el núcleo de la gamma de [(9.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-lam); su media es forma sobre tasa. Lo que depende de $\beta$ es $\exp\{-\frac1{2\sigma^2}\sum\lambda_i(y_i-x_i'\beta)^2\}$, la normal centrada en mínimos cuadrados ponderados, como en la proposición de la previa de referencia del [cap. 8](https://aaramirez.github.io/mate-estadistica-bayesiana/08-modelo-lineal-bayesiano.html) con los datos multiplicados por $\sqrt{\lambda_i}$. Lo que depende de $\sigma^2$ es $(\sigma^2)^{-n/2-1}\exp\{-\sum\lambda_ir_i^2/(2\sigma^2)\}$.
 
 ∎
 
@@ -4526,7 +4526,7 @@ $$
 \int(\sigma_0^2)^{-(n-p)/2-1}e^{-\text{SCE}_W/(2\sigma_0^2)}d\sigma_0^2\propto\text{SCE}_W^{-(n-p)/2}.
 $$
 
-Junto con $|W|^{1/2}$, es [(9.8)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-hetg). $\blacksquare$
+Junto con $|W|^{1/2}$, es [(9.8)](https://aaramirez.github.io/mate-estadistica-bayesiana/09-otras-previas-y-residuos-no-esfericos.html#eq:bay09-hetg).
 
 ∎
 
@@ -4572,7 +4572,7 @@ $$
 (2\pi\sigma_u^2)^{-1/2}\exp\{-\frac{(\varepsilon_t-\rho\varepsilon_{t-1})^2}{2\sigma_u^2}\}.
 $$
 
-Con $\varepsilon_t=y_t-x_t'\beta$, se tiene $\sqrt{1-\rho^2}\,\varepsilon_1=y^*_1-x^{*\prime}_1\beta$ y $\varepsilon_t-\rho\varepsilon_{t-1}=y^*_t-x^{*\prime}_t\beta$; la suma de los cuadrados es $\|y^*-X^*\beta\|^2$. El cambio de variable de $\varepsilon$ a $y$ es una traslación, con jacobiano 1. $\blacksquare$
+Con $\varepsilon_t=y_t-x_t'\beta$, se tiene $\sqrt{1-\rho^2}\,\varepsilon_1=y^*_1-x^{*\prime}_1\beta$ y $\varepsilon_t-\rho\varepsilon_{t-1}=y^*_t-x^{*\prime}_t\beta$; la suma de los cuadrados es $\|y^*-X^*\beta\|^2$. El cambio de variable de $\varepsilon$ a $y$ es una traslación, con jacobiano 1.
 
 ∎
 
@@ -4816,7 +4816,7 @@ $$
 H(\beta)=-\sum_{i=1}^nb''(x_i^\top\beta)\,x_ix_i^\top-\Sigma_0^{-1}.
 $$
 
-Para $v\ne0$, $v^\top Hv=-\sum_ib''(x_i^\top\beta)(x_i^\top v)^2-v^\top\Sigma_0^{-1}v$. El primer término es $\le0$ porque $b''>0$, y el segundo es $<0$ porque $\Sigma_0^{-1}$ es definida positiva. Así $H(\beta)$ es definida negativa en todo $\beta$ y la función es estrictamente cóncava. Si $\beta_1\ne\beta_2$ fueran dos máximos, en el punto medio la función valdría estrictamente más que en ellos, absurdo. Un punto crítico de una función cóncava y derivable es un máximo global, así que es único. Por último, si $\pi(\beta_1\mid y)\ge c$ y $\pi(\beta_2\mid y)\ge c$, la concavidad del logaritmo de la posterior da $\log\pi(t\beta_1+(1-t)\beta_2\mid y)\ge\log c$. En la logística, $b''(\eta)=p(1-p)$; en la Poisson, $b''(\eta)=e^\eta=\lambda$. $\blacksquare$
+Para $v\ne0$, $v^\top Hv=-\sum_ib''(x_i^\top\beta)(x_i^\top v)^2-v^\top\Sigma_0^{-1}v$. El primer término es $\le0$ porque $b''>0$, y el segundo es $<0$ porque $\Sigma_0^{-1}$ es definida positiva. Así $H(\beta)$ es definida negativa en todo $\beta$ y la función es estrictamente cóncava. Si $\beta_1\ne\beta_2$ fueran dos máximos, en el punto medio la función valdría estrictamente más que en ellos, absurdo. Un punto crítico de una función cóncava y derivable es un máximo global, así que es único. Por último, si $\pi(\beta_1\mid y)\ge c$ y $\pi(\beta_2\mid y)\ge c$, la concavidad del logaritmo de la posterior da $\log\pi(t\beta_1+(1-t)\beta_2\mid y)\ge\log c$. En la logística, $b''(\eta)=p(1-p)$; en la Poisson, $b''(\eta)=e^\eta=\lambda$.
 
 ∎
 
@@ -4969,7 +4969,7 @@ El ejemplo más simple de lo contrario: $y_i=a\,b\,x_i+\varepsilon_i$. Solo el p
 
 **Proposición 10.11** (lo que los datos no ven, lo decide la previa). Sea $\theta=(\phi,\psi)$ y supón que la verosimilitud depende de $\theta$ solo a través de $\phi$: $p(y\mid\phi,\psi)=p(y\mid\phi)$. Entonces $\pi(\psi\mid\phi,y)=\pi(\psi\mid\phi)$: la posterior condicional de $\psi$ es la previa condicional, para cualquier cantidad de datos.
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-cresta).** Por Bayes, $\pi(\phi,\psi\mid y)=\pi(\phi,\psi)\,p(y\mid\phi)/m(y)$. La marginal de $\phi$ es $\pi(\phi\mid y)=\int\pi(\phi,\psi\mid y)\,d\psi=p(y\mid\phi)\,\pi(\phi)/m(y)$, porque $\int\pi(\phi,\psi)\,d\psi=\pi(\phi)$. Dividiendo, $\pi(\psi\mid\phi,y)=\pi(\phi,\psi)/\pi(\phi)=\pi(\psi\mid\phi)$. En $y=abx$, con $\phi=ab$ y $\psi=a$ (para $a\neq0$ el cambio de variables es biyectivo), los datos fijan $ab$ y la posición a lo largo de la hipérbola la reparte la previa. $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-cresta).** Por Bayes, $\pi(\phi,\psi\mid y)=\pi(\phi,\psi)\,p(y\mid\phi)/m(y)$. La marginal de $\phi$ es $\pi(\phi\mid y)=\int\pi(\phi,\psi\mid y)\,d\psi=p(y\mid\phi)\,\pi(\phi)/m(y)$, porque $\int\pi(\phi,\psi)\,d\psi=\pi(\phi)$. Dividiendo, $\pi(\psi\mid\phi,y)=\pi(\phi,\psi)/\pi(\phi)=\pi(\psi\mid\phi)$. En $y=abx$, con $\phi=ab$ y $\psi=a$ (para $a\neq0$ el cambio de variables es biyectivo), los datos fijan $ab$ y la posición a lo largo de la hipérbola la reparte la previa.
 
 ∎
 
@@ -4983,7 +4983,7 @@ La **separación perfecta** es un caso extremo, propio de la logística.
 
 **Proposición 10.13** (separación: sin máximo, posterior impropia con previa plana, propia con previa propia). Con separación perfecta: (a) la verosimilitud de la logística no alcanza su supremo, que es 1, así que el estimador de máxima verosimilitud no existe; (b) con previa plana, $\int L(\beta)\,d\beta=\infty$ y la posterior es impropia; (c) con cualquier previa propia, la posterior es propia.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-sep).** (a) Sea $\delta=\min_i|x_i^\top\beta^*|>0$. Para $t>0$, cada factor de $L(t\beta^*)$ vale $\operatorname{logit}^{-1}(t\,x_i^\top\beta^*)$ si $y_i=1$ o $1-\operatorname{logit}^{-1}(t\,x_i^\top\beta^*)$ si $y_i=0$, y en los dos casos es al menos $\operatorname{logit}^{-1}(t\delta)$, que tiende a 1. Así $\sup L=1$, pero $L(\beta)<1$ en todo $\beta$ porque cada factor es menor que 1: el supremo no se alcanza. (b) Sea $R=\max_i\|x_i\|$ y considera el cilindro $C=\{t\beta^*+u:\ t\ge1,\ \|u\|\le\delta/(2R)\}$, de volumen infinito. En $C$, $|x_i^\top u|\le\delta/2$, así que $x_i^\top(t\beta^*+u)$ tiene el signo correcto con valor absoluto al menos $t\delta-\delta/2\ge\delta/2$. Entonces $L\ge[\operatorname{logit}^{-1}(\delta/2)]^n>0$ en $C$ y $\int L\ge[\operatorname{logit}^{-1}(\delta/2)]^n\operatorname{vol}(C)=\infty$. (c) Como $0<L\le1$, $0<\int L(\beta)\pi(\beta)\,d\beta\le\int\pi=1$, y la posterior $L\pi/\int L\pi$ es una densidad. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-sep).** (a) Sea $\delta=\min_i|x_i^\top\beta^*|>0$. Para $t>0$, cada factor de $L(t\beta^*)$ vale $\operatorname{logit}^{-1}(t\,x_i^\top\beta^*)$ si $y_i=1$ o $1-\operatorname{logit}^{-1}(t\,x_i^\top\beta^*)$ si $y_i=0$, y en los dos casos es al menos $\operatorname{logit}^{-1}(t\delta)$, que tiende a 1. Así $\sup L=1$, pero $L(\beta)<1$ en todo $\beta$ porque cada factor es menor que 1: el supremo no se alcanza. (b) Sea $R=\max_i\|x_i\|$ y considera el cilindro $C=\{t\beta^*+u:\ t\ge1,\ \|u\|\le\delta/(2R)\}$, de volumen infinito. En $C$, $|x_i^\top u|\le\delta/2$, así que $x_i^\top(t\beta^*+u)$ tiene el signo correcto con valor absoluto al menos $t\delta-\delta/2\ge\delta/2$. Entonces $L\ge[\operatorname{logit}^{-1}(\delta/2)]^n>0$ en $C$ y $\int L\ge[\operatorname{logit}^{-1}(\delta/2)]^n\operatorname{vol}(C)=\infty$. (c) Como $0<L\le1$, $0<\int L(\beta)\pi(\beta)\,d\beta\le\int\pi=1$, y la posterior $L\pi/\int L\pi$ es una densidad.
 
 ∎
 
@@ -5013,7 +5013,7 @@ $$
 
 y es diagonal si y solo si $c=\sum_iw_ix_i/\sum_iw_i$.
 
-**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-centrar).** Por la demostración de [Teorema 10.4](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-concava), sin la previa, la hessiana de la log-verosimilitud es $-\sum_ib''(\eta_i)z_iz_i^\top$ con $z_i=(1,\ x_i-c)^\top$ y $b''(\eta_i)=p_i(1-p_i)=w_i$; la información es su opuesta, que es la matriz del enunciado. Su término fuera de la diagonal es $\sum_iw_i(x_i-c)=\sum_iw_ix_i-c\sum_iw_i$, que se anula si y solo si $c$ es la media ponderada. $\blacksquare$
+**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-centrar).** Por la demostración de [Teorema 10.4](https://aaramirez.github.io/mate-estadistica-bayesiana/10-regresion-no-lineal-y-glm.html#bay10-concava), sin la previa, la hessiana de la log-verosimilitud es $-\sum_ib''(\eta_i)z_iz_i^\top$ con $z_i=(1,\ x_i-c)^\top$ y $b''(\eta_i)=p_i(1-p_i)=w_i$; la información es su opuesta, que es la matriz del enunciado. Su término fuera de la diagonal es $\sum_iw_i(x_i-c)=\sum_iw_ix_i-c\sum_iw_i$, que se anula si y solo si $c$ es la media ponderada.
 
 ∎
 
@@ -5211,7 +5211,7 @@ $$
 
 (b) dado $\phi$, los $\theta_j$ son independientes a posteriori, y cada uno depende solo de su $y_j$: $\pi(\theta_j\mid\phi,y)\propto p(\theta_j\mid\phi)\,p(y_j\mid\theta_j)$.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).** (a) Integra la posterior conjunta en $\theta=(\theta_1,\dots,\theta_J)$: como el integrando es un producto de factores que dependen cada uno de un solo $\theta_j$, la integral múltiple es el producto de las integrales, $\int\prod_jp(\theta_j\mid\phi)p(y_j\mid\theta_j)\,d\theta=\prod_jp(y_j\mid\phi)$. (b) Divide la conjunta entre la marginal de (a): $\pi(\theta\mid\phi,y)=\prod_j\big[p(\theta_j\mid\phi)p(y_j\mid\theta_j)/p(y_j\mid\phi)\big]$, un producto de densidades en cada $\theta_j$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).** (a) Integra la posterior conjunta en $\theta=(\theta_1,\dots,\theta_J)$: como el integrando es un producto de factores que dependen cada uno de un solo $\theta_j$, la integral múltiple es el producto de las integrales, $\int\prod_jp(\theta_j\mid\phi)p(y_j\mid\theta_j)\,d\theta=\prod_jp(y_j\mid\phi)$. (b) Divide la conjunta entre la marginal de (a): $\pi(\theta\mid\phi,y)=\prod_j\big[p(\theta_j\mid\phi)p(y_j\mid\theta_j)/p(y_j\mid\phi)\big]$, un producto de densidades en cada $\theta_j$.
 
 ∎
 
@@ -5221,7 +5221,7 @@ La proposición da el algoritmo de la malla que usan los laboratorios: se calcul
 
 **Proposición 11.4** (la previa 1/τ da una posterior impropia). En el modelo de las plantas con $\mu$ con previa propia y $\pi(\tau)\propto1/\tau$ en $(0,\infty)$, la posterior de $\tau$ no es integrable.
 
-**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-impropia).** Sea $g(\tau)=\int\pi(\mu)\prod_jp(y_j\mid\mu,\tau)\,d\mu$, de modo que $\pi(\tau\mid y)\propto g(\tau)/\tau$. Cuando $\tau\to0$, la normal $N(\mu,\tau^2)$ se concentra en $\mu$ y, como la binomial es continua y acotada en $\theta$, $p(y_j\mid\mu,\tau)\to p(y_j\mid\theta=\mu)$. Como cada $p(y_j\mid\mu,\tau)$ es una probabilidad, el integrando de $g$ está acotado por $\pi(\mu)$, que es integrable, y por convergencia dominada $g(\tau)\to g(0)=\int\pi(\mu)\prod_jp(y_j\mid\mu)\,d\mu>0$. Entonces existe $\varepsilon>0$ con $g(\tau)\ge g(0)/2$ en $(0,\varepsilon)$, y $\int_0^\varepsilon g(\tau)/\tau\,d\tau\ge\frac{g(0)}2\int_0^\varepsilon\frac{d\tau}\tau=\infty$. $\blacksquare$
+**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-impropia).** Sea $g(\tau)=\int\pi(\mu)\prod_jp(y_j\mid\mu,\tau)\,d\mu$, de modo que $\pi(\tau\mid y)\propto g(\tau)/\tau$. Cuando $\tau\to0$, la normal $N(\mu,\tau^2)$ se concentra en $\mu$ y, como la binomial es continua y acotada en $\theta$, $p(y_j\mid\mu,\tau)\to p(y_j\mid\theta=\mu)$. Como cada $p(y_j\mid\mu,\tau)$ es una probabilidad, el integrando de $g$ está acotado por $\pi(\mu)$, que es integrable, y por convergencia dominada $g(\tau)\to g(0)=\int\pi(\mu)\prod_jp(y_j\mid\mu)\,d\mu>0$. Entonces existe $\varepsilon>0$ con $g(\tau)\ge g(0)/2$ en $(0,\varepsilon)$, y $\int_0^\varepsilon g(\tau)/\tau\,d\tau\ge\frac{g(0)}2\int_0^\varepsilon\frac{d\tau}\tau=\infty$.
 
 ∎
 
@@ -5257,13 +5257,13 @@ La media posterior es el promedio de $y_j$ y $\mu$ ponderado por sus precisiones
 
 La idea: es la normal-normal del [cap. 2](https://aaramirez.github.io/mate-estadistica-bayesiana/02-familias-conjugadas.html) con $\mu$ y $\tau^2$ en el papel de la previa.
 
-**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-contraccion).** Por la proposición [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal), $\pi(\theta_j\mid y_j,\mu,\tau)\propto\exp\{-(y_j-\theta_j)^2/(2\sigma_j^2)-(\theta_j-\mu)^2/(2\tau^2)\}$. Con $a=1/\sigma_j^2+1/\tau^2$ y $b=y_j/\sigma_j^2+\mu/\tau^2$, el exponente es $-\frac a2\theta_j^2+b\theta_j+\text{cte}=-\frac a2(\theta_j-b/a)^2+\text{cte}$, al completar el cuadrado. Es una normal de media $b/a$ y varianza $1/a$. Como $\frac{1/\tau^2}{a}=B_j$ y $\frac{1/\sigma_j^2}{a}=1-B_j$, la media es $B_j\mu+(1-B_j)y_j$; y $1/a=\frac{\sigma_j^2\tau^2}{\sigma_j^2+\tau^2}=(1-B_j)\sigma_j^2$. $\blacksquare$
+**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-contraccion).** Por la proposición [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal), $\pi(\theta_j\mid y_j,\mu,\tau)\propto\exp\{-(y_j-\theta_j)^2/(2\sigma_j^2)-(\theta_j-\mu)^2/(2\tau^2)\}$. Con $a=1/\sigma_j^2+1/\tau^2$ y $b=y_j/\sigma_j^2+\mu/\tau^2$, el exponente es $-\frac a2\theta_j^2+b\theta_j+\text{cte}=-\frac a2(\theta_j-b/a)^2+\text{cte}$, al completar el cuadrado. Es una normal de media $b/a$ y varianza $1/a$. Como $\frac{1/\tau^2}{a}=B_j$ y $\frac{1/\sigma_j^2}{a}=1-B_j$, la media es $B_j\mu+(1-B_j)y_j$; y $1/a=\frac{\sigma_j^2\tau^2}{\sigma_j^2+\tau^2}=(1-B_j)\sigma_j^2$.
 
 ∎
 
 **Corolario 11.7** (la marginal de cada grupo). En el mismo modelo, $y_j\mid\mu,\tau\sim N(\mu,\ \sigma_j^2+\tau^2)$, independientes entre grupos.
 
-**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal).** $y_j=\theta_j+e_j$ con $\theta_j\sim N(\mu,\tau^2)$ y $e_j\sim N(0,\sigma_j^2)$ independientes, y la suma de normales independientes es normal con las medias y las varianzas sumadas. La independencia entre grupos viene de [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal). $\blacksquare$
+**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal).** $y_j=\theta_j+e_j$ con $\theta_j\sim N(\mu,\tau^2)$ y $e_j\sim N(0,\sigma_j^2)$ independientes, y la suma de normales independientes es normal con las medias y las varianzas sumadas. La independencia entre grupos viene de [Proposición 11.3](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marginal).
 
 ∎
 
@@ -5318,7 +5318,7 @@ $$
 
 donde $\hat\mu=\sum_jy_jw_j/\sum_jw_j$, $w_j=1/(\sigma_j^2+\tau^2)$ y $V_\mu=1/\sum_jw_j$. Además, $\mu\mid\tau,y\sim N(\hat\mu,V_\mu)$.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-ptau).** Por el corolario [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal), $p(y\mid\mu,\tau)=\prod_j(2\pi)^{-1/2}w_j^{1/2}\exp\{-w_j(y_j-\mu)^2/2\}$. Desarrolla $\sum_jw_j(y_j-\mu)^2=\sum_jw_j(y_j-\hat\mu)^2+(\mu-\hat\mu)^2\sum_jw_j$: el término cruzado es $2(\hat\mu-\mu)\sum_jw_j(y_j-\hat\mu)=0$ por la definición de $\hat\mu$. Como función de $\mu$, lo que queda es una normal de media $\hat\mu$ y varianza $V_\mu$, que es $\mu\mid\tau,y$. Su integral en $\mu$ vale $\sqrt{2\pi V_\mu}$. Así $p(y\mid\tau)=\int p(y\mid\mu,\tau)\,d\mu\propto V_\mu^{1/2}\prod_jw_j^{1/2}\exp\{-w_j(y_j-\hat\mu)^2/2\}$, y basta multiplicar por $\pi(\tau)$. $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-ptau).** Por el corolario [Corolario 11.7](https://aaramirez.github.io/mate-estadistica-bayesiana/11-modelos-jerarquicos.html#bay11-marg-normal), $p(y\mid\mu,\tau)=\prod_j(2\pi)^{-1/2}w_j^{1/2}\exp\{-w_j(y_j-\mu)^2/2\}$. Desarrolla $\sum_jw_j(y_j-\mu)^2=\sum_jw_j(y_j-\hat\mu)^2+(\mu-\hat\mu)^2\sum_jw_j$: el término cruzado es $2(\hat\mu-\mu)\sum_jw_j(y_j-\hat\mu)=0$ por la definición de $\hat\mu$. Como función de $\mu$, lo que queda es una normal de media $\hat\mu$ y varianza $V_\mu$, que es $\mu\mid\tau,y$. Su integral en $\mu$ vale $\sqrt{2\pi V_\mu}$. Así $p(y\mid\tau)=\int p(y\mid\mu,\tau)\,d\mu\propto V_\mu^{1/2}\prod_jw_j^{1/2}\exp\{-w_j(y_j-\hat\mu)^2/2\}$, y basta multiplicar por $\pi(\tau)$.
 
 ∎
 
@@ -5648,7 +5648,7 @@ $$
 
 porque $\operatorname{Cov}(x_t,y_t)=\operatorname{Cov}(x_t,Fx_t+v_t)=R_tF^\top$. La marginal de $y_t$ es la afirmación 2.
 
-**Corrección.** Para un vector normal partido en $(u,z)$ con medias $(\mu_u,\mu_z)$ y covarianzas $\Sigma_{uu},\Sigma_{uz},\Sigma_{zz}$, la condicional es $u\mid z\sim N(\mu_u+\Sigma_{uz}\Sigma_{zz}^{-1}(z-\mu_z),\ \Sigma_{uu}-\Sigma_{uz}\Sigma_{zz}^{-1}\Sigma_{zu})$, con el complemento de Schur ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Con $u=x_t$, $z=y_t$: $\Sigma_{uz}\Sigma_{zz}^{-1}=R_tF^\top Q_t^{-1}=K_t$, la media es $a_t+K_t(y_t-Fa_t)$ y la covarianza $R_t-K_tFR_t=(I-K_tF)R_t$. Esa covarianza también se escribe $R_t-K_tQ_tK_t^\top$, porque $K_tQ_tK_t^\top=R_tF^\top Q_t^{-1}FR_t=K_tFR_t$. Y como $p(x_t\mid y_t,y_{1:t-1})$ es exactamente $p(x_t\mid y_{1:t})$, esa condicional es la distribución de filtrado. $\blacksquare$
+**Corrección.** Para un vector normal partido en $(u,z)$ con medias $(\mu_u,\mu_z)$ y covarianzas $\Sigma_{uu},\Sigma_{uz},\Sigma_{zz}$, la condicional es $u\mid z\sim N(\mu_u+\Sigma_{uz}\Sigma_{zz}^{-1}(z-\mu_z),\ \Sigma_{uu}-\Sigma_{uz}\Sigma_{zz}^{-1}\Sigma_{zu})$, con el complemento de Schur ([Probabilidad, cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)). Con $u=x_t$, $z=y_t$: $\Sigma_{uz}\Sigma_{zz}^{-1}=R_tF^\top Q_t^{-1}=K_t$, la media es $a_t+K_t(y_t-Fa_t)$ y la covarianza $R_t-K_tFR_t=(I-K_tF)R_t$. Esa covarianza también se escribe $R_t-K_tQ_tK_t^\top$, porque $K_tQ_tK_t^\top=R_tF^\top Q_t^{-1}FR_t=K_tFR_t$. Y como $p(x_t\mid y_t,y_{1:t-1})$ es exactamente $p(x_t\mid y_{1:t})$, esa condicional es la distribución de filtrado.
 
 ∎
 
@@ -5668,7 +5668,7 @@ $$
 -\frac{(\mu_t-a_t)^2}{2R_t}-\frac{(y_t-\mu_t)^2}{2r}=-\frac12\Bigl(\frac1{R_t}+\frac1r\Bigr)\mu_t^2+\Bigl(\frac{a_t}{R_t}+\frac{y_t}{r}\Bigr)\mu_t+\text{cte}.
 $$
 
-Es el exponente de una normal con precisión $1/C_t=1/R_t+1/r$ y media $m_t=C_t(a_t/R_t+y_t/r)$. Como $C_t=R_tr/(R_t+r)$, los pesos son $C_t/R_t=r/(R_t+r)=1-K_t$ y $C_t/r=R_t/(R_t+r)=K_t$, y $m_t=(1-K_t)a_t+K_ty_t=a_t+K_t(y_t-a_t)$. $\blacksquare$
+Es el exponente de una normal con precisión $1/C_t=1/R_t+1/r$ y media $m_t=C_t(a_t/R_t+y_t/r)$. Como $C_t=R_tr/(R_t+r)$, los pesos son $C_t/R_t=r/(R_t+r)=1-K_t$ y $C_t/r=R_t/(R_t+r)=K_t$, y $m_t=(1-K_t)a_t+K_ty_t=a_t+K_t(y_t-a_t)$.
 
 ∎
 
@@ -5708,7 +5708,7 @@ $$
 
 La ganancia estacionaria solo depende del cociente $\lambda=q/r$: $K^*=(-\lambda+\sqrt{\lambda^2+4\lambda})/2$.
 
-**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-estacionaria).** Por [(12.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-escalar), $C_t=R_tr/(R_t+r)$ con $R_t=C_{t-1}+q$, es decir, $C_t=g(C_{t-1})$. **Punto fijo.** $C=g(C)$ equivale a $C(C+q+r)=(C+q)r$, o sea $C^2+qC-qr=0$, cuya única raíz positiva es $C^*$. **Convergencia.** $g'(C)=r^2/(C+q+r)^2$, que está en $(0,1)$ para $C\ge0$ porque $q>0$; más aún, $g'(C)\le r^2/(q+r)^2=:\rho<1$. Por el teorema del valor medio, $|C_t-C^*|=|g(C_{t-1})-g(C^*)|\le\rho\,|C_{t-1}-C^*|$, y $|C_t-C^*|\le\rho^t|C_0-C^*|\to0$. **Ganancia.** $K^*=R^*/(R^*+r)$ con $R^*=C^*+q$, y como $C^*=R^*r/(R^*+r)=K^*r$, $K^*=C^*/r$. Dividiendo la ecuación del punto fijo entre $r^2$ queda $(C^*/r)^2+\lambda(C^*/r)-\lambda=0$, que da la fórmula en $\lambda$. $\blacksquare$
+**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-estacionaria).** Por [(12.4)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-escalar), $C_t=R_tr/(R_t+r)$ con $R_t=C_{t-1}+q$, es decir, $C_t=g(C_{t-1})$. **Punto fijo.** $C=g(C)$ equivale a $C(C+q+r)=(C+q)r$, o sea $C^2+qC-qr=0$, cuya única raíz positiva es $C^*$. **Convergencia.** $g'(C)=r^2/(C+q+r)^2$, que está en $(0,1)$ para $C\ge0$ porque $q>0$; más aún, $g'(C)\le r^2/(q+r)^2=:\rho<1$. Por el teorema del valor medio, $|C_t-C^*|=|g(C_{t-1})-g(C^*)|\le\rho\,|C_{t-1}-C^*|$, y $|C_t-C^*|\le\rho^t|C_0-C^*|\to0$. **Ganancia.** $K^*=R^*/(R^*+r)$ con $R^*=C^*+q$, y como $C^*=R^*r/(R^*+r)=K^*r$, $K^*=C^*/r$. Dividiendo la ecuación del punto fijo entre $r^2$ queda $(C^*/r)^2+\lambda(C^*/r)-\lambda=0$, que da la fórmula en $\lambda$.
 
 ∎
 
@@ -5746,7 +5746,7 @@ $$
 
 donde $v_t=y_t-f_t$ y $Q_t$ son el error de predicción y su covarianza que calcula el filtro. En el nivel local, $Q_t=F_t=R_t+r$ y cada término es $-\frac12[\log(2\pi F_t)+v_t^2/F_t]$.
 
-**Demostración · [Teorema 12.7](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-dep).** La primera igualdad es la regla de la cadena para densidades: $p(y_{1:n})=p(y_1)\,p(y_2\mid y_1)\cdots p(y_n\mid y_{1:n-1})$, con $p(y_1\mid y_{1:0})=p(y_1)$. Por la afirmación 2 del [Teorema 12.3](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-kalman), cada factor es la densidad normal $N(y_t;f_t,Q_t)$ en $\mathbb R^k$, cuyo logaritmo es $-\frac12[k\log2\pi+\log\det Q_t+(y_t-f_t)^\top Q_t^{-1}(y_t-f_t)]$. Sumando sale [(12.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-dep). $\blacksquare$
+**Demostración · [Teorema 12.7](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-dep).** La primera igualdad es la regla de la cadena para densidades: $p(y_{1:n})=p(y_1)\,p(y_2\mid y_1)\cdots p(y_n\mid y_{1:n-1})$, con $p(y_1\mid y_{1:0})=p(y_1)$. Por la afirmación 2 del [Teorema 12.3](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-kalman), cada factor es la densidad normal $N(y_t;f_t,Q_t)$ en $\mathbb R^k$, cuyo logaritmo es $-\frac12[k\log2\pi+\log\det Q_t+(y_t-f_t)^\top Q_t^{-1}(y_t-f_t)]$. Sumando sale [(12.6)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-dep).
 
 ∎
 
@@ -5774,7 +5774,7 @@ $$
 \begin{gathered}J_t=C_tG^\top R_{t+1}^{-1},\qquad s_t=m_t+J_t\,(s_{t+1}-a_{t+1}),\\ S_t=C_t+J_t\,(S_{t+1}-R_{t+1})\,J_t^\top.\end{gathered}\tag{12.7}
 $$
 
-**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-rts).** La idea es condicionar en el estado de mañana, que resume todo el futuro. **Paso 1.** Dado $x_{t+1}$, el estado $x_t$ no depende de $y_{t+1:n}$: en el grafo, el futuro solo se conecta con $x_t$ a través de $x_{t+1}$. Así que $p(x_t\mid x_{t+1},y_{1:n})=p(x_t\mid x_{t+1},y_{1:t})$. **Paso 2.** Dado $y_{1:t}$, el par $(x_t,x_{t+1})$ es normal con medias $(m_t,a_{t+1})$, covarianzas $C_t$ y $R_{t+1}$ y $\operatorname{Cov}(x_t,x_{t+1})=\operatorname{Cov}(x_t,Gx_t+w_{t+1})=C_tG^\top$. La condicional normal da $x_t\mid x_{t+1},y_{1:t}\sim N(m_t+J_t(x_{t+1}-a_{t+1}),\ C_t-J_tR_{t+1}J_t^\top)$. **Paso 3.** Se promedia sobre $x_{t+1}\mid y_{1:n}\sim N(s_{t+1},S_{t+1})$. Por la esperanza total, $s_t=m_t+J_t(s_{t+1}-a_{t+1})$. Por la varianza total, $S_t=C_t-J_tR_{t+1}J_t^\top+J_tS_{t+1}J_t^\top$, que es [(12.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-rts). La mezcla de normales con media lineal en $x_{t+1}$ y varianza fija, con $x_{t+1}$ normal, es normal. $\blacksquare$
+**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#bay12-rts).** La idea es condicionar en el estado de mañana, que resume todo el futuro. **Paso 1.** Dado $x_{t+1}$, el estado $x_t$ no depende de $y_{t+1:n}$: en el grafo, el futuro solo se conecta con $x_t$ a través de $x_{t+1}$. Así que $p(x_t\mid x_{t+1},y_{1:n})=p(x_t\mid x_{t+1},y_{1:t})$. **Paso 2.** Dado $y_{1:t}$, el par $(x_t,x_{t+1})$ es normal con medias $(m_t,a_{t+1})$, covarianzas $C_t$ y $R_{t+1}$ y $\operatorname{Cov}(x_t,x_{t+1})=\operatorname{Cov}(x_t,Gx_t+w_{t+1})=C_tG^\top$. La condicional normal da $x_t\mid x_{t+1},y_{1:t}\sim N(m_t+J_t(x_{t+1}-a_{t+1}),\ C_t-J_tR_{t+1}J_t^\top)$. **Paso 3.** Se promedia sobre $x_{t+1}\mid y_{1:n}\sim N(s_{t+1},S_{t+1})$. Por la esperanza total, $s_t=m_t+J_t(s_{t+1}-a_{t+1})$. Por la varianza total, $S_t=C_t-J_tR_{t+1}J_t^\top+J_tS_{t+1}J_t^\top$, que es [(12.7)](https://aaramirez.github.io/mate-estadistica-bayesiana/12-filtro-de-kalman.html#eq:bay12-rts). La mezcla de normales con media lineal en $x_{t+1}$ y varianza fija, con $x_{t+1}$ normal, es normal.
 
 ∎
 
@@ -6075,7 +6075,7 @@ $$
 
 **Proposición 13.3** (la factorización es una distribución y sus tablas son sus condicionales). Para cualquier DAG y cualesquiera tablas, el producto [(13.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#eq:bay13-fact) es una distribución de probabilidad, y bajo ella $P(X_i=x_i\mid\mathrm{pa}(X_i))$ es la tabla del nodo $i$.
 
-**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-valida).** Todo DAG admite un **orden topológico**: una numeración en la que cada padre va antes que sus hijos (se quita un nodo sin padres, se le da el número 1 y se repite; siempre existe uno, porque si cada nodo tuviera un padre, recorriendo padres hacia atrás se cerraría un ciclo). Numera así los nodos. Sea $p_k(x_1,\dots,x_k)=\prod_{i\le k}P(x_i\mid\mathrm{pa}(x_i))$; tiene sentido porque los padres de $x_i$ están entre $x_1,\dots,x_{i-1}$. Como $x_k$ solo aparece en su propia tabla, $\sum_{x_k}p_k=p_{k-1}\sum_{x_k}P(x_k\mid\mathrm{pa}(x_k))=p_{k-1}$. Por inducción hacia atrás, $p_k$ es la marginal de $(X_1,\dots,X_k)$ bajo $p_n$, y $\sum p_n=\sum_{x_1}P(x_1)=1$; como todos los factores son no negativos, $p_n$ es una distribución. Además, $P(x_k\mid x_1,\dots,x_{k-1})=p_k/p_{k-1}=P(x_k\mid\mathrm{pa}(x_k))$, que solo depende de los padres; promediando sobre los demás predecesores, $P(x_k\mid\mathrm{pa}(x_k))$ es la tabla. $\blacksquare$
+**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-valida).** Todo DAG admite un **orden topológico**: una numeración en la que cada padre va antes que sus hijos (se quita un nodo sin padres, se le da el número 1 y se repite; siempre existe uno, porque si cada nodo tuviera un padre, recorriendo padres hacia atrás se cerraría un ciclo). Numera así los nodos. Sea $p_k(x_1,\dots,x_k)=\prod_{i\le k}P(x_i\mid\mathrm{pa}(x_i))$; tiene sentido porque los padres de $x_i$ están entre $x_1,\dots,x_{i-1}$. Como $x_k$ solo aparece en su propia tabla, $\sum_{x_k}p_k=p_{k-1}\sum_{x_k}P(x_k\mid\mathrm{pa}(x_k))=p_{k-1}$. Por inducción hacia atrás, $p_k$ es la marginal de $(X_1,\dots,X_k)$ bajo $p_n$, y $\sum p_n=\sum_{x_1}P(x_1)=1$; como todos los factores son no negativos, $p_n$ es una distribución. Además, $P(x_k\mid x_1,\dots,x_{k-1})=p_k/p_{k-1}=P(x_k\mid\mathrm{pa}(x_k))$, que solo depende de los padres; promediando sobre los demás predecesores, $P(x_k\mid\mathrm{pa}(x_k))$ es la tabla.
 
 ∎
 
@@ -6116,7 +6116,7 @@ El grafo no solo ahorra números: también dice, sin mirar las tablas, qué vari
 2. **Bifurcación** (*fork*) $A\leftarrow M\to B$: $A\perp\!\!\!\perp B\mid M$.
 3. **Colisionador** (*collider*) $A\to M\leftarrow B$: $A\perp\!\!\!\perp B$ sin condicionar, pero en general $A$ y $B$ **no** son independientes dado $M$.
 
-**Demostración · [Proposición 13.5](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-tres).** **Cadena.** $P(a,m,b)=P(a)P(m\mid a)P(b\mid m)$. Dividiendo entre $P(m)$ y usando $P(a)P(m\mid a)/P(m)=P(a\mid m)$, queda $P(a,b\mid m)=P(a\mid m)\,P(b\mid m)$. **Bifurcación.** $P(a,m,b)=P(m)P(a\mid m)P(b\mid m)$, y al dividir entre $P(m)$, $P(a,b\mid m)=P(a\mid m)P(b\mid m)$. **Colisionador.** $P(a,b)=\sum_mP(a)P(b)P(m\mid a,b)=P(a)P(b)\sum_mP(m\mid a,b)=P(a)P(b)$. Dado $M$, $P(a,b\mid m)\propto P(a)P(b)P(m\mid a,b)$, que se factoriza en una función de $a$ por una de $b$ solo si $P(m\mid a,b)$ lo hace. En la celda no: $P(\text{Defecto}\mid\text{Degradación})=0{,}3137$ pero $P(\text{Defecto}\mid\text{Degradación},\text{Calor})=0{,}1364$; si Defecto y Calor fueran independientes dada la degradación, los dos números serían iguales. $\blacksquare$
+**Demostración · [Proposición 13.5](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-tres).** **Cadena.** $P(a,m,b)=P(a)P(m\mid a)P(b\mid m)$. Dividiendo entre $P(m)$ y usando $P(a)P(m\mid a)/P(m)=P(a\mid m)$, queda $P(a,b\mid m)=P(a\mid m)\,P(b\mid m)$. **Bifurcación.** $P(a,m,b)=P(m)P(a\mid m)P(b\mid m)$, y al dividir entre $P(m)$, $P(a,b\mid m)=P(a\mid m)P(b\mid m)$. **Colisionador.** $P(a,b)=\sum_mP(a)P(b)P(m\mid a,b)=P(a)P(b)\sum_mP(m\mid a,b)=P(a)P(b)$. Dado $M$, $P(a,b\mid m)\propto P(a)P(b)P(m\mid a,b)$, que se factoriza en una función de $a$ por una de $b$ solo si $P(m\mid a,b)$ lo hace. En la celda no: $P(\text{Defecto}\mid\text{Degradación})=0{,}3137$ pero $P(\text{Defecto}\mid\text{Degradación},\text{Calor})=0{,}1364$; si Defecto y Calor fueran independientes dada la degradación, los dos números serían iguales.
 
 ∎
 
@@ -6152,7 +6152,7 @@ $$
 P(D\mid G)=\frac{0{,}05\cdot0{,}66}{0{,}05\cdot0{,}66+0{,}95\cdot0{,}076}=\frac{0{,}033}{0{,}1052}=0{,}3137.
 $$
 
-Con el calor observado, la verosimilitud de la degradación es la fila de la tabla con calor: $0{,}90$ con defecto y $0{,}30$ sin él, y la previa del defecto sigue siendo $0{,}05$, porque el calor no dice nada del defecto. Entonces $P(D\mid G,C)=0{,}05\cdot0{,}9/(0{,}05\cdot0{,}9+0{,}95\cdot0{,}3)=0{,}045/0{,}33=0{,}1364$. $\blacksquare$
+Con el calor observado, la verosimilitud de la degradación es la fila de la tabla con calor: $0{,}90$ con defecto y $0{,}30$ sin él, y la previa del defecto sigue siendo $0{,}05$, porque el calor no dice nada del defecto. Entonces $P(D\mid G,C)=0{,}05\cdot0{,}9/(0{,}05\cdot0{,}9+0{,}95\cdot0{,}3)=0{,}045/0{,}33=0{,}1364$.
 
 ∎
 
@@ -6176,7 +6176,7 @@ Preguntar a la red es calcular $P(\text{consulta}\mid\text{evidencia})$. Con cin
 
 **Proposición 13.10** (la eliminación de variables es exacta). Con cualquier orden, la eliminación de variables da $P(Q\mid e)$.
 
-**Demostración · [Proposición 13.10](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-ve).** $P(Q,e)=\sum_{x}\prod_j\phi_j$, sumando sobre las variables por eliminar. Si $X$ es la primera, separa los factores en los que contienen a $X$ y los que no: $\sum_x\prod_j\phi_j=\prod_{j:X\notin\phi_j}\phi_j\cdot\sum_x\prod_{j:X\in\phi_j}\phi_j$, por la ley distributiva (los factores que no dependen de $x$ salen de la suma). La suma interior es el factor nuevo. La expresión que queda tiene la misma forma, con una variable menos; por inducción, al final se obtiene $P(Q,e)$ como producto de factores en $Q$, y normalizar sobre $Q$ divide entre $P(e)$. $\blacksquare$
+**Demostración · [Proposición 13.10](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-ve).** $P(Q,e)=\sum_{x}\prod_j\phi_j$, sumando sobre las variables por eliminar. Si $X$ es la primera, separa los factores en los que contienen a $X$ y los que no: $\sum_x\prod_j\phi_j=\prod_{j:X\notin\phi_j}\phi_j\cdot\sum_x\prod_{j:X\in\phi_j}\phi_j$, por la ley distributiva (los factores que no dependen de $x$ salen de la suma). La suma interior es el factor nuevo. La expresión que queda tiene la misma forma, con una variable menos; por inducción, al final se obtiene $P(Q,e)$ como producto de factores en $Q$, y normalizar sobre $Q$ divide entre $P(e)$.
 
 ∎
 
@@ -6225,7 +6225,7 @@ $$
 
 con $\alpha_{ij0}=\sum_k\alpha_{ijk}$ y $N_{ij0}=\sum_kN_{ijk}$.
 
-**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-dirmult).** **Verosimilitud.** Por [(13.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#eq:bay13-fact), la probabilidad de un caso es el producto, sobre los nodos, de la entrada de la tabla que corresponde a su valor y al de sus padres: $\prod_i\theta_{i,j(i),k(i)}$. Para los casos independientes, se multiplican, y agrupando entradas iguales, $L(\theta)=\prod_i\prod_j\prod_k\theta_{ijk}^{N_{ijk}}$: la verosimilitud se parte en un factor por cada fila. **Posterior.** Multiplicando por la previa, cada fila queda con $\prod_k\theta_{ijk}^{\alpha_{ijk}+N_{ijk}-1}$, el núcleo de [(13.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#eq:bay13-post), y el producto sobre filas dice que siguen independientes. **Marginal.** Para cada fila, $\int\prod_k\theta_k^{N_k}\,\text{Dir}(\theta\mid\alpha)\,d\theta=\frac{\Gamma(\alpha_0)}{\prod\Gamma(\alpha_k)}\int\prod_k\theta_k^{\alpha_k+N_k-1}d\theta=\frac{\Gamma(\alpha_0)}{\prod\Gamma(\alpha_k)}\cdot\frac{\prod\Gamma(\alpha_k+N_k)}{\Gamma(\alpha_0+N_0)}$, porque la integral es el inverso de la constante de la $\text{Dir}(\alpha+N)$. Como la previa y la verosimilitud se parten por filas, la integral de su producto es el producto de las integrales. $\blacksquare$
+**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#bay13-dirmult).** **Verosimilitud.** Por [(13.1)](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#eq:bay13-fact), la probabilidad de un caso es el producto, sobre los nodos, de la entrada de la tabla que corresponde a su valor y al de sus padres: $\prod_i\theta_{i,j(i),k(i)}$. Para los casos independientes, se multiplican, y agrupando entradas iguales, $L(\theta)=\prod_i\prod_j\prod_k\theta_{ijk}^{N_{ijk}}$: la verosimilitud se parte en un factor por cada fila. **Posterior.** Multiplicando por la previa, cada fila queda con $\prod_k\theta_{ijk}^{\alpha_{ijk}+N_{ijk}-1}$, el núcleo de [(13.3)](https://aaramirez.github.io/mate-estadistica-bayesiana/13-redes-bayesianas.html#eq:bay13-post), y el producto sobre filas dice que siguen independientes. **Marginal.** Para cada fila, $\int\prod_k\theta_k^{N_k}\,\text{Dir}(\theta\mid\alpha)\,d\theta=\frac{\Gamma(\alpha_0)}{\prod\Gamma(\alpha_k)}\int\prod_k\theta_k^{\alpha_k+N_k-1}d\theta=\frac{\Gamma(\alpha_0)}{\prod\Gamma(\alpha_k)}\cdot\frac{\prod\Gamma(\alpha_k+N_k)}{\Gamma(\alpha_0+N_0)}$, porque la integral es el inverso de la constante de la $\text{Dir}(\alpha+N)$. Como la previa y la verosimilitud se parten por filas, la integral de su producto es el producto de las integrales.
 
 ∎
 

@@ -53,7 +53,7 @@ $$
 r(\pi,\delta)=\int\!\!\int\mathcal L(\theta,\delta(y))\,p(y\mid\theta)\,\pi(\theta)\,dy\,d\theta=\int\Bigl[\int\mathcal L(\theta,\delta(y))\,\pi(\theta\mid y)\,d\theta\Bigr]m(y)\,dy=\int\rho(\delta(y)\mid y)\,m(y)\,dy .
 $$
 
-Para cada $y$, $\rho(\delta^\pi(y)\mid y)\le\rho(\delta(y)\mid y)$; integrando contra $m(y)\ge0$, $r(\pi,\delta^\pi)\le r(\pi,\delta)$. $\blacksquare$
+Para cada $y$, $\rho(\delta^\pi(y)\mid y)\le\rho(\delta(y)\mid y)$; integrando contra $m(y)\ge0$, $r(\pi,\delta^\pi)\le r(\pi,\delta)$.
 
 ∎
 
@@ -154,7 +154,7 @@ $$
 
 cuyas derivadas laterales son $k_oF(a^\pm)-k_u(1-F(a^\pm))=(k_o+k_u)F(a^\pm)-k_u$. Como $F$ es creciente, $\rho$ es convexa: decrece mientras $F(a)<k_u/(k_u+k_o)$ y crece cuando $F(a)>k_u/(k_u+k_o)$. Su mínimo está en los $a$ con $F(a^-)\le q\le F(a)$, $q=k_u/(k_u+k_o)$: los cuantiles $q$. Con $k_u=k_o$, $q=\frac12$.
 
-**3.** $\rho(a)=1-\Pi(a-\varepsilon\le\theta\le a+\varepsilon\mid y)$: hay que encontrar la ventana de ancho $2\varepsilon$ con más probabilidad. La masa de la ventana, $M(a)=F(a+\varepsilon)-F(a-\varepsilon)$, tiene derivada $\pi(a+\varepsilon\mid y)-\pi(a-\varepsilon\mid y)$, así que en el máximo las densidades de los dos extremos son iguales. Si los dos extremos estuvieran del mismo lado de la moda, la densidad sería estrictamente monótona entre ellos y no podrían ser iguales. Entonces $\theta^\ast\in[a_\varepsilon-\varepsilon,a_\varepsilon+\varepsilon]$, es decir, $|a_\varepsilon-\theta^\ast|\le\varepsilon$. $\blacksquare$
+**3.** $\rho(a)=1-\Pi(a-\varepsilon\le\theta\le a+\varepsilon\mid y)$: hay que encontrar la ventana de ancho $2\varepsilon$ con más probabilidad. La masa de la ventana, $M(a)=F(a+\varepsilon)-F(a-\varepsilon)$, tiene derivada $\pi(a+\varepsilon\mid y)-\pi(a-\varepsilon\mid y)$, así que en el máximo las densidades de los dos extremos son iguales. Si los dos extremos estuvieran del mismo lado de la moda, la densidad sería estrictamente monótona entre ellos y no podrían ser iguales. Entonces $\theta^\ast\in[a_\varepsilon-\varepsilon,a_\varepsilon+\varepsilon]$, es decir, $|a_\varepsilon-\theta^\ast|\le\varepsilon$.
 
 ∎
 
@@ -204,7 +204,7 @@ $$
 \hat\mu_{\text{MAP}}=\arg\min_\mu\Bigl[\sum_{i=1}^n(y_i-\mu)^2+\lambda(\mu-\mu_0)^2\Bigr]=\frac{n\bar y+\lambda\mu_0}{n+\lambda},\qquad\lambda=\frac{\sigma^2}{\tau^2}.\tag{4.2}
 $$
 
-**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-map-normal).** Salvo constantes, $\log p(y\mid\mu)+\log\pi(\mu)=-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2-\frac{1}{2\tau^2}(\mu-\mu_0)^2$. Multiplicar por $-2\sigma^2<0$ cambia el máximo por un mínimo y deja $\sum(y_i-\mu)^2+\frac{\sigma^2}{\tau^2}(\mu-\mu_0)^2$. La derivada, $-2\sum(y_i-\mu)+2\lambda(\mu-\mu_0)=-2n(\bar y-\mu)+2\lambda(\mu-\mu_0)$, se anula en $\mu=(n\bar y+\lambda\mu_0)/(n+\lambda)$, y la segunda derivada, $2(n+\lambda)$, es positiva. $\blacksquare$
+**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-map-normal).** Salvo constantes, $\log p(y\mid\mu)+\log\pi(\mu)=-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2-\frac{1}{2\tau^2}(\mu-\mu_0)^2$. Multiplicar por $-2\sigma^2<0$ cambia el máximo por un mínimo y deja $\sum(y_i-\mu)^2+\frac{\sigma^2}{\tau^2}(\mu-\mu_0)^2$. La derivada, $-2\sum(y_i-\mu)+2\lambda(\mu-\mu_0)=-2n(\bar y-\mu)+2\lambda(\mu-\mu_0)$, se anula en $\mu=(n\bar y+\lambda\mu_0)/(n+\lambda)$, y la segunda derivada, $2(n+\lambda)$, es positiva.
 
 ∎
 
@@ -240,7 +240,7 @@ Que ningún estimador gane para todo $\theta$ no impide descartar algunos: los q
 
 **Teorema 4.13** (los estimadores de Bayes son admisibles). Si $\delta^\pi$ es el único estimador de Bayes para la previa $\pi$ (cualquier otro estimador de Bayes coincide con él con probabilidad 1 bajo cada $\theta$) y $r(\pi,\delta^\pi)<\infty$, entonces $\delta^\pi$ es admisible.
 
-**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-bayes-admisible).** Supón que $\delta'$ domina a $\delta^\pi$. Integrando $R(\theta,\delta')\le R(\theta,\delta^\pi)$ contra $\pi$, $r(\pi,\delta')\le r(\pi,\delta^\pi)<\infty$. Como $\delta^\pi$ minimiza el riesgo de Bayes, también $r(\pi,\delta^\pi)\le r(\pi,\delta')$, así que son iguales y $\delta'$ es otro estimador de Bayes. Por la unicidad, $\delta'=\delta^\pi$ con probabilidad 1 bajo cada $\theta$, y entonces $R(\theta,\delta')=R(\theta,\delta^\pi)$ para todo $\theta$, en contra de la desigualdad estricta de la dominación. $\blacksquare$
+**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-bayes-admisible).** Supón que $\delta'$ domina a $\delta^\pi$. Integrando $R(\theta,\delta')\le R(\theta,\delta^\pi)$ contra $\pi$, $r(\pi,\delta')\le r(\pi,\delta^\pi)<\infty$. Como $\delta^\pi$ minimiza el riesgo de Bayes, también $r(\pi,\delta^\pi)\le r(\pi,\delta')$, así que son iguales y $\delta'$ es otro estimador de Bayes. Por la unicidad, $\delta'=\delta^\pi$ con probabilidad 1 bajo cada $\theta$, y entonces $R(\theta,\delta')=R(\theta,\delta^\pi)$ para todo $\theta$, en contra de la desigualdad estricta de la dominación.
 
 ∎
 
@@ -248,7 +248,7 @@ Con pérdida cuadrática y una previa propia con varianza finita, la media poste
 
 **Corolario 4.14** (un estimador de Bayes de riesgo constante es minimax). Si $\delta^\pi$ es de Bayes para $\pi$ y su riesgo $R(\theta,\delta^\pi)=c$ es constante, entonces minimiza el riesgo máximo: $\sup_\theta R(\theta,\delta)\ge c$ para todo $\delta$.
 
-**Demostración · [Corolario 4.14](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-minimax).** Si hubiera $\delta$ con $\sup_\theta R(\theta,\delta)<c$, entonces $r(\pi,\delta)<c=r(\pi,\delta^\pi)$, y $\delta^\pi$ no sería de Bayes. $\blacksquare$
+**Demostración · [Corolario 4.14](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-minimax).** Si hubiera $\delta$ con $\sup_\theta R(\theta,\delta)<c$, entonces $r(\pi,\delta)<c=r(\pi,\delta^\pi)$, y $\delta^\pi$ no sería de Bayes.
 
 ∎
 
@@ -274,7 +274,7 @@ $$
 E\|\delta^{JS}-\theta\|^2=E\|X-\theta\|^2-2\sum_iE[(X_i-\theta_i)g_i(X)]+E\|g(X)\|^2 .
 $$
 
-El primer término es $k$. Por el lema, coordenada a coordenada, $E[(X_i-\theta_i)g_i(X)]=E[\partial_ig_i(X)]$, y $\sum_i\partial_i\frac{x_i}{\|x\|^2}=\sum_i\bigl(\frac{1}{\|x\|^2}-\frac{2x_i^2}{\|x\|^4}\bigr)=\frac{k-2}{\|x\|^2}$, así que el término del medio es $-2(k-2)^2E[1/\|X\|^2]$. El último es $(k-2)^2E[1/\|X\|^2]$. Sumando queda $k-(k-2)^2E[1/\|X\|^2]$. La esperanza es finita porque $k\ge3$: cerca del origen, $1/\|x\|^2$ es integrable en dimensión 3 o más. $\blacksquare$
+El primer término es $k$. Por el lema, coordenada a coordenada, $E[(X_i-\theta_i)g_i(X)]=E[\partial_ig_i(X)]$, y $\sum_i\partial_i\frac{x_i}{\|x\|^2}=\sum_i\bigl(\frac{1}{\|x\|^2}-\frac{2x_i^2}{\|x\|^4}\bigr)=\frac{k-2}{\|x\|^2}$, así que el término del medio es $-2(k-2)^2E[1/\|X\|^2]$. El último es $(k-2)^2E[1/\|X\|^2]$. Sumando queda $k-(k-2)^2E[1/\|X\|^2]$. La esperanza es finita porque $k\ge3$: cerca del origen, $1/\|x\|^2$ es integrable en dimensión 3 o más.
 
 ∎
 
@@ -303,7 +303,7 @@ Todo lo anterior supone un $n$ dado. Queda la pregunta de fondo: con datos sin f
 **Demostración · [Proposición 4.18](https://aaramirez.github.io/mate-estadistica-bayesiana/04-estimacion-y-decision.html#bay04-consistencia-beta).** Con $y_n$ defectuosas en $n$ celdas, la posterior es $\text{Beta}(a+y_n,\,b+n-y_n)$, de media $m_n=\frac{a+y_n}{a+b+n}$ y varianza $v_n=\frac{m_n(1-m_n)}{a+b+n+1}\le\frac{1}{4(a+b+n+1)}$. Por la ley fuerte de los grandes números ([Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)), $y_n/n\to p_0$ con probabilidad 1, y entonces $m_n\to p_0$. Fijo $\varepsilon>0$, para $n$ grande $|m_n-p_0|<\varepsilon/2$, y por la desigualdad de Chebyshev aplicada a la posterior,
 
 $$
-\Pi\bigl(|p-p_0|>\varepsilon\mid y\bigr)\le\Pi\bigl(|p-m_n|>\varepsilon/2\mid y\bigr)\le\frac{4v_n}{\varepsilon^2}\le\frac{1}{\varepsilon^2(a+b+n+1)}\to0 .\ \blacksquare
+\Pi\bigl(|p-p_0|>\varepsilon\mid y\bigr)\le\Pi\bigl(|p-m_n|>\varepsilon/2\mid y\bigr)\le\frac{4v_n}{\varepsilon^2}\le\frac{1}{\varepsilon^2(a+b+n+1)}\to0 .
 $$
 
 ∎
